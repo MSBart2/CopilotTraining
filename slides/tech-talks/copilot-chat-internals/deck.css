@@ -1,4 +1,20 @@
-/* Copilot Chat Internals. Deck-only type for the `rows` scene and a compact references page. */
+/* Copilot Chat Internals: investigation diagrams and deck-specific typography. */
+.scene .ci-window { fill: #10171d; stroke: #39444e; stroke-width: 1.5; }
+.scene .ci-dot { fill: #39444e; }
+.z-amber { --z: #fbbf24; }
+.scene .ci-model { font-size: 17px; }
+.scene .ci-stat { font-size: 72px; font-weight: 800; }
+.scene .ci-icon { font-size: 38px; }
+.scene .ci-title { font-size: 34px; font-weight: 800; }
+.scene .ci-strike { text-decoration: line-through; text-decoration-thickness: 2px; }
+.scene .ci-label { font-size: 24px; font-weight: 700; }
+.scene .ci-small { font-size: 19px; }
+.scene .ci-code { font-size: 23px; font-weight: 500; }
+.scene .ci-tail { opacity: .46; }
+.scene .ci-dashed { stroke-dasharray: 8 7; }
+.scene .ci-metric { font-size: 52px; font-weight: 800; }
+.scene .ci-skel { fill: var(--line); }
+.scene .ci-mark { fill: var(--z); opacity: .6; }
 .scene .rw-label { font-size: 22px; font-weight: 700; }
 .scene .rw-detail { font-size: 20px; }
 .scene .rw-tag { font-size: 19px; font-weight: 700; }
@@ -25,6 +41,8 @@
 
 /* columns: three explanation cards */
 .scene .col-head { font-size: 24px; font-weight: 800; }
+.scene.columns .col-t { font-size: 21px; }
+.scene.columns .col-d { font-size: 21px; }
 .scene .col-t { font-size: 19px; font-weight: 700; }
 .scene .col-d { font-size: 17px; }
 .scene .col-d.t-mono { font-size: 15.5px; }
@@ -41,5 +59,5 @@
 .scene .rb-watch { font-size: 18px; font-weight: 700; }
 .scene .rc-q { font-size: 21px; font-weight: 800; }
 .scene .rc-before { stroke-dasharray: 6 6; opacity: .8; }
-.scene .rc-before-t { font-size: 18px; text-decoration: line-through; text-decoration-color: var(--line); }
+.scene .rc-before-t { font-size: 18px; font-style: italic; }
 .scene .rc-after-t { font-size: 18px; font-weight: 600; }

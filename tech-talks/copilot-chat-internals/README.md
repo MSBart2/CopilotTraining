@@ -1,12 +1,12 @@
 ---
 status: active
-updated: 2026-11-06
+updated: 2026-12-01
 section: "Agents at Your Keyboard"
 audience: [developer, team-lead, platform-engineer]
 level: applied
 duration: 55
 format: clinic
-decision: "How do I inspect the context Copilot used and diagnose unexpected behavior?"
+decision: "Before I trust a multi-agent workflow, how do I check its work?"
 prerequisites: [copilot-primitives]
 related: [copilot-memory, copilot-hooks]
 references:
@@ -28,6 +28,9 @@ references:
   - url: https://code.visualstudio.com/docs/agents/run/subagents
     label: "Subagents"
     verified: 2026-11-06
+  - url: https://github.com/TsuyoshiUshio/pstack-ghcp
+    label: "pstack-ghcp (community plugin used in the demos)"
+    verified: 2026-12-01
   - url: https://code.visualstudio.com/docs/agents/run/agents-window
     label: "Use the Agents window"
     verified: 2026-11-06
@@ -60,68 +63,70 @@ references:
     verified: 2026-11-06
 ---
 
-# Copilot Chat Internals: Read the Evidence Every Agent Run Leaves
+# Copilot Chat Internals: Check a Multi-Agent Run Before You Trust It
 
 > **The Question This Talk Answers:**
-> *"Why didn't the agent do what I expected, and how do I find out?"*
+> *"Before I trust a multi-agent workflow, how do I check its work?"*
 
-**Duration:** 55 minutes: about 51 minutes estimated talk and about 4 minutes for questions | **Audience:** Developers, team leads, and platform engineers who run agents in VS Code and need to explain a surprising result
+**Duration:** 55 minutes: about 51 minutes estimated talk and about 4 minutes for questions | **Audience:** Developers, team leads, and platform engineers who run custom agents and multi-agent skills in VS Code
 
-**Thesis:** Every agent run leaves evidence: what loaded, what the model received, what the agent did, and a trail you can keep. Read it in that order and a surprise becomes a located fault.
+**Thesis:** Agent Debug Logs records every decision, handoff, and report in a multi-agent run. Read them there, and check `/troubleshoot`'s reconstruction against the record, before you trust the result.
 
 ## Present and Study
 
-- **[Open the deck](../../slides/tech-talks/copilot-chat-internals/index.html)**: 38 slides that follow one ignored team rule through four questions. Press `N` to open the speaker notes beside it.
-- **[Speaker notes](../../slides/tech-talks/copilot-chat-internals/notes.html)**: the talk track, facts for questions, demo cues, first-party sources, and a time budget for every slide. The notes are the reference for this talk; they print as a handout.
+- **[Open the deck](../../slides/tech-talks/copilot-chat-internals/index.html)**: 38 slides that alternate with VS Code. A live `/interrogate` run starts early, and two recorded sessions carry the deep dives. Press `N` to open the speaker notes beside it.
+- **[Read the speaker notes](../../slides/tech-talks/copilot-chat-internals/notes.html)**: what to say and show on each slide, with live steps, fallbacks, and sources. The notes also print as a handout.
+- **[Live walkthrough](examples/walkthrough.md)**: setup, the live prompt, the two recorded sessions, and the route between slides and VS Code.
 
-The deck and notes live in [`slides/tech-talks/copilot-chat-internals/slides.js`](../../slides/tech-talks/copilot-chat-internals/slides.js). Edit talk content there; this page stays a short landing page. Facts cover VS Code 1.110 through 1.145.
+The deck and notes live in [`slides/tech-talks/copilot-chat-internals/slides.js`](../../slides/tech-talks/copilot-chat-internals/slides.js). Views and capture depend on the VS Code build, harness, and settings.
 
-## 1. Did My Setup Load?
+## 1. Meet pstack
 
-The Agent Customizations editor (**Chat: Open Customizations**) lists every instruction, prompt, agent, skill, hook, MCP server, and plugin with its source and errors. Discovery events in Agent Debug Logs say loaded, skipped, or rejected, with the reason; the worked example is an `applyTo` glob that misses the edited file.
+[pstack-ghcp](https://github.com/TsuyoshiUshio/pstack-ghcp) is a community plugin that packages rigorous agent workflows, such as `/interrogate` and `/arena`, as skills and agents for GitHub Copilot. One command starts several agents on several models. We start a live `/interrogate` review of this deck, tour Agent Debug Logs, and note that Chat Debug View leaves with the Local harness in February 2027.
 
-## 2. What Did the Model Receive?
+## 2. Follow the Decisions
 
-**Developer: Show Chat Debug View** shows the system prompt, user prompt, context, response, and tool responses for each model request; search the system prompt for your rule text. The context indicator, compaction (`/compact`, a new chat in the session, subagents), output compression, and Cache Explorer explain what fit in the window and what was reused.
+One sentence asked for a snarky commit. The chat showed a Deploy card, a question, and a commit. The record shows why: the parent matched the request to Deploy's description, wrote handoff rules into the task prompt, and Deploy ran on the model its definition named. Deploy stopped on unrelated changes, the parent asked me how to proceed, then finished the commit in a clean worktree.
 
-## 3. What Did the Agent Do?
+## 3. Read the Handoffs
 
-**Developer: Open Agent Debug Logs** (Preview) has Logs, Summary, the agent flow chart, and Cache Explorer. `/troubleshoot` reads the same events and explains the run; confirm its answer in the Logs view before acting on it. MCP server output and hook events locate failures outside the model.
+Session B's three adversaries ran on GPT, Claude, and Gemini. Read each assignment going out, the system and user messages a seat starts with, and the reports that return as notifications. The parent re-ran a proof, corrected a guessed install path, and confirmed the finding. The findings rewrote this deck.
 
-## 4. Keep the Trail
+## 4. Ask /troubleshoot
 
-File logging writes JSONL that persists across sessions, export produces OTLP JSON a teammate can import, and OpenTelemetry sends `invoke_agent`, `chat`, `execute_tool`, and `execute_hook` spans to a collector. Admins can set the endpoint in managed settings, so the organization decides where traces go.
+`/troubleshoot` reads a session's event log and answers in chat: slow requests, tool failures, customization loading, and what happened in order. Its reconstruction of Session B is a useful map; we check two of its claims against Logs with what the audience now knows. Capture starts with the next run, and a reviewed export lets a teammate read the same record.
 
 ## What You Can Do Today
 
 ### Today
 
-- **Try:** On your next surprising run, open **Developer: Open Agent Debug Logs** and ask `/troubleshoot Which customizations were loaded, and did any fail?`
-- **Expected signal:** An answer that names specific files as loaded, skipped, or rejected.
-- **Validate:** Find the matching Discovery event in the Logs view.
+- **Try:** Open **Developer: Open Agent Debug Logs** on a recent agent run.
+- **Inspect:** Find one subagent, its model, and the source of that model.
+- **Read:** Expand one `task` call and read the prompt the parent wrote.
 
 ### This Week
 
-- **Build:** Turn on `github.copilot.chat.agentDebugLog.fileLogging.enabled` and check the Discovery status of every team instruction file.
-- **Expected signal:** Each team rule shows as loaded on the files it targets, and its text appears in the Chat Debug view's system prompt.
-- **Validate:** Reopen a past run with `/troubleshoot #session`.
+- **Run:** Try `/interrogate` or another multi-agent skill on a small change.
+- **Validate:** Read each report before acting on it, and check one `/troubleshoot` claim against its event in Logs.
 
-### This Month
+### With Your Team
 
-- **Pilot:** Send OpenTelemetry spans from a few volunteers to a team collector.
-- **Success measure:** A teammate can locate the failing step of a run they did not watch, from the trace alone (a target until measured).
-- **Boundary:** Agree with your admin where traces go and who can read them before enabling export; traces carry prompts and code context.
+- **Decide:** Agree on who can read agent logs and how long they are kept.
+- **Review:** Review a session before exporting it; diagnostic data can include prompts, paths, and code.
+- **Authority:** Decide which agents may run git or other write operations, and record that in their definitions.
 
 ### Apply It to Your Work
 
-- **Candidate task:** The last time an agent ignored a team rule or skipped a tool in your repository.
-- **Decisive context:** The instruction files, their `applyTo` patterns, and the files the agent edited.
-- **Delegation and authority:** `/troubleshoot` proposes an explanation; you confirm it in the events; the rule's owner approves any change to its scope.
-- **Evidence:** The Discovery event and the system prompt before and after the fix.
+- **Candidate task:** A recent multi-agent result your team wants to rely on.
+- **Decisive context:** The request, the agent definitions, the task prompts, and the captured session.
+- **Delegation and authority:** Agents propose and report; the parent re-checks; the reviewer accepts the result from evidence.
+- **Evidence:** A specific event, handoff, or source file, with any coverage gap named.
+
+The live `/interrogate` skill comes from the pstack-ghcp plugin. The walkthrough includes a fallback when it is unavailable and a rehearsal check for `/troubleshoot`.
 
 ## Related Patterns
 
-- **[Copilot Primitives](../copilot-primitives/README.md)**: the instructions, agents, skills, and hooks whose loading this talk inspects.
+- **[Copilot Primitives](../copilot-primitives/README.md)**: the instructions, agents, skills, and hooks that shape agent work.
 - **[Copilot Hooks](../copilot-hooks/README.md)**: hook design; this talk shows how to read hook outcomes in logs and traces.
 - **[Copilot Memory](../copilot-memory/README.md)**: what persists across sessions, alongside the logs that persist here.
 

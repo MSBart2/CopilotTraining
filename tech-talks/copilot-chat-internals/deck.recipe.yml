@@ -1,149 +1,107 @@
-# Recipe refresh 2026-11-06 (resurrection and conversion to native). Decision: restructure.
-# Approved by the user on 2026-11-06 in chat.
-# Rationale: the March 2026 talk toured five tools (Agent Debug panel, Chat Debug view,
-# thinking tokens, a Diagnostics view, extension logs). By v1.145 the product is one evidence
-# trail: the Agent Customizations editor and Discovery events show what loaded, the Chat Debug
-# view shows what the model received, the Agent Debug Logs panel (Logs, Summary, flow chart,
-# Cache Explorer) shows what the agent did, /troubleshoot reads those logs to explain a run,
-# and file logging plus OpenTelemetry make the trail persistent and shareable. The Diagnostics
-# chat action, Edit Mode, and the /docs/copilot/* URLs are gone.
-# Facts: VS Code release notes v1.110 through v1.145 and docs under /docs/agents and
-# /docs/agent-customization, gathered 2026-11-06. Version-unverified items carry [verify].
-# Structure considered and rejected: one part per tool (the old talk). It teaches a menu of
-# views; the question order teaches a practitioner how to localize a failure.
+# Approved by the user in conversation on 2026-12-01: four parts built on pstack, Session A (snarky commit),
+# Session B (/interrogate), and /troubleshoot. A live /interrogate run starts in Part 1 and keeps working
+# while the recorded sessions carry every deep dive. Rehearse on the Copilot harness.
 version: 1
-
 deck:
   title: "Copilot Chat Internals"
-  subtitle: "Read the Evidence Every Agent Run Leaves"
-  tagline: "What loaded, what was sent, what it did, and the trail you keep."
-
+  subtitle: "Check a multi-agent run before you trust it"
+  tagline: "Two recorded runs and one live one, read end to end in Agent Debug Logs."
+  arcToc: "Meet pstack → Follow the decisions → Read the handoffs → Ask /troubleshoot"
   agenda:
-    - title: "Localize a surprise in four questions"
-      takeaway: "Ask in order: did my setup load, what did the model receive, what did the agent do, and can I keep the trail."
-      whyItMatters: "Each answer rules out a whole class of causes, so a surprise becomes a located fault in minutes."
-    - title: "Let the agent explain its own run, then check it"
-      takeaway: "Use /troubleshoot on the current or a past session, then confirm its answer in the Logs view."
-      whyItMatters: "The explanation is fast; the log events make it trustworthy."
-    - title: "Keep the trail for your team"
-      takeaway: "Turn on file logging, export a session, and send OpenTelemetry traces to a collector."
-      whyItMatters: "A teammate or a dashboard can inspect the same evidence after the window closes."
-
-  arcToc: "Did It Load → What Was Sent → What It Did → Keep the Trail"
-
+    - title: "Trace why an agent chose what it chose"
+      takeaway: "Follow one chat request through the Flow Chart and Logs to the agent, model, handoff rules, and human decision behind it."
+      whyItMatters: "You can explain a surprising result from evidence and change the right input next time."
+    - title: "Read what agents say to each other"
+      takeaway: "Open each assignment going out and each report coming back, then see how the parent re-checks the reports."
+      whyItMatters: "A multi-agent result is as strong as its handoffs, and every handoff is in the record."
+    - title: "Use /troubleshoot as a map"
+      takeaway: "Ask for a reconstruction, then confirm each edge and count against the record."
+      whyItMatters: "You get a fast timeline and the confidence to repeat it to your team."
   arcNarrative: >
-    Open cold on one ordinary surprise: the agent ignored a team instruction. Four questions
-    appear beside it, each pointing at the view that answers it; that picture is the talk.
-    Part 1 answers "did my setup load?" with the Agent Customizations editor and Discovery
-    events (loaded, skipped, rejected), using an applyTo glob miss as the worked example.
-    Part 2 answers "what did the model receive?" with the Chat Debug view, the context
-    window indicator, compaction, and Cache Explorer. Part 3 is the climax: the Agent Debug
-    Logs panel shows tool calls, hooks, subagents, and errors, and /troubleshoot reads the
-    same events to explain the run; the anchor moment is the agent naming the skipped file,
-    followed by the presenter confirming it in the Logs view. Part 4 makes the trail durable:
-    file logging, export and import, OpenTelemetry spans, and a symptom-to-view decision map
-    practitioners take to their own repository.
-
+    Part 1 introduces pstack, the community plugin whose skills turn one command into several agents,
+    and starts a live /interrogate review of this deck. That run is the hook: before using workflows
+    like this in earnest, we want to read their decisions. Part 2 takes Session A, one sentence asking
+    for a snarky commit, and traces each decision from the chat window into the record: the agent the
+    parent matched, the rules in its handoff, the model from the agent file, the stop, the question to
+    me, and the parent finishing the job. Part 3 applies the same reading to Session B's three
+    adversaries, centered on assignments and report-backs, and lands on the parent re-verifying a
+    finding and the findings rewriting this deck. Part 4 hands the run to /troubleshoot and checks its
+    reconstruction with what the audience now knows, then covers keeping and sharing the record.
+    Session A teaches the reading before Session B scales it to three agents; that order gives the
+    audience the vocabulary before the complexity arrives.
+  decision: "Before I trust a multi-agent workflow, how do I check its work?"
+  lenses: [delegation, verification, context, authority]
+  artifact: "tech-talks/copilot-chat-internals/examples/walkthrough.md"
+  proof: "Two recorded Copilot-harness sessions read in Agent Debug Logs: Session A's agent choice, model source, handoff prompt, and ask_user; Session B's assignments, report-backs, parent re-verification, and a /troubleshoot reconstruction checked against Logs."
+  boundary: "Capture starts with the next run after it is enabled; a live run takes a moment to appear. Review diagnostic data before sharing it."
+  transfer: "Open Agent Debug Logs on a recent multi-agent run in the audience's repository, read one handoff and its report, and check one claim against its event."
   sectionOrder:
-    - "1. Did My Setup Load?"
-    - "2. What Did the Model Receive?"
-    - "3. What Did the Agent Do?"
-    - "4. Keep the Trail"
-
+    - "1. Meet pstack"
+    - "2. Follow the decisions"
+    - "3. Read the handoffs"
+    - "4. Ask /troubleshoot"
   sectionModes:
-    "1. Did My Setup Load?":
+    "1. Meet pstack":
       emphasis: medium
-      note: >
-        Most surprises start here, so it comes first and moves fast. Chat: Open Customizations
-        opens the Agent Customizations editor (instructions, prompts, agents, skills, hooks,
-        MCP servers, plugins) with source and errors per file. Discovery events in Agent Debug
-        Logs say loaded, skipped, or rejected, with the reason. Worked example: an
-        .instructions.md whose applyTo glob misses the edited file. The Chat Customizations
-        Evaluations extension lints instruction files for contradictions and ambiguity in the
-        Problems panel [verify ship version]. Lens: Context.
-    "2. What Did the Model Receive?":
+      note: "The plugin and its lineage, a live /interrogate kickoff, a few popular skills, the panel map, and a Chat Debug View aside."
+    "2. Follow the decisions":
       emphasis: high
-      note: >
-        Developer: Show Chat Debug View shows, per model request, the system prompt, user
-        prompt, context, response, and tool responses; the proof move is finding the
-        instruction text inside the system prompt. Then the context window: indicator with
-        token use and session cost in AI credits (v1.126), automatic and /compact compaction
-        and what it summarizes or omits, a new chat within the session, and subagents for
-        isolation. Terminal output compression (chat.tools.compressOutput.enabled, v1.120)
-        and deferred tools explain why context is smaller than expected. Cache Explorer
-        diffs consecutive requests to the first divergence. Lenses: Context, Verification.
-    "3. What Did the Agent Do?":
+      note: "Session A from chat window to record: agent match, handoff rules, model source, the stop, ask_user, and the parent's worktree commit."
+    "3. Read the handoffs":
       emphasis: high
-      note: >
-        The anchor. Developer: Open Agent Debug Logs (Preview; renamed in v1.116) has Logs
-        (flat or tree), Summary (tool calls, tokens, errors, duration), the agent flow chart,
-        and Cache Explorer. Show subagents: stateless, transcript as a read-only peer chat in
-        the Agents window, model and active tool shown inline (v1.131). Reasoning: effort and
-        context size in the model picker (v1.142) and the View Mode verbosity control
-        (Conversation, Compact, Verbose; chat.persistentProgressVerbosity, v1.145,
-        Experimental). Centerpiece: /troubleshoot (Preview) asked "Which customizations were
-        loaded, and did any fail?", then #session for a past run; the presenter confirms the
-        answer in the Logs view. Boundary: the explanation is a hypothesis the events prove.
-        Close with MCP server output and hooks (harness-specific; execute_hook spans).
-        Lenses: Verification, Delegation.
-    "4. Keep the Trail":
+      note: "Session B: three seats, their assignments, the system and user messages, notifications and read_agent, parent re-verification, cache, and the deck fixes."
+    "4. Ask /troubleshoot":
       emphasis: medium
-      note: >
-        github.copilot.chat.agentDebugLog.fileLogging.enabled writes JSONL that persists
-        across sessions; chat.agentHost.agentDebugLog.enabled covers Agent Host sessions.
-        Export produces OTLP JSON; import and #debugEventsSnapshot let a teammate inspect the
-        same run. github.copilot.chat.otel.enabled and otel.otlpEndpoint emit invoke_agent,
-        chat, execute_tool, and execute_hook spans (v1.119; github.copilot.* attributes,
-        v1.122); admins can mandate an endpoint in managed settings (v1.128). Authority: the
-        org decides where traces go. End on the symptom-to-view decision map and a short
-        "what changed since v1.110" list. Lenses: Verification, Authority.
-
-  preamble: []
-  appendix: []
-
+      note: "Primary uses, the recorded reconstruction of Session B, two claims checked against Logs, and keeping and sharing the record."
+  timingTargets:
+    intro: "0–3 min"
+    meetPstack: "3–12 min"
+    followDecisions: "12–27 min"
+    readHandoffs: "27–41 min"
+    troubleshoot: "41–49 min"
+    closeAndQuestions: "49–55 min"
   highlightMoments:
-    - "/troubleshoot reads the agent's own debug events and names the instruction file that was skipped and why."
-    - "Discovery events report every customization as loaded, skipped, or rejected, so a silent miss becomes a visible line."
-    - "The Chat Debug view shows the exact system prompt; if your instruction text is absent, the model never saw it."
-    - "Cache Explorer finds the first point where two consecutive requests diverge."
-    - "OpenTelemetry spans (invoke_agent, chat, execute_tool, execute_hook) put every agent run on the team's existing dashboards."
-
+    - "One sentence asking for a snarky commit becomes five decisions, each with a receipt in the record."
+    - "The handoff prompt carries rules the user never typed, and they explain why Deploy stopped."
+    - "Three seats on three model families report back as notifications, and the parent re-runs a proof before reporting."
+    - "The adversaries' findings rewrote this deck."
   slides:
-    - { id: title, part: 0, claim: "Every agent run leaves evidence you can read.", scene: "frame: title", seconds: 30 }
-    - { id: core-question, part: 0, claim: "Why didn't the agent do what I expected, and how do I find out?", scene: "frame: core-question; roles developer, team lead, platform engineer", seconds: 90 }
-    - { id: contents, part: 0, claim: "Did it load, what was sent, what it did, keep the trail.", scene: "frame: contents", seconds: 30 }
-    - { id: what-changed, part: 0, claim: "Since v1.110: the Diagnostics action and Edit Mode are gone, the panel was renamed, and docs moved to /docs/agents.", scene: "deck: short changed/removed list", seconds: 60 }
-    - { id: one-surprise, part: 0, claim: "One ignored instruction, four questions, four places to look.", scene: "deck: chat reply ignoring a rule, four question cards each tagged with a view; motion: cards arrive in order", seconds: 120 }
-    - { id: part-1, part: 1, claim: "Did my setup load?", scene: "frame: part opener", seconds: 20 }
-    - { id: customizations-editor, part: 1, claim: "The Agent Customizations editor lists every instruction, agent, skill, hook, and MCP server with its source and errors.", scene: "deck: editor tabs with one file flagged; motion: tabs fill, flag appears", seconds: 90 }
-    - { id: discovery-events, part: 1, claim: "Discovery events say loaded, skipped, or rejected, with the reason.", scene: "deck: three event rows with status chips; motion: rows stream in", seconds: 90 }
-    - { id: applyto-miss, part: 1, claim: "An applyTo glob that misses the edited file skips the instruction silently; the event shows it.", scene: "deck: glob vs edited path side by side, skipped event below; motion: mismatch highlights", seconds: 90 }
-    - { id: evaluations-lint, part: 1, claim: "Instruction linting surfaces contradictions and ambiguity in the Problems panel before a run.", scene: "deck: instruction file with two flagged lines and Problems entries", seconds: 75 }
-    - { id: part-2, part: 2, claim: "What did the model receive?", scene: "frame: part opener", seconds: 20 }
-    - { id: chat-debug-anatomy, part: 2, claim: "The Chat Debug view shows the system prompt, user prompt, context, response, and tool responses for each request.", scene: "deck: one request expanded into five stacked sections; motion: sections unfold", seconds: 120 }
-    - { id: prove-in-prompt, part: 2, claim: "Find your instruction text in the system prompt; absent text means the model never saw it.", scene: "deck: search hit vs no hit in system prompt", seconds: 90 }
-    - { id: context-window, part: 2, claim: "The context indicator shows tokens used, percent full, and session cost in AI credits.", scene: "deck: gauge with category breakdown and credit line", seconds: 90 }
-    - { id: compaction, part: 2, claim: "Compaction summarizes older turns; steer it with /compact, start a new chat in the session, or isolate work in a subagent.", scene: "deck: long history collapsing into a summary block with three alternatives", seconds: 120 }
-    - { id: smaller-context, part: 2, claim: "Output compression and deferred tools keep noise out of the window.", scene: "deck: raw terminal output vs compressed output", seconds: 60 }
-    - { id: cache-explorer, part: 2, claim: "Cache Explorer diffs consecutive requests to the first divergence.", scene: "deck: two request bars aligned, divergence marker", seconds: 90 }
-    - { id: part-3, part: 3, claim: "What did the agent do?", scene: "frame: part opener", seconds: 20 }
-    - { id: debug-logs-views, part: 3, claim: "Agent Debug Logs has four views: Logs, Summary, flow chart, and Cache Explorer.", scene: "deck: four panes with one-line purpose each", seconds: 90 }
-    - { id: logs-tree, part: 3, claim: "The Logs tree shows each tool call, hook, subagent, and error in order.", scene: "deck: event tree with one error expanded", seconds: 75 }
-    - { id: summary-view, part: 3, claim: "Summary totals tool calls, tokens, errors, and duration for the session.", scene: "scorecard: four totals", seconds: 75 }
-    - { id: flow-chart, part: 3, claim: "The flow chart shows handoffs between the agent and its subagents.", scene: "deck: agent node fanning to subagents and tools", seconds: 75 }
-    - { id: subagents, part: 3, claim: "Subagents start stateless; their transcripts, model, and active tool are visible in the Agents window.", scene: "deck: parent session with peer subagent transcript", seconds: 90 }
-    - { id: reasoning-verbosity, part: 3, claim: "Pick thinking effort in the model picker and choose how much reasoning the transcript shows.", scene: "deck: picker plus three view modes", seconds: 75 }
-    - { id: troubleshoot, part: 3, claim: "/troubleshoot reads the debug events and names the skipped file and the reason.", scene: "terminal: /troubleshoot Which customizations were loaded, and did any fail? -> answer citing the skipped event", seconds: 90 }
-    - { id: troubleshoot-explained, part: 3, claim: "/troubleshoot reads captured debug events: what it does, which sessions it works on, and which problems it finds.", scene: "deck: three columns (what it does / where it works / what it finds) with settings and example questions", seconds: 120 }
-    - { id: troubleshoot-verify, part: 3, claim: "Confirm the explanation in the Logs view; the event is the proof.", scene: "deck: claim card traced to three evidence cards (Logs view, Chat Debug view, rerun) and a verdict bar", seconds: 90 }
-    - { id: mcp-hooks, part: 3, claim: "MCP server output and hook events locate failures outside the model.", scene: "deck: runbook, two panels (MCP server, Hook) of four numbered steps each with a watch-for strip; motion: steps arrive in order", seconds: 105 }
-    - { id: part-4, part: 4, claim: "Keep the trail.", scene: "frame: part opener", seconds: 20 }
-    - { id: file-logging, part: 4, claim: "File logging keeps JSONL across sessions, and #session reopens a past run for /troubleshoot.", scene: "deck: settings line and log files on disk", seconds: 90 }
-    - { id: export-share, part: 4, claim: "Export a session as OTLP JSON so a teammate can import and inspect the same run.", scene: "relay: export, share, import", seconds: 75 }
-    - { id: otel, part: 4, claim: "OpenTelemetry emits invoke_agent, chat, execute_tool, and execute_hook spans to any collector.", scene: "deck: nested span waterfall", seconds: 120 }
-    - { id: team-dashboard, part: 4, claim: "Admins can require a collector endpoint in managed settings; the org decides where traces go.", scene: "deck: managed settings telemetry block feeding a dashboard", seconds: 90 }
-    - { id: decision-map, part: 4, claim: "Match the symptom to the view that answers it.", scene: "deck: symptom-to-view table", seconds: 120 }
-    - { id: before-after, part: 0, claim: "From re-prompting and reloading to reading the event that explains the surprise.", scene: "deck: recap, four question lanes, each a struck-through habit tracing down to a green evidence card and the view that holds it; green band: every surprise ends with a named event", seconds: 60 }
-    - { id: today, part: 0, claim: "Open Agent Debug Logs on your next surprise and ask /troubleshoot one question.", scene: "frame: today", seconds: 90 }
-    - { id: references, part: 0, claim: "First-party sources.", scene: "frame: references", seconds: 30 }
-    - { id: thanks, part: 0, claim: "Thanks.", scene: "frame: thanks", seconds: 15 }
+    - { id: title, part: 0, claim: "Agent Debug Logs lets us read a multi-agent run before we trust it.", scene: "frame: title with the run-inspector visual", seconds: 30 }
+    - { id: core-question, part: 0, claim: "Before I trust a multi-agent workflow, I want to check its work.", scene: "frame: core-question", seconds: 75 }
+    - { id: contents, part: 0, claim: "Four questions, one panel.", scene: "frame: contents", seconds: 45 }
+    - { id: part-1, part: 1, claim: "One command can set several agents in motion.", scene: "frame: opener", seconds: 30 }
+    - { id: pstack, part: 1, claim: "pstack picks a rigorous workflow from a goal and proves the result, which is why people reach for it.", scene: "deck: pstack-intro with lineage, the 34/36 routing stat from the project's own evaluation, and four why-people-like-it cards", seconds: 105 }
+    - { id: live-interrogate, part: 1, claim: "A live /interrogate review of this deck starts now and keeps working.", scene: "terminal: the live prompt", seconds: 180 }
+    - { id: pstack-skills, part: 1, claim: "A few pstack workflows turn one command into a plan for several agents.", scene: "rows: interrogate, arena, blast-radius, unslop, panel seats", seconds: 120 }
+    - { id: panel-tour, part: 1, claim: "Agent Debug Logs holds the record; recorded runs carry the deep dives.", scene: "deck: panel-map with all regions lit", seconds: 90 }
+    - { id: chat-debug-aside, part: 1, claim: "Chat Debug View leaves with the Local harness in February 2027; Agent Debug Logs is the view to learn.", scene: "deck: harness-sunset timeline (1.143 → 1.146 → today → Feb 2027) over Local and Copilot harness cards", seconds: 45 }
+    - { id: part-2, part: 2, claim: "Trace why the agent made each decision.", scene: "frame: opener", seconds: 30 }
+    - { id: chat-window, part: 2, claim: "One request came back as a question to me.", scene: "terminal: Session A chat transcript", seconds: 120 }
+    - { id: session-a-chart, part: 2, claim: "The Flow Chart shows the parent delegated once, asked once, and finished itself.", scene: "deck: flow-chart with Deploy selected", seconds: 120 }
+    - { id: agent-choice, part: 2, claim: "The parent matched the request to Deploy's description.", scene: "deck: source-compare of request and description", seconds: 120 }
+    - { id: handoff-prompt, part: 2, claim: "The handoff prompt added rules, including stop on unrelated changes.", scene: "deck: handoff-map with the assignment", seconds: 120 }
+    - { id: deploy-model, part: 2, claim: "Deploy's model came from its agent definition.", scene: "rows: parent, subagent, model, source, tools", seconds: 90 }
+    - { id: deploy-stops, part: 2, claim: "Deploy checked branch state and stopped with a report.", scene: "deck: logs-tree Tree with the git call expanded", seconds: 90 }
+    - { id: tool-timing, part: 2, claim: "The longest tool call was ask_user, a person deciding.", scene: "deck: logs-tree List with Tool calls on", seconds: 75 }
+    - { id: parent-finishes, part: 2, claim: "The parent finished the commit in a clean worktree.", scene: "four-phases: fetch, copy, commit, verify", seconds: 90 }
+    - { id: decision-trail, part: 2, claim: "Each decision the chat showed has its reason in the record.", scene: "deck: recap with four lanes and a band", seconds: 75 }
+    - { id: part-3, part: 3, claim: "Read each assignment going out and each report coming back.", scene: "frame: opener", seconds: 30 }
+    - { id: flow-chart-b, part: 3, claim: "Session B ran three seats on three model families.", scene: "deck: flow-chart with panel-3 selected", seconds: 105 }
+    - { id: assignments, part: 3, claim: "Each seat received one claim to prove under shared rules.", scene: "deck: seat-briefs, parent fans out to three model-colored brief cards that report back to one format card, over a shared-rules strip", seconds: 105 }
+    - { id: child-receives, part: 3, claim: "A seat starts with a system message and a user message.", scene: "deck: handoff-map from inside panel-3; the seat card stacks its system.message and user.message, colored to match slides 1 and 22", seconds: 90 }
+    - { id: report-backs, part: 3, claim: "Reports return as notifications, and the parent reads them.", scene: "deck: logs-tree List with timestamps", seconds: 105 }
+    - { id: subagent-tree, part: 3, claim: "Opening one seat shows its side of the conversation.", scene: "deck: logs-tree Tree with panel-3 expanded", seconds: 90 }
+    - { id: reverify, part: 3, claim: "The parent re-ran a proof, corrected a path, and confirmed the finding.", scene: "deck: verify with two evidence rows", seconds: 120 }
+    - { id: cache-timeline, part: 3, claim: "Cache reuse fell at the synthesis turn.", scene: "deck: cache-timeline with marked bars", seconds: 75 }
+    - { id: findings-fixed, part: 3, claim: "The findings rewrote this deck.", scene: "deck: source-compare before and now", seconds: 75 }
+    - { id: part-4, part: 4, claim: "Ask /troubleshoot, then check what it says.", scene: "frame: opener", seconds: 30 }
+    - { id: troubleshoot-uses, part: 4, claim: "/troubleshoot answers slow, failed, missing, and what-happened questions.", scene: "deck: troubleshoot-hub, three ways in flow to the /troubleshoot node, which fans out to a 2×2 grid of question cards", seconds: 90 }
+    - { id: troubleshoot, part: 4, claim: "Ask for a timeline you can check.", scene: "terminal: Session B prompt", seconds: 75 }
+    - { id: troubleshoot-output, part: 4, claim: "The reconstruction is useful, and two items need a second look.", scene: "deck: answer-audit, a chat-answer window with three green 'holds up' findings beside two amber 'worth a second look' cards, each carrying its question", seconds: 90 }
+    - { id: troubleshoot-verify, part: 4, claim: "Both items resolve against the record.", scene: "deck: verify with two evidence rows", seconds: 120 }
+    - { id: share, part: 4, claim: "Keep the record and share what the question needs.", scene: "deck: share-path, capture → export inside a 'your machine' boundary, an orange review gate, then a teammate's import; what travels with it; collector as a team decision", seconds: 90 }
+    - { id: before-after, part: 0, claim: "A hand-off note names the claim, its evidence, and what is still open.", scene: "frame: before-after", seconds: 45 }
+    - { id: today, part: 0, claim: "Read one handoff on your next multi-agent run.", scene: "frame: today", seconds: 45 }
+    - { id: references, part: 0, claim: "First-party documentation and the pstack repository.", scene: "frame: references", seconds: 15 }
+    - { id: thanks, part: 0, claim: "Invite questions about the audience's next run.", scene: "frame: thanks with the run-inspector visual", seconds: 15 }
+# OPEN DECISION: Confirm at rehearsal that /troubleshoot resolves to the Copilot harness built-in skill in the presenter's session, and that its answer matches slide 32.

@@ -1,255 +1,110 @@
 ---
 status: active
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
-# Agent Debug Logs Live Walkthrough
+# Agent Debug Logs live walkthrough
 
-Use this walkthrough for the Copilot Chat Internals demo. The run shows skill discovery, subagent fan-out, paired tool events, timing evidence, and the Agent Flow Chart.
+We want the audience to leave able to check a multi-agent run before trusting it. The talk alternates between slides and VS Code. A live `/interrogate` run starts in Part 1 and keeps working in the background; two recorded sessions carry every deep dive, so each step has data even while the live run is still landing in the logs.
 
-The live demo takes about 4 minutes. Rehearse with a disposable chat first; captured prompts and files may contain private repository paths or code.
-
-## Before the Talk
-
-### 1. Open the right workspace
-
-Open `CopilotTraining` in VS Code.
-
-Use an Agent chat in this workspace. The prompts below read specific files and make no workspace changes.
-
-### 2. Enable debug capture
-
-Open Settings and search for `agentDebugLog`.
-
-Confirm these settings are enabled:
-
-```json
-"chat.agentHost.agentDebugLog.enabled": true,
-"github.copilot.chat.agentDebugLog.fileLogging.enabled": true
-```
-
-The settings apply to different captures:
-
-- `chat.agentHost.agentDebugLog.enabled` captures Agent Host sessions in Chat and the Agents window.
-- `github.copilot.chat.agentDebugLog.fileLogging.enabled` enables persistent local JSONL logging.
-
-Reload the VS Code window if file logging was not enabled before the session starts. Capture is not retroactive.
-
-### 3. Install the required skills
-
-This walkthrough uses these installed `/pstack` panel skills:
-
-- `/interrogate`
-- `/troubleshoot`
-
-Do not start from a chat that contains earlier `/pstack` work. Fresh session events make the flow easier to show.
-
-### 4. Open the views
-
-Open Chat.
-
-Run:
-
-**Developer: Open Agent Debug Logs**
-
-The panel has these views:
-
-- **Logs:** chronological events and paired tool calls
-- **Summary:** session totals and timing
-- **Agent Flow Chart:** parent, subagents, and tool handoffs
-- **Cache Explorer:** context reuse
-
-For the actual Agent Debug Logs file, open VS Code's Command Palette and run:
-
-**Developer: Open Agent Debug Logs**
-
-Do not rely on the Chat response alone. Use the Logs view to confirm claims.
-
-### 5. Prepare a fallback
-
-Keep a screenshot or short recording of:
-
-- Three subagent branches
-- One successful tool call pair
-- One Agent Flow Chart
-- One Summary table
-
-Use the fallback only if a live run stalls or an agent host is unavailable.
-
-## Run Sequence
-
-### Step 1: Record a clean setup
-
-In Chat, send:
-
-```text
-Do not modify any files.
-
-Inspect these sources only:
-- tech-talks/copilot-chat-internals/README.md
-- slides/tech-talks/copilot-chat-internals/slides.js
-- .github/skills/validate-native-deck/SKILL.md
-
-Return only:
-1. The exact native-deck validation command.
-2. The README updated date.
-3. Whether the deck text contains "Agent Debug Logs".
-
-Keep the answer under 10 lines.
-```
-
-What to show:
-
-1. Point to the skill/tool row in Chat.
-2. Switch to Agent Debug Logs **Logs**.
-3. Filter for `skill`, `discovery`, or `tool`.
-4. Expand the skill or file-read event.
-5. Say: "The chat result is the answer; the log proves discovery and execution."
-
-Look for:
-
-- The `validate-native-deck` skill loading
-- A discovery event
-- Paired start and completion events
-- The exact file paths read
-
-If the skill is not listed, stop and confirm it is installed. Do not use the prompt alone to claim the skill ran.
-
-### Step 2: Create cross-family subagent fan-out
-
-Start this only after the first step appears in Logs.
-
-Send:
-
-```text
-/interrogate
-
-Do not modify any files.
-
-Inspect slides/tech-talks/copilot-chat-internals/slides.js.
-Three adversaries should produce findings about this demo:
-
-1. One menu label or setting in the deck is outdated.
-2. The current flowchart omits an important agent handoff.
-3. A live demo cue cannot be reproduced from this workspace.
-
-Every finding must include:
-- the exact command or file read that proved it
-- the output or result
-- why it breaks the demo
-
-Drop a finding unless a run proved it.
-Leave style and naming out of the result.
-Return a compact table: seat, model, verified finding, command, result.
-```
-
-What to show:
-
-1. **At the prompt:** say "One request becomes several bounded jobs."
-2. **In Chat:** point out the three subagent cards or progress rows.
-3. **In Agent Debug Logs:** switch to **Logs** and expand the subagent entries.
-4. **In Agent Debug Logs:** switch to **Agent Flow Chart**.
-5. Point out:
-   - The parent agent
-   - Three subagent branches
-   - Child tool calls
-   - The join or final answer
-
-Look for:
-
-- Three `task` or subagent starts
-- Three distinct model families
-- Overlapping start times
-- Child tool-call start/completion pairs
-- A final merged table in Chat
-
-Say: "The flow chart shows the work, not a diagram we invented after the fact."
-
-If this run has different models, do not invent their names. Read the model field from the log.
-
-### Step 3: Use `/troubleshoot` to reconstruct the run
-
-Send:
-
-```text
-/troubleshoot
-
-Do not modify any files.
-
-Summarize this session chronologically:
-- skills loaded
-- subagents started
-- tool calls and durations
-- model changes
-- permissions
-- failures
-
-Then produce:
-1. A Mermaid flowchart
-2. A compact ASCII fallback
-
-Keep private prompt content and repository secrets out of the output.
-Confirm the important claims against the Logs view.
-```
-
-What to show:
-
-1. Read the `/troubleshoot` chronological summary aloud.
-2. Point to one skill-load event in Logs.
-3. Point to one subagent branch in Agent Flow Chart.
-4. Expand one tool call to show start, completion, and duration.
-5. Compare the `/troubleshoot` Mermaid flowchart with the native Agent Flow Chart.
-
-The reconciliation line is:
-
-> The chat diagram is a reconstruction. The Agent Flow Chart and Logs are the ground truth.
-
-## 4-Minute Presenter Track
-
-| Time | Action | Point to |
+| Session | What it is | Where it shows up in the talk |
 |---|---|---|
-| 0:00–0:30 | Start in a fresh chat | Session breadcrumb and no earlier turns |
-| 0:30–1:00 | Send Prompt 1 | Skill/tool row in Chat |
-| 1:00–1:25 | Open Logs | Skill or discovery event |
-| 1:25–2:25 | Send Prompt 2 | Subagent cards and model names |
-| 2:25–3:00 | Open Agent Flow Chart | Parent-to-child handoffs |
-| 3:00–3:35 | Expand one tool call | Start/completion and duration |
-| 3:35–4:00 | Run `/troubleshoot` | Reconstruction beside ground truth |
+| **Live** | `/pstack-ghcp:interrogate` review of this deck, started in Part 1 | Kickoff and a closing glance at its result |
+| **A: snarky commit** | One request that handed a commit to the Deploy agent (`agent-host-copilotcli:/47b30…`) | Part 2: why the agent made each decision |
+| **B: interrogate** | Read-only review with three adversaries on three model families, then `/troubleshoot` (`6dec45ab…`) | Part 3: handoffs and report-backs; Part 4: `/troubleshoot` |
 
-## Exact Things to Say
+The numbers on the slides come from the recorded events for Sessions A and B. The panel can count or label differently, so read its own values aloud.
 
-Use these lines instead of narrating the UI:
+## Prepare before the talk
 
-- "A debug log is a trail of events, not a transcript of the model's confidence."
-- "Discovery tells us whether VS Code found the customization."
-- "The Logs view tells us what actually ran."
-- "The flow chart tells us who handed work to whom."
-- "Timing belongs with evidence: the log pairs start and completion."
-- "The agent can explain the run, but you confirm it in the recorded events."
+1. Open `CopilotTraining` in VS Code on the Copilot harness. Confirm model access, network access, and organizational policy for the demonstration.
+2. Confirm that the [pstack-ghcp](https://github.com/TsuyoshiUshio/pstack-ghcp) plugin is installed and that `/pstack-ghcp:interrogate` appears in the chat picker.
+3. Search Settings for `agentDebugLog` and confirm `chat.agentHost.agentDebugLog.enabled` is on. Capture starts with the next run.
+4. Open **Developer: Open Agent Debug Logs**. Confirm that Sessions A and B appear in the session list, and note the label each one shows.
+5. **Session A:** confirm the Flow Chart shows the Deploy subagent, the `ask_user` call, and the later git calls. Expand the `task` call and find the line about stopping on unrelated changes.
+6. **Session B:** open panel-3's first events and confirm the system message and the user message (its assignment) are visible. In the parent's Logs, find the notification events and the three `read_agent` calls, and note how the panel labels them.
+7. In Session B's chat, confirm that `/troubleshoot` resolves to the Copilot harness skill and that its recorded answer matches slide 32.
+8. Review the workspace, open tabs, and the recorded sessions for material unsuitable for display. Logs can contain prompts, code, paths, and tool inputs and outputs. Never expose credentials or secrets.
 
-## Fallback if the Live Fan-Out Is Slow
+## 1. Meet pstack (minutes 3–12)
 
-Use the recorded screenshot or video and walk the run in this order:
+1. **pstack slide.** Name the lineage and the idea: go deep first, prove the work, then parallelize.
+2. **Start the live run (slide 6).** In a fresh Agent chat, submit:
 
-1. Fresh chat
-2. Skill/discovery event
-3. Subagent branches
-4. Paired tool call
-5. Agent Flow Chart
-6. `/troubleshoot`
+   ```text
+   /pstack-ghcp:interrogate
 
-Do not imply that an absent or stalled subagent ran. Label the fallback as a recording.
+   Do not modify any files. Inspect slides.js for this talk.
+   Adversary 1: prove a menu label or setting is out of date.
+   Adversary 2: prove the flow chart misses a handoff.
+   Adversary 3: prove a demo cue cannot be reproduced.
+   For each finding, give the exact command or file read, the result, and why it matters.
+   ```
 
-## What to Collect After Rehearsal
+   Approve read-only tool requests as they appear, then return to the deck while it works.
+3. **Skills slide.** Talk through `/interrogate`, `/arena`, `/blast-radius`, `/unslop`, and the panel seats while the run continues.
+4. **Panel tour.** Open **Developer: Open Agent Debug Logs**. Point to the session list, the breadcrumb, Summary, Flow Chart, Logs, and Cache Explorer. The live run takes a moment to appear, so we read the recorded runs.
+5. **Chat Debug View aside.** No demo. It covers the Local harness, which VS Code 1.146 deprecated and which is removed in February 2027. Agent Debug Logs covers the Copilot harness. To move a session, start a new one and pick Copilot under Session Target.
 
-Keep only a safe, redacted note containing:
+If `/interrogate` is unavailable, submit the same request without the command and say so. Sessions A and B cover every deep dive either way.
 
-- VS Code and harness versions
-- Capture settings enabled
-- Model families observed
-- Prompt 1–3 timings
-- One start/completion sample
-- One flow-chart screenshot
-- Any permission prompt or failure
+## 2. Follow the decisions (minutes 12–27)
 
-Remove prompts, file paths, source snippets, or customer data before sharing the record.
+1. **Chat window.** Open Session A's chat. Read the request, the stopped Deploy card, the question, and the final commit.
+2. **Flow Chart.** Open Session A's chart and select Deploy: model, source, tool calls, result.
+3. **Which agent?** Open `.github/agents/deploy.agent.md` and read its `description`. Point to the words it shares with the request.
+4. **What did the parent ask for?** In Logs, expand the `task` call and read the prompt the parent wrote: pre-flight, never amend, stop and report on unrelated changes.
+5. **Which model?** Expand Deploy's completion event and read the model and its source, the agent definition. Point to the `model:` and `tools:` lines in `deploy.agent.md`.
+6. **Why stop?** In Tree view, expand Deploy: three file reads, one `git status/diff/branch` call (28.1 s), then the report.
+7. **Who decides?** Turn on the Tool calls filter and sort by duration. `ask_user` waited 119.4 s while I chose.
+8. **Who finishes?** Show the parent's later git calls: fetch and worktree, commit and push, verify and clean up. Commit `669e99c`.
+
+## 3. Read the handoffs (minutes 27–41)
+
+1. **Flow Chart.** Open Session B's chart. Three seats, three model families, started in the same second. Select panel-3.
+2. **Assignments.** Expand each `task` call and read the claim each seat had to prove.
+3. **A seat's first messages.** Open panel-3's first events: the system message from its agent definition, then the user message with its assignment.
+4. **Report-backs.** In the parent's Logs, show the task calls returning at once, the parent's "waiting" response, the completion events, the notifications, and the three `read_agent` calls. Expand one `read_agent` result and read the seat's report.
+5. **One seat's lane.** Switch to Tree view and expand panel-3. Point to the parallel globs that took 67–70 s each.
+6. **Re-verification.** Show the parent's 20:36:42 `Get-Command code -All` and the 20:36:55 read of `nls.messages.json`. The seat guessed the install path; the parent found the real one and confirmed the finding.
+7. **Cache.** Optional: open Cache Explorer at the 20:37:08 turn, where reuse fell from 99% to 7%.
+8. **Findings.** Open `slides.js` and show the corrected speaker cue. The findings rewrote this deck.
+
+## 4. Ask /troubleshoot (minutes 41–49)
+
+1. **Uses.** Slow requests, tool failures, customization loading, and reconstructing what happened.
+2. **The prompt.** Scroll to Session B's recorded `/troubleshoot` request and answer. When time allows, send this in the live chat after the review finishes:
+
+   ```text
+   /troubleshoot
+
+   Do not modify files.
+   Summarize this session chronologically: skills loaded, subagents started,
+   tool calls and durations, model changes, permissions, failures.
+   Then produce a Mermaid flowchart and a compact ASCII fallback.
+   Confirm the important claims against the Logs view.
+   ```
+
+3. **Check two claims.** In the parent's Logs, find the 20:33:18 arena skill and the 20:33:38 `task` × 3: arena shaped the plan, and the parent's task calls launched the seats. Then compare tool counts: the answer reported 62 starts and 61 completions; the finished log shows 62 and 62, because one call was still running when it counted.
+4. **Keep and share.** Point to the capture setting and the Export and Import controls without exporting.
+
+## 5. Close (minutes 49–55)
+
+Glance at the live run's result if it has finished, then return to the deck for the before-and-after note, Today, and questions.
+
+## Slide-to-VS Code route
+
+| Target | Slides | Live observation |
+|---|---|---|
+| 0–3 min | 1–3 · title, question, contents | Introduce the question |
+| 3–12 min | 4–9 · Meet pstack | Live `/interrogate` kickoff, panel tour |
+| 12–27 min | 10–19 · Follow the decisions | Session A chat, Flow Chart, `deploy.agent.md`, task prompt, tool timing, worktree commit |
+| 27–41 min | 20–28 · Read the handoffs | Session B chart, assignments, panel-3 messages, notifications, `read_agent`, re-verification |
+| 41–49 min | 29–34 · Ask /troubleshoot | Recorded answer, two claims checked in Logs, export controls |
+| 49–55 min | 35–38 · Close and questions | Live run result, then references |
+
+## Sharing boundary
+
+Show the export control without transmitting a session. Before a real export is shared, an authorized owner reviews it, removes sensitive prompts, paths, source content, tool inputs and outputs, and secrets, and checks the recipient and retention policy. When the export cannot be made safe, share a short redacted note instead. Telemetry export needs an approved destination and access policy and is outside this demo.
+
+First-party references: [Debug chat interactions](https://code.visualstudio.com/docs/agents/agent-troubleshooting/chat-debug-view), [Cache Explorer](https://code.visualstudio.com/docs/agents/agent-troubleshooting/cache-explorer), [Troubleshoot agents](https://code.visualstudio.com/docs/agents/agent-troubleshooting/troubleshooting), [Use subagents](https://code.visualstudio.com/docs/agents/run/subagents), and [Agent customization overview](https://code.visualstudio.com/docs/agent-customization/overview). The `/interrogate` skill and panel seats come from the [pstack-ghcp](https://github.com/TsuyoshiUshio/pstack-ghcp) community plugin.

@@ -1,983 +1,672 @@
-/*
-  Copilot Chat Internals — deck data and speaker notes.
-  Structure follows the approved recipe tech-talks/copilot-chat-internals/deck.recipe.yml
-  (2026-11-06 restructure). Facts: VS Code release notes v1.110–v1.145 and docs under
-  /docs/agents and /docs/agent-customization, gathered 2026-11-06. Items whose version or
-  exact wording is unconfirmed carry [verify] in the notes.
-*/
+/* Four-part, session-driven structure approved 2026-12-01; see deck.recipe.yml and walkthrough.md.
+   Session A (snarky commit) and Session B (interrogate + troubleshoot) are recorded Copilot-harness sessions from 2026-11-30. */
 (() => {
   const S = (id, part, title, more = {}) => ({ id, part, title, section: part ? `Part ${part}` : 'Frame', ...more });
-
+  const SRC = {
+    debug: { label: 'Debug chat interactions', href: 'https://code.visualstudio.com/docs/agents/agent-troubleshooting/chat-debug-view' },
+    trouble: { label: 'Troubleshoot agents', href: 'https://code.visualstudio.com/docs/agents/agent-troubleshooting/troubleshooting' },
+    custom: { label: 'Custom agents', href: 'https://code.visualstudio.com/docs/agent-customization/overview' },
+    context: { label: 'Context in agent sessions', href: 'https://code.visualstudio.com/docs/agents/concepts/context' },
+    cache: { label: 'Cache Explorer', href: 'https://code.visualstudio.com/docs/agents/agent-troubleshooting/cache-explorer' },
+    sub: { label: 'Use subagents', href: 'https://code.visualstudio.com/docs/agents/run/subagents' },
+    monitor: { label: 'Monitor agents with OpenTelemetry', href: 'https://code.visualstudio.com/docs/agents/guides/monitoring-agents' },
+    mcp: { label: 'Manage MCP servers', href: 'https://code.visualstudio.com/docs/agents/run/manage-mcp-servers' },
+    pstack: { label: 'pstack-ghcp', href: 'https://github.com/TsuyoshiUshio/pstack-ghcp' },
+    harness: { label: 'VS Code retires the Local harness in February 2027', href: 'https://github.blog/changelog/2026-11-16-vs-code-retires-the-local-harness-in-february-2027/' },
+    harnessBlog: { label: 'The Copilot harness: building on a shared foundation', href: 'https://code.visualstudio.com/blogs/2026/11/18/copilot-harness' }
+  };
+  const REGIONS = {
+    sessions: { title: 'Sessions', q: 'Which run am I reading?', z: 'remote', tag: 'Parts 2–3' },
+    summary: { title: 'Summary', q: 'How big was the run?', z: 'accent', tag: 'Part 3' },
+    logs: { title: 'Logs + filters', q: 'What happened, in order?', z: 'local', tag: 'Parts 2–4' },
+    flow: { title: 'Agent Flow Chart', q: 'Who did each step?', z: 'purple', tag: 'Parts 2–3' },
+    cache: { title: 'Cache Explorer', q: 'What changed between requests?', z: 'orange', tag: 'Part 3' },
+    share: { title: '✨ Share', q: 'Who else needs to see it?', z: 'green', tag: 'Part 4' }
+  };
+  const SESSIONS = ['Live: /interrogate', 'A: snarky commit', 'B: interrogate'];
   const slides = [
     S('title', 0, 'Copilot Chat Internals', {
-      chrome: false,
-      subtitle: 'Read the Evidence Every Agent Run Leaves',
-      tagline: 'What loaded, what was sent, what it did, and the trail you keep.',
-      meta: 'CopilotTraining · Practitioner Tech Talk · VS Code 1.110–1.145'
+      chrome: false, visual: 'run-inspector', subtitle: 'Check a multi-agent workflow before you trust it',
+      tagline: 'Two recorded runs and one live one, read in Agent Debug Logs.',
+      meta: 'CopilotTraining · Practitioner Tech Talk'
     }),
-    S('core-question', 0, 'Why didn\'t the agent do what I expected, and how do I find out?', {
-      pill: 'core question',
-      subtitle: 'Every agent run leaves evidence. Read it in order and the surprise has an address.',
-      highlight: 'Ask four questions in order: did it load, what was sent, what it did, and can I keep the trail.',
-      routing: ['loaded?', 'sent?', 'done?', 'kept?'], routingLabel: 'Ask in order',
+    S('core-question', 0, 'Before I trust a multi-agent workflow, how do I check its work?', {
+      pill: 'the question', subtitle: 'One command can start several agents on several models. Each one makes decisions you never see in the chat.',
+      highlight: 'Agent Debug Logs keeps the decisions, the handoffs, and the reports. We’ll read all three.',
+      routing: ['pstack', 'decisions', 'handoffs', '/troubleshoot'], routingLabel: 'Check',
       roles: [
-        { icon: '🧑‍💻', title: 'Developer', description: 'Find why the agent skipped a rule or a tool, in minutes.' },
-        { icon: '🧭', title: 'Team lead', description: 'Check that shared instructions reach every teammate\'s runs.' },
-        { icon: '🏗️', title: 'Platform engineer', description: 'Send agent traces to the dashboards the team already reads.' }
+        { icon: '🧑‍💻', title: 'Developer', description: 'Know why an agent did what it did before acting on it.' },
+        { icon: '🧭', title: 'Team lead', description: 'Review a teammate’s agent run from its record.' },
+        { icon: '🏗️', title: 'Platform engineer', description: 'Decide which agents may act, and how runs are shared.' }
       ],
       stats: [
-        { title: '4 questions', description: 'One order that rules out whole classes of cause.' },
-        { title: '1 view per question', description: 'Know where each answer lives in VS Code.' },
-        { title: 'A trail to share', description: 'Logs and traces a teammate can open later.' }
+        { title: 'One live run', description: '/interrogate on this talk, started in the first ten minutes.' },
+        { title: 'Two recorded runs', description: 'A snarky commit and an adversarial review.' },
+        { title: 'One habit', description: 'Read the decision, the handoff, and the report.' }
       ]
     }),
-    S('contents', 0, 'Four Questions, Four Places to Look', {
-      pill: 'agenda · four parts',
-      sections: [
-        { icon: '📥', title: 'Did My Setup Load?', subtitle: 'Customizations and Discovery', blurb: 'See every instruction, agent, skill, and hook, and whether it loaded.', slide: 6 },
-        { icon: '🔍', title: 'What Did the Model Receive?', subtitle: 'Chat Debug view and context', blurb: 'Read the exact prompt, the context window, and cache reuse.', slide: 11 },
-        { icon: '🧭', title: 'What Did the Agent Do?', subtitle: 'Agent Debug Logs and /troubleshoot', blurb: 'Follow tools, hooks, and subagents, then let the agent explain the run.', slide: 18 },
-        { icon: '🧾', title: 'Keep the Trail', subtitle: 'File logs and OpenTelemetry', blurb: 'Persist, share, and observe agent runs as a team.', slide: 29 }
-      ]
-    }),
-    S('what-changed', 0, 'What Changed Since v1.110', {
-      scene: 'rows', pill: 'before we start · what changed',
-      subtitle: 'If you learned this in early 2026, update these names and habits.',
-      labelW: 320,
-      rows: [
-        { label: 'Diagnostics action', detail: 'Replaced by the Agent Debug panel (v1.110)', tag: 'removed', z: 'orange' },
-        { label: 'Edit Mode', detail: 'Removed in v1.126; use Agent mode or a custom agent', tag: 'removed', z: 'orange' },
-        { label: 'Agent Debug panel', detail: 'Now Developer: Open Agent Debug Logs (v1.116)', tag: 'renamed', z: 'local' },
-        { label: 'Debug log settings', detail: 'Two settings merged into fileLogging.enabled (v1.116)', tag: 'merged', z: 'local' },
-        { label: 'Thinking settings', detail: 'Effort settings replaced by the model picker (v1.113)', tag: 'replaced', z: 'local' },
-        { label: 'Customizations', detail: 'Now the Agent Customizations editor; same command', tag: 'renamed', z: 'local' },
-        { label: '/docs/copilot/*', detail: 'Docs moved to /docs/agents and /docs/agent-customization', tag: 'moved', z: 'purple' }
+    S('contents', 0, 'Four questions, one panel', {
+      pill: 'today in VS Code', sections: [
+        { icon: '🧰', title: 'Meet pstack', subtitle: 'Skills and agents · live /interrogate', blurb: 'What does one command set in motion?', slide: 4 },
+        { icon: '🧭', title: 'Follow the decisions', subtitle: 'Session A · snarky commit', blurb: 'Why did the agent do that?', slide: 10 },
+        { icon: '📨', title: 'Read the handoffs', subtitle: 'Session B · interrogate', blurb: 'What did the agents say to each other?', slide: 20 },
+        { icon: '🩺', title: 'Ask /troubleshoot', subtitle: 'Reconstruct, then check', blurb: 'Which parts of the story hold up?', slide: 29 }
       ]
     }),
 
-    /* Close */
-    S('one-surprise', 0, 'One Ignored Rule, Four Questions', {
-      scene: 'signals', pill: 'the surprise',
-      subtitle: 'The agent added an orders endpoint and skipped the team rule: log every request with its correlation ID.',
-      rows: [
-        { label: 'Did it load?', description: 'Did VS Code find the instruction file and apply it to this file?', tag: 'Discovery', z: 'local' },
-        { label: 'What was sent?', description: 'Is the rule text inside the prompt the model received?', tag: 'Chat Debug view', z: 'remote' },
-        { label: 'What did it do?', description: 'Which tools, hooks, and subagents ran, and what failed?', tag: 'Agent Debug Logs', z: 'github' },
-        { label: 'Can I keep it?', description: 'Can a teammate open the same evidence tomorrow?', tag: 'File log + OTel', z: 'runtime' }
+    S('part-1', 1, 'What does one command set in motion?', { scene: 'opener',
+      subtitle: 'pstack turns a single slash command into a plan, several agents, and a verified result.',
+      cards: [{ icon: '🧰', title: 'pstack', blurb: 'Skills and agents' }, { icon: '🎯', title: '/interrogate', blurb: 'Adversaries that prove it' }, { icon: '🔍', title: 'Agent Debug Logs', blurb: 'Where the record lands' }],
+      terminal: { context: 'Chat · Copilot harness', detail: '/pstack-ghcp:interrogate' } }),
+    S('pstack', 1, 'pstack: go deep first, then go fast', {
+      scene: 'pstack-intro', pill: 'the plugin we’re using today',
+      subtitle: 'A community plugin for GitHub Copilot. Give it a goal; it picks a rigorous workflow and proves the result.',
+      lineage: [
+        { name: 'pstack', by: 'Lauren Tan (poteto) · the original method' },
+        { name: 'pstack-claude', by: 'Michael Denyer · ported to more tools' },
+        { name: 'pstack-ghcp', by: 'Tsuyoshi Ushio · built for Copilot' }
       ],
-      footnote: 'Each answer rules out a whole class of cause before you touch the prompt.'
-    }),
-
-    /* Part 1 — Did my setup load? */
-    S('part-1', 1, 'Did My Setup Load?', {
-      scene: 'opener',
-      subtitle: 'Most surprises start before the model sees anything: a file VS Code skipped, rejected, or never found.',
-      cards: [
-        { icon: '🗂️', title: 'Inventory', blurb: 'What VS Code found' },
-        { icon: '📥', title: 'Discovery', blurb: 'Loaded, skipped, rejected' },
-        { icon: '🧹', title: 'Lint', blurb: 'Catch conflicts early' }
-      ],
-      terminal: { context: 'Chat: Open Customizations', detail: 'source and errors for every file' }
-    }),
-    S('customizations-editor', 1, 'Every Customization, With Its Source and Errors', {
-      scene: 'rows', pill: 'did it load? · agent customizations editor',
-      subtitle: 'Chat: Open Customizations lists what VS Code found for this workspace, file by file.',
-      labelW: 300,
-      rows: [
-        { label: 'Instructions', detail: 'copilot-instructions.md, AGENTS.md, and each .instructions.md with its folder' },
-        { label: 'Prompts', detail: 'Reusable .prompt.md files you start with a slash command' },
-        { label: 'Custom agents', detail: 'release.agent.md shows a frontmatter error on its row', tag: 'error', z: 'orange', hl: true },
-        { label: 'Skills', detail: 'SKILL.md folders the agent can load on demand' },
-        { label: 'Hooks', detail: 'Commands that run at agent lifecycle events' },
-        { label: 'MCP servers', detail: 'Configured and discovered servers, including those from plugins' },
-        { label: 'Plugins, canvases', detail: 'Installed bundles; Canvases joined the editor in v1.144' }
+      facts: ['43 skills', '9 agents', 'v0.10.0', 'MIT'],
+      stat: { label: 'PICKED THE EXPECTED WORKFLOW', value: '34/36', detail: ['runs with pstack-ghcp', '6/36 with no plugin'], source: 'The project’s own evaluation' },
+      why: [
+        { icon: '🎯', title: 'Give it a goal', detail: '/poteto-mode picks the workflow: debug, plan, build, review, or refactor.', z: 'purple' },
+        { icon: '🧪', title: 'It proves the work', detail: 'You get the cause, the fix, and the failing and passing output.', z: 'green' },
+        { icon: '🧠', title: 'Several models, one problem', detail: 'Role agents pin their own models, so a review hears from different model families.', z: 'remote' },
+        { icon: '🔒', title: 'Local and inspectable', detail: 'No server and no telemetry, plus a decision trail whenever you ask.', z: 'local' }
       ]
     }),
-    S('discovery-events', 1, 'Discovery Says Loaded, Skipped, or Rejected', {
-      scene: 'rows', pill: 'did it load? · discovery events',
-      subtitle: 'Turn on capture, reproduce, then filter Agent Debug Logs to Discovery: one event per customization, with the reason.',
-      labelW: 330, colLabels: ['How to see it', 'Do this', ''],
-      rows: [
-        { label: '1 · Before you reproduce', detail: 'Enable chat.agentHost.agentDebugLog.enabled (Local harness: github.copilot.chat.agentDebugLog.fileLogging.enabled). Capture is not retroactive.', tag: 'setting', z: 'accent' },
-        { label: '2 · Open the panel', detail: 'Chat view ... menu > Show Agent Debug Logs, or Developer: Open Agent Debug Logs', tag: 'command', z: 'accent' },
-        { label: '3 · Filter the Logs view', detail: 'Pick the affected session, then filter events to Discovery', tag: 'filter', z: 'accent' },
-        { label: 'copilot-instructions.md', detail: 'Repository-wide instructions applied to the request', tag: 'loaded', z: 'green', indent: 1 },
-        { label: 'api-logging.instructions.md', detail: 'applyTo pattern did not match the edited file', tag: 'skipped', z: 'orange', hl: true, indent: 1 },
-        { label: 'release.agent.md', detail: 'Frontmatter could not be parsed', tag: 'rejected', z: 'orange', indent: 1 }
-      ],
-      footnote: 'A silent miss becomes a visible line with a reason.'
-    }),
-    S('applyto-miss', 1, 'A Glob That Misses Skips the Rule Silently', {
-      scene: 'rows', pill: 'did it load? · worked example',
-      subtitle: 'Put the rule\'s pattern beside the file the agent touched. Patterns match from the workspace root.',
-      labelW: 330, colLabels: ['Step', 'Where to look · what you see', ''],
-      rows: [
-        { label: '1 · Read the pattern', detail: 'Chat: Open Customizations > Instructions > open the file. Frontmatter: applyTo: src/api/**/*.ts' },
-        { label: '2 · Find the touched file', detail: 'Agent Debug Logs > Logs view > expand the edit tool call: services/orders/handler.ts', z: 'orange', hl: true },
-        { label: '3 · Compare, read the reason', detail: 'No match from the root. Expand the Discovery event for api-logging.instructions.md', tag: 'skipped', z: 'orange' },
-        { label: '4 · Fix, then rerun', detail: 'applyTo: src/api/**/*.ts, services/**/*.ts. Repeat the task in a new chat; the same event shows', tag: 'loaded', z: 'green' }
-      ],
-      footnote: 'Verify the fix the same way: the next run shows the file as loaded.'
-    }),
-    S('evaluations-lint', 1, 'Lint the Rules Before a Run', {
-      scene: 'rows', pill: 'did it load? · instruction linting',
-      subtitle: 'The Chat Customizations Evaluations extension reads a customization file and puts each finding in the Problems panel.',
-      labelW: 330, colLabels: ['How to run it', 'Do this · what you see', ''],
-      rows: [
-        { label: '1 · Install once', detail: 'Extensions view: Chat Customizations Evaluations (Microsoft). Uses your Copilot sign-in; no API key.', tag: 'extension', z: 'accent' },
-        { label: '2 · Analyze the file', detail: 'Open the .instructions.md, select the beaker icon in the editor title bar, or type /analyze-prompt in chat', tag: 'command', z: 'accent' },
-        { label: '3 · Open Problems', detail: 'Ctrl+Shift+M (Cmd+Shift+M). Each finding links to its line.', tag: 'panel', z: 'accent' },
-        { label: 'Line 9 vs line 4', detail: '"Never log request bodies" contradicts "Log the full request body"', tag: 'contradiction', z: 'orange', hl: true, indent: 1 },
-        { label: 'Line 12', detail: '"Keep log output reasonable." Reasonable is undefined', tag: 'ambiguous', z: 'orange', indent: 1 }
-      ],
-      footnote: 'Fix the line, analyze again, and the finding clears before any agent run.'
-    }),
-
-    /* Part 2 — What did the model receive? */
-    S('part-2', 2, 'What Did the Model Receive?', {
-      scene: 'opener',
-      subtitle: 'A loaded file still has to reach the prompt, fit the window, and survive compaction.',
-      cards: [
-        { icon: '📨', title: 'Request', blurb: 'The exact prompt sent' },
-        { icon: '📏', title: 'Window', blurb: 'Tokens, compaction, credits' },
-        { icon: '♻️', title: 'Cache', blurb: 'Where requests diverge' }
-      ],
-      terminal: { context: 'Developer: Show Chat Debug View', detail: 'per model request' }
-    }),
-    S('chat-debug-anatomy', 2, 'Five Sections per Model Request', {
-      scene: 'rows', pill: 'what was sent? · chat debug view',
-      subtitle: 'Developer: Show Chat Debug View opens each request the agent made to the model.',
-      labelW: 280,
-      rows: [
-        { label: 'System prompt', detail: 'Base instructions plus the customizations that loaded for this request', z: 'purple', hl: true },
-        { label: 'User prompt', detail: 'Your message as the model received it' },
-        { label: 'Context', detail: 'Files, selections, and references attached to the request' },
-        { label: 'Response', detail: 'The model\'s reply, including any tool calls it requested' },
-        { label: 'Tool responses', detail: 'What each tool returned to the model' }
-      ]
-    }),
-    S('prove-in-prompt', 2, 'Find the Rule Text in the System Prompt', {
-      scene: 'signals', pill: 'what was sent? · the proof move',
-      subtitle: 'Search the system prompt for a phrase only your rule uses, such as "correlation ID".',
-      rows: [
-        { label: 'Text is there', description: 'The model received the rule; inspect what it did next', tag: 'Part 3', z: 'green' },
-        { label: 'Text is absent', description: 'The model never saw it; go back to Discovery', tag: 'Part 1', z: 'orange' },
-        { label: 'Text is partial', description: 'A summary may have replaced older turns', tag: 'Compaction', z: 'purple' }
-      ],
-      footnote: 'Absent text settles the question: the model cannot follow a rule it never received.'
-    }),
-    S('context-window', 2, 'The Context Indicator Shows Room and Cost', {
-      scene: 'scorecard', pill: 'what was sent? · context window',
-      subtitle: 'Select the context window control in the Chat view, or open the session info popover.',
-      cards: [
-        { icon: '🔢', title: 'Tokens used', description: 'How much of the window this session fills, accurate for BYOK models since v1.120.' },
-        { icon: '📊', title: 'Percent full', description: 'A rising gauge predicts compaction before it happens.' },
-        { icon: '💳', title: 'Session cost', description: 'AI credits for the session beside token use (v1.126).' },
-        { icon: '📐', title: 'Context size', description: 'Choose the window per model in the picker, up to 1M tokens on some models.' }
-      ]
-    }),
-    S('compaction', 2, 'Compaction Summarizes; You Can Steer It', {
-      scene: 'scorecard', pill: 'what was sent? · compaction',
-      subtitle: 'Near the limit, VS Code summarizes older turns; details from early messages can be summarized or omitted.',
-      cards: [
-        { icon: '🗜️', title: 'Automatic', description: 'Older turns become a summary in the background, reusing the prompt cache (v1.121).' },
-        { icon: '🎯', title: '/compact focus on X', description: 'Compact now and tell the summary what to keep.' },
-        { icon: '🆕', title: 'New chat in session', description: 'Keeps files and changes, drops the conversation history.' },
-        { icon: '🧪', title: 'Subagent', description: 'Isolates a side task in its own context; nothing is summarized.' }
-      ]
-    }),
-    S('smaller-context', 2, 'Less Noise Reaches the Window', {
-      scene: 'showdown', pill: 'what was sent? · smaller context',
-      subtitle: 'Two mechanisms explain why the model saw less than the terminal printed.',
-      leftLabel: 'Without', rightLabel: 'With compression and deferred tools',
-      pairs: [
-        { left: { label: 'Raw terminal output', note: 'npm install noise, long ls -l listings' }, right: { label: 'Compressed output (Preview)', note: 'chat.tools.compressOutput.enabled trims noise before the model reads it (v1.120)', z: 'local' } },
-        { left: { label: 'Every diff hunk verbatim', note: 'Lockfile and snapshot diffs included' }, right: { label: 'Large hunks collapsed', note: 'Lockfile and snapshot diffs stripped', z: 'local' } },
-        { left: { label: 'Every tool schema up front', note: 'Large fixed cost on each request' }, right: { label: 'Core tools plus tool search', note: 'About 30 core tools load; the rest load on demand (v1.121)', z: 'purple' } }
-      ],
-      outcomeLeft: { icon: '!', label: 'The window fills with output nobody reads' },
-      outcomeRight: { icon: '✓', label: 'Room for code, rules, and history' }
-    }),
-    S('cache-explorer', 2, 'Cache Explorer Finds the First Divergence', {
-      scene: 'rows', pill: 'what was sent? · cache explorer',
-      subtitle: 'When the Summary shows low cache reuse, compare a turn with the request before it and find where they stop matching.',
-      labelW: 330, colLabels: ['Step', 'Where to look · what you see', ''],
-      rows: [
-        { label: '1 · Confirm the symptom', detail: 'Agent Debug Logs > select the session description in the breadcrumb > Summary: low cache reuse with high duration or input tokens', tag: 'summary', z: 'accent' },
-        { label: '2 · Open, pick a turn', detail: 'Select Cache Explorer, then a low-reuse turn in the side panel; it compares with the previous request', tag: 'side panel', z: 'accent' },
-        { label: '3 · Find the divergence', detail: 'Prompt signature: system instructions match; tool definitions diverge (an MCP server was enabled between turns)', tag: 'first divergence', z: 'orange', hl: true },
-        { label: '4 · Read what changed', detail: 'Expand Tool definitions under Components to see the text diff', tag: 'components', z: 'accent' },
-        { label: '5 · One change, rerun', detail: 'Server not needed? Choose tools before a new session, repeat both requests, compare reuse, duration, and quality', tag: 'compare', z: 'green' }
-      ],
-      footnote: 'The diff explains the cache metric; it does not prove how the provider processed or billed the request.'
-    }),
-
-    /* Part 3 — What did the agent do? */
-    S('part-3', 3, 'What Did the Agent Do?', {
-      scene: 'opener',
-      subtitle: 'Follow every tool call, hook, and subagent, then let the agent explain its own run.',
-      cards: [
-        { icon: '📜', title: 'Events', blurb: 'Logs, Summary, flow chart' },
-        { icon: '🧩', title: 'Subagents', blurb: 'Separate transcripts' },
-        { icon: '💬', title: 'Explanation', blurb: '/troubleshoot, then proof' }
-      ],
-      terminal: { context: 'Developer: Open Agent Debug Logs', detail: 'Preview' }
-    }),
-    S('debug-logs-views', 3, 'Agent Debug Logs Has Four Views', {
-      scene: 'scorecard', pill: 'what did it do? · agent debug logs',
-      subtitle: 'Developer: Open Agent Debug Logs (Preview), or gear menu → View Agent Logs.',
-      cards: [
-        { icon: '📜', title: 'Logs', description: 'Every event, flat or as a tree, with filters.' },
-        { icon: '🧮', title: 'Summary', description: 'Totals for tool calls, tokens, errors, and duration.' },
-        { icon: '🔀', title: 'Agent flow chart', description: 'Handoffs between the agent, subagents, and tools.' },
-        { icon: '♻️', title: 'Cache Explorer', description: 'Prompt-cache reuse between consecutive requests.' }
-      ]
-    }),
-    S('logs-tree', 3, 'The Logs Tree Puts Every Step in Order', {
-      scene: 'logs-tree', pill: 'what did it do? · logs view',
-      subtitle: 'Tree mode nests each step under the request that caused it; filter to errors to jump to the failure.',
-      filters: [
-        { label: 'Model requests', z: 'purple' },
-        { label: 'Tool calls', z: 'accent' },
-        { label: 'Discovery', z: 'local' },
-        { label: 'Errors', z: 'orange', on: true }
-      ],
-      tree: [
-        { type: 'Discovery', z: 'local', text: 'Instructions, skills, and agents: loaded, skipped, rejected', status: 'done' },
-        { type: 'Model request', z: 'purple', text: 'Request 1: plan the change', status: 'done' },
-        { type: 'Tool call', z: 'accent', text: 'read_file  services/orders/handler.ts', mono: true, indent: 1, status: 'ok' },
-        { type: 'Subagent', z: 'runtime', text: 'Explore: find the existing logging helper', indent: 1, status: 'done' },
-        { type: 'Tool call', z: 'accent', text: 'search  "correlation id"', mono: true, indent: 2, status: 'ok' },
-        { type: 'MCP tool', z: 'orange', text: 'tracker · lookup_issue', mono: true, indent: 2, status: 'error', sz: 'orange', hl: true,
-          expand: ['error: the MCP server returned an error result', 'expand the event for the full message and its inputs'] },
-        { type: 'Hook', z: 'remote', text: 'PostToolUse: format the changed files', indent: 1, status: 'ok' },
-        { type: 'Model request', z: 'purple', text: 'Request 2: write the fix', status: 'done' }
-      ]
-    }),
-    S('summary-view', 3, 'Summary Totals the Session', {
-      scene: 'scorecard', pill: 'what did it do? · summary view',
-      subtitle: 'Click the session description in the breadcrumb to open it.',
-      cards: [
-        { icon: '🛠️', title: 'Tool calls', description: 'A spike points to a loop or a retry storm.' },
-        { icon: '🔢', title: 'Tokens', description: 'Where the window went, before you blame the model.' },
-        { icon: '⚠️', title: 'Errors', description: 'Any count above zero has an event worth opening.' },
-        { icon: '⏱️', title: 'Duration', description: 'Slow runs lead to the step that took the time.' }
-      ]
-    }),
-    S('flow-chart', 3, 'The Flow Chart Shows Who Handed Work to Whom', {
-      scene: 'flow-chart', pill: 'what did it do? · agent flow chart',
-      subtitle: 'Each node is the agent, a subagent, a tool, or a hook; each line is a handoff.',
-      nodes: [
-        { id: 'ask', kind: 'prompt', title: 'Your request', detail: 'Add correlation IDs', z: 'accent', x: 0, y: 230, w: 190 },
-        { id: 'main', kind: 'agent', title: 'Main agent', detail: 'Plans and edits files', z: 'purple', x: 250, y: 230, w: 230 },
-        { id: 'explore', kind: 'subagent', title: 'Explore', detail: 'Read-only research', z: 'runtime', x: 550, y: 70, w: 230, sel: true },
-        { id: 'term', kind: 'tool', title: 'Terminal', detail: 'Runs the tests', z: 'accent', x: 550, y: 230, w: 230 },
-        { id: 'hook', kind: 'hook', title: 'Format hook', detail: 'After each edit', z: 'remote', x: 550, y: 390, w: 230 },
-        { id: 'search', kind: 'tool', title: 'search', detail: 'Codebase search', z: 'accent', x: 850, y: 20, w: 200 },
-        { id: 'read', kind: 'tool', title: 'read_file', detail: 'Logging helpers', z: 'accent', x: 850, y: 150, w: 200 }
-      ],
-      edges: [['ask', 'main'], ['main', 'explore'], ['main', 'term'], ['main', 'hook'], ['explore', 'search'], ['explore', 'read']],
-      inspect: {
-        head: 'Selected: Explore',
-        lines: ['Handed off by the main agent', 'Runs in its own context window', 'Called search and read_file', 'Returned a summary to its parent']
-      },
-      hints: ['Summary → Agent Flow Chart', 'Pan and zoom', 'Select a node to inspect it']
-    }),
-    S('subagents', 3, 'Subagents Start Fresh and Stay Visible', {
-      scene: 'scorecard', pill: 'what did it do? · subagents',
-      subtitle: 'A subagent sees only what the parent passes it, so its evidence lives in its own transcript.',
-      cards: [
-        { icon: '🫙', title: 'Stateless start', description: 'No parent history unless the parent passes it in the request.' },
-        { icon: '👥', title: 'Peer transcript', description: 'Opens as a read-only peer chat in the Agents window (v1.128).' },
-        { icon: '📡', title: 'Live status', description: 'Model, elapsed time, and active tool shown inline (v1.131).' },
-        { icon: '💳', title: 'Cost on hover', description: 'Hover a subagent section to see its AI credits (v1.127).' }
-      ]
-    }),
-    S('reasoning-verbosity', 3, 'Choose the Effort and How Much You See', {
-      scene: 'signals', pill: 'what did it do? · reasoning',
-      subtitle: 'Hover a model in the picker to set effort and window; View Mode sets how the transcript shows the work.',
-      rows: [
-        { label: 'Thinking effort', description: 'Low, Medium, or High per model, set in the picker (v1.142)', tag: 'model picker', z: 'purple' },
-        { label: 'Conversation', description: 'Reasoning and tool calls in collapsed sections', tag: 'View Mode', z: 'local' },
-        { label: 'Compact', description: 'Default: tool calls preview live, then collapse to rows', tag: 'View Mode', z: 'local' },
-        { label: 'Verbose', description: 'Every reasoning step and tool call stays expanded', tag: 'View Mode', z: 'local' }
-      ],
-      footnote: 'View Mode is Experimental in v1.145: chat.persistentProgressVerbosity.'
-    }),
-    S('troubleshoot', 3, '/troubleshoot Reads the Run and Names the Cause', {
-      scene: 'terminal', termTitle: 'Chat · /troubleshoot (Preview)', pill: 'what did it do? · /troubleshoot',
-      subtitle: 'Copilot reads this session\'s debug events and answers one question.',
+    S('live-interrogate', 1, 'Let’s ask three adversaries to break this talk', {
+      scene: 'terminal', pill: 'live in VS Code', termTitle: 'Chat · Copilot harness',
+      subtitle: 'It runs for a few minutes. Session B is the same request, recorded earlier.',
       transcript: [
-        { type: 'user', text: '/troubleshoot Which customizations were loaded, and did any fail?' },
-        { type: 'thinking', label: 'Copilot:' },
+        { type: 'user', text: '/pstack-ghcp:interrogate' },
         { type: 'response', lines: [
-          'Loaded: copilot-instructions.md, AGENTS.md',
-          'Skipped: api-logging.instructions.md, applyTo src/api/**/*.ts did not match services/orders/handler.ts',
-          'Rejected: release.agent.md, frontmatter could not be parsed'
+          'Do not modify any files. Inspect slides.js for this talk.',
+          'Adversary 1: prove a menu label or setting is out of date.',
+          'Adversary 2: prove the flow chart misses a handoff.',
+          'Adversary 3: prove a demo cue cannot be reproduced.'
         ] },
         { type: 'divider' },
-        { type: 'outcome', mark: '?', text: 'Hypothesis: the logging rule never reached the model' },
-        { type: 'outcome', mark: '→', text: 'Next: confirm the skipped event in the Logs view' }
+        { type: 'outcome', mark: '→', text: 'Let it run while we look at what else pstack can do.' }
       ]
     }),
-    S('troubleshoot-explained', 3, '/troubleshoot Turns the Debug Log into Answers', {
-      scene: 'columns', pill: 'what did it do? · /troubleshoot',
-      subtitle: 'A Preview chat skill: it reads a session\'s captured debug events and answers the question you type after it.',
-      columns: [
-        { head: 'What it does', z: 'purple', items: [
-          { t: 'Reads the captured events', d: 'The same model requests, tool calls, discovery, and errors the Agent Debug Logs panel shows' },
-          { t: 'Answers one focused question', d: 'Type /troubleshoot, then the question or the symptom you saw', },
-          { t: 'Points at the evidence', d: 'Names the file, tool, or step involved so you can confirm it in the logs' }
-        ] },
-        { head: 'Where it works', z: 'local', items: [
-          { t: 'Agent Host sessions', d: 'Chat view and Agents window. Enable before you reproduce:' },
-          { t: '', d: 'chat.agentHost.agentDebugLog.enabled', mono: true },
-          { t: 'Local harness sessions', d: 'Enable file logging, then reload the window:' },
-          { t: '', d: 'github.copilot.chat.agentDebugLog .fileLogging.enabled', mono: true },
-          { t: 'Any captured session', d: '/troubleshoot #session, then pick the run' }
-        ] },
-        { head: 'What it finds', z: 'orange', items: [
-          { t: 'Customizations that did not load', d: 'Which customizations were loaded, and did any fail?', mono: true },
-          { t: 'Tools or subagents used or skipped', d: 'Which tool failed and what error did it return?', mono: true },
-          { t: 'Slow or token-heavy responses', d: 'What made this response slow?', mono: true },
-          { t: 'Network connectivity problems', d: 'Did any request fail to reach the service?', mono: true }
-        ] }
-      ],
-      band: 'Capture starts when logging is on: enable it, reproduce the problem, then ask.'
-    }),
-    S('troubleshoot-verify', 3, 'Confirm the Answer in the Logs View', {
-      scene: 'verify', pill: 'what did it do? · verify',
-      subtitle: 'The explanation is a hypothesis; the matching events are the proof.',
-      claim: {
-        who: '/troubleshoot said',
-        text: 'api-logging.instructions.md was skipped: applyTo src/api/**/*.ts did not match services/orders/handler.ts'
-      },
-      evidence: [
-        { view: 'Logs view · Discovery', line: 'api-logging.instructions.md  →  skipped', note: 'Same file, same reason: the pattern did not match', status: 'matches' },
-        { view: 'Chat Debug view · System prompt', line: 'no "correlation ID" text in the prompt', note: 'The rule never reached the model', status: 'matches' },
-        { view: 'After the fix · next run', line: 'api-logging.instructions.md  →  loaded', note: 'applyTo now covers the file; the rule text is in the prompt', status: 'verified' }
-      ],
-      verdict: 'Two views agree with the claim, and the rerun proves the fix.'
-    }),
-    S('mcp-hooks', 3, 'Some Failures Live Outside the Model', {
-      scene: 'runbook', pill: 'what did it do? · mcp and hooks',
-      subtitle: 'MCP servers and hooks run as separate processes; their own output tells you why they failed.',
-      panels: [
-        { head: 'MCP server', tag: 'tool missing or failing', z: 'remote', steps: [
-          { t: 'Check the server status', d: 'MCP: List Servers, then select the server', mono: true },
-          { t: 'Read its output', d: 'Show Output: the error from the failed request' },
-          { t: 'Fix, then restart', d: 'Correct the config or connection; Restart Server; retry' },
-          { t: 'Running but never called?', d: 'Chat Debug view: is the tool in the tool definitions? Then Agent Debug Logs for its calls and errors' }
-        ], watch: 'A tool absent from the definitions never reaches the model.' },
-        { head: 'Hook', tag: 'did not fire or blocked work', z: 'github', steps: [
-          { t: 'Confirm target and source', d: 'Session Target, runtime version, and any duplicate source of the same command' },
-          { t: 'Run the script by hand', d: 'Use a safe event fixture; check the exit status and exact JSON output' },
-          { t: 'Prove it fired', d: 'Disposable session; find the hook event in Agent Debug Logs or the execute_hook span' },
-          { t: 'Test timeouts separately', d: 'A preToolUse error denies the call; a timeout falls through to normal permissions' }
-        ], watch: 'Copilot, Claude, Codex, and Local hooks use different formats.' }
+    S('pstack-skills', 1, 'A few workflows people reach for first', {
+      scene: 'rows', pill: 'pstack-ghcp · skills and agents',
+      subtitle: 'Each one turns a single command into several agents working a plan.',
+      labelW: 260, mono: true,
+      rows: [
+        { label: '/interrogate', detail: 'Adversaries try to break a change. Only findings proven by a run survive.', z: 'accent', hl: true },
+        { label: '/arena', detail: 'Several candidates attempt the same task; the best parts are grafted together.', z: 'purple' },
+        { label: '/blast-radius', detail: 'Finds what a change could break beyond the diff, then proves it.', z: 'local' },
+        { label: '/unslop', detail: 'Edits prose to remove AI writing patterns.', z: 'remote' },
+        { label: 'panel agents', detail: 'Three seats that /interrogate and /arena launch: one GPT, one Claude, one Gemini.', z: 'green' }
       ]
+    }),
+    S('panel-tour', 1, 'The record lands in Agent Debug Logs', {
+      scene: 'panel-map', pill: 'Agent Debug Logs · the map for today',
+      subtitle: 'A live run takes a moment to appear here, so we’ll read the two recorded runs.',
+      crumb: 'Sessions', sessions: SESSIONS, activeSession: 0,
+      regions: REGIONS, lit: Object.keys(REGIONS)
+    }),
+    S('chat-debug-aside', 1, 'Chat Debug View leaves with the Local harness', {
+      scene: 'harness-sunset', pill: 'one aside',
+      subtitle: 'VS Code 1.146 deprecated the Local harness, and it’s removed in February 2027. Agent Debug Logs is the view to learn.',
+      timeline: [
+        { x: 140, when: 'VS Code 1.143', what: 'Copilot harness is the default' },
+        { x: 520, when: 'VS Code 1.146', what: 'Local harness deprecated' },
+        { x: 900, when: 'Today', what: 'Switch sessions to Copilot', now: true },
+        { x: 1300, when: 'February 2027', what: 'Local harness removed' }
+      ],
+      cards: [
+        { label: 'LOCAL HARNESS · DEPRECATED', title: 'Chat Debug View', detail: 'Shows each hidden call before the main request, for Local-harness sessions only.', badge: 'Removed February 2027', z: 'orange' },
+        { label: 'COPILOT HARNESS · DEFAULT', title: 'Agent Debug Logs', detail: 'Decisions, handoffs, and report-backs for every session. Everything in today’s demo.', badge: 'Default since VS Code 1.143', z: 'purple' }
+      ],
+      move: 'move to',
+      tip: '💡 Quick check: on the Copilot harness, Chat Debug View lists only background calls such as modelList and contentExclusion.'
     }),
 
-    /* Part 4 — Keep the trail */
-    S('part-4', 4, 'Keep the Trail', {
-      scene: 'opener',
-      subtitle: 'Evidence that outlives the window lets a teammate, or a dashboard, read the same run.',
-      cards: [
-        { icon: '💾', title: 'Persist', blurb: 'JSONL across sessions' },
-        { icon: '📤', title: 'Share', blurb: 'Export and import' },
-        { icon: '📈', title: 'Observe', blurb: 'OpenTelemetry spans' }
-      ],
-      terminal: { context: 'From one window to the team', detail: 'JSONL → OTLP → dashboard' }
-    }),
-    S('file-logging', 4, 'File Logging Keeps Every Run', {
-      scene: 'rows', pill: 'keep the trail · file logging',
-      subtitle: 'Turn it on once; past sessions stay readable by you and by /troubleshoot.',
-      labelW: 230, monoDetail: true, tagW: 250,
-      rows: [
-        { label: 'Local harness', detail: 'github.copilot.chat.agentDebugLog.fileLogging.enabled', tag: 'JSONL on disk', z: 'local' },
-        { label: 'Agent Host', detail: 'chat.agentHost.agentDebugLog.enabled', tag: 'Chat + Agents', z: 'local' },
-        { label: 'Past run', detail: '/troubleshoot #session', tag: 'reopen a run', z: 'purple' },
-        { label: 'Into chat', detail: '#debugEventsSnapshot', tag: 'attach events', z: 'purple' }
+    S('part-2', 2, 'Why did the agent make the decisions it made?', { scene: 'opener',
+      subtitle: 'Start with what the chat showed, then trace each decision in the record.',
+      cards: [{ icon: '💬', title: 'Chat', blurb: 'What you saw' }, { icon: '🔀', title: 'Flow Chart', blurb: 'Who acted' }, { icon: '📜', title: 'Logs', blurb: 'Why it acted' }],
+      terminal: { context: 'Session A · snarky commit', detail: 'agent-host-copilotcli:/47b30…' } }),
+    S('chat-window', 2, 'One request came back as a question', {
+      scene: 'terminal', pill: 'Session A · the chat window', termTitle: 'Chat · Session A',
+      subtitle: 'I asked for a commit. The chat showed a stopped subagent, a choice, and then a commit.',
+      transcript: [
+        { type: 'user', text: 'let’s snarky commit walkthrough.md to main and push to remote' },
+        { type: 'response', lines: [
+          'Deploy · Commit walkthrough change · stopped without committing',
+          'You’re on harness-microsoft-copilot-sdk, and the walkthrough is',
+          'untracked amid extensive unrelated changes. How should I proceed?',
+          '▸ Create a worktree from main and commit only this file'
+        ] },
+        { type: 'divider' },
+        { type: 'outcome', mark: '✓', text: '669e99c pushed to main from a temporary worktree' }
       ]
     }),
-    S('export-share', 4, 'Export a Run for a Teammate', {
-      scene: 'rows', pill: 'keep the trail · export and import',
-      subtitle: 'The same evidence, opened on another machine.',
+    S('session-a-chart', 2, 'The Flow Chart shows who did each step', {
+      scene: 'flow-chart', pill: 'Agent Flow Chart · Session A',
+      subtitle: 'The parent delegated once, asked me once, and finished the job itself.',
+      nodes: [
+        { id: 'ask', kind: 'chat', title: 'snarky commit', detail: 'my request', z: 'accent', x: 0, y: 170, w: 200 },
+        { id: 'parent', kind: 'agent', title: 'Parent agent', detail: 'MAI Code 2 Flash', z: 'purple', x: 250, y: 170, w: 220 },
+        { id: 'deploy', kind: 'subagent', title: 'Deploy', detail: 'gpt-5.6-luna', z: 'local', x: 530, y: 30, sel: true },
+        { id: 'dtools', kind: 'tool', title: 'view × 3 · git', detail: '4 tool calls', z: 'accent', x: 810, y: 30, w: 240 },
+        { id: 'askuser', kind: 'tool', title: 'ask_user', detail: '119 s · my choice', z: 'orange', x: 530, y: 310 },
+        { id: 'push', kind: 'tool', title: 'worktree + push', detail: '669e99c', z: 'green', x: 810, y: 310, w: 240 }
+      ],
+      edges: [['ask', 'parent'], ['parent', 'deploy'], ['deploy', 'dtools'], ['parent', 'askuser'], ['askuser', 'push']],
+      inspect: { head: 'Deploy', lines: ['Model: gpt-5.6-luna', 'Source: agent definition', '4 tool calls · 33 s', 'Result: stopped, reported'] },
+      hints: ['Recorded in Session A', 'In VS Code: select Deploy']
+    }),
+    S('agent-choice', 2, 'The parent matched my words to an agent’s description', {
+      scene: 'source-compare', pill: 'decision 1 · which agent?',
+      subtitle: 'Custom agent descriptions are in the parent’s context before I type. One of them matched.',
+      excerpts: [
+        { file: 'My request', location: 'Chat · Session A', text: 'snarky commit … and push' },
+        { file: 'deploy.agent.md', location: 'description', text: '…writes a snarky commit, and pushes it.' }
+      ],
+      question: 'Which words connect the request to the agent?',
+      result: 'subagent.started records Deploy with the description the parent chose from.'
+    }),
+    S('handoff-prompt', 2, 'The handoff carried rules I never typed', {
+      scene: 'handoff-map', pill: 'decision 2 · what did the parent ask for?',
+      subtitle: 'Expand the task call. Its prompt is the parent’s rewrite of my request.',
+      parentHead: 'What I asked for',
+      parent: ['Commit walkthrough.md', 'Write a snarky message', 'Push to main'],
+      assignment: 'Stop on unrelated changes',
+      sourcesPassed: 'Plus: pre-flight, never amend',
+      childHead: 'Deploy’s own context',
+      child: 'Deploy reads AGENTS.md and its own definition, then checks branch, status, and diff.',
+      childNote: 'task call → prompt',
+      result: 'Stopped · reported back'
+    }),
+    S('deploy-model', 2, 'The agent file chose the model', {
+      scene: 'rows', pill: 'decision 3 · which model?',
+      subtitle: 'The chat’s model picked the agent. The agent’s definition picked its own model.',
       labelW: 220,
       rows: [
-        { label: 'Export', detail: 'Agent Debug Logs exports the session as OpenTelemetry JSON (OTLP)', tag: 'you', z: 'local' },
-        { label: 'Review', detail: 'Logs carry prompts, file content, and tool output; read before sharing', tag: 'you decide', z: 'orange', hl: true },
-        { label: 'Share', detail: 'Attach the file to the issue or send it to the teammate', tag: 'you', z: 'local' },
-        { label: 'Import', detail: 'The teammate imports it and reads the same events', tag: 'teammate', z: 'green' }
-      ],
-      footnote: 'Export and import are Preview.'
-    }),
-    S('otel', 4, 'OpenTelemetry Puts Every Run on a Timeline', {
-      scene: 'rows', pill: 'keep the trail · opentelemetry',
-      subtitle: 'Set github.copilot.chat.otel.enabled and an otlpEndpoint; spans flow to any collector (v1.119).',
-      mono: true, labelW: 260,
-      rows: [
-        { label: 'invoke_agent', detail: 'Root span: one agent run, local, Copilot CLI, or Claude', tag: 'root', z: 'purple', hl: true },
-        { label: 'chat', detail: 'One model request with its token counts', indent: 1, tag: 'span', z: 'local' },
-        { label: 'execute_tool', detail: 'One tool call with structured parameters', indent: 1, tag: 'span', z: 'local' },
-        { label: 'execute_hook', detail: 'One hook run and its outcome', indent: 1, tag: 'span', z: 'local' }
-      ],
-      footnote: 'Attributes: gen_ai.* plus github.copilot.* (preferred since v1.122); copilot_chat.* is legacy.'
-    }),
-    S('team-dashboard', 4, 'The Org Decides Where Traces Go', {
-      scene: 'rows', pill: 'keep the trail · team dashboard',
-      subtitle: 'Admins can set the collector endpoint in Copilot managed settings (v1.128).',
-      labelW: 320,
-      rows: [
-        { label: 'Managed settings', detail: 'A telemetry block names the collector endpoint for everyone', tag: 'admin decides', z: 'orange', hl: true },
-        { label: 'OTel Collector', detail: 'Receives spans from each developer\'s VS Code', tag: 'transport', z: 'local' },
-        { label: 'Application Insights', detail: 'Stores traces, metrics, and events', tag: 'store', z: 'local' },
-        { label: 'Azure Managed Grafana', detail: 'Prebuilt dashboard for agent signals (v1.121)', tag: 'read', z: 'green' }
+        { label: 'Parent', detail: 'MAI Code 2 Flash · the chat’s selected model', z: 'remote' },
+        { label: 'Subagent', detail: 'Deploy · .github/agents/deploy.agent.md', z: 'purple' },
+        { label: 'Model', detail: 'gpt-5.6-luna', z: 'purple', tag: 'model: GPT-5.6 Luna' },
+        { label: 'Why', detail: 'modelSelectionSource: agent_definition_default', z: 'green', tag: 'subagent.completed' },
+        { label: 'Tools', detail: 'read, search, edit, execute', z: 'local', tag: 'tools: [...]' }
       ]
     }),
-    S('decision-map', 4, 'Match the Symptom to the View', {
-      scene: 'signals', pill: 'keep the trail · decision map',
-      subtitle: 'Start with the symptom you see; open the view that answers it.',
-      rows: [
-        { label: 'Rule ignored', description: 'Check Discovery: loaded, skipped, or rejected', tag: 'Discovery', z: 'local' },
-        { label: 'Loaded, not used', description: 'Search the system prompt for the rule text', tag: 'Chat Debug view', z: 'remote' },
-        { label: 'Forgets context', description: 'Check window use and whether compaction ran', tag: 'Context gauge', z: 'remote' },
-        { label: 'Slow or costly', description: 'Read the totals, then cache reuse between requests', tag: 'Summary, Cache', z: 'github' },
-        { label: 'Tool failed', description: 'Find the error event; for MCP, read the server output', tag: 'Logs view', z: 'github' },
-        { label: 'Not sure why', description: 'Ask /troubleshoot, then confirm in the Logs view', tag: '/troubleshoot', z: 'purple' },
-        { label: 'After the fact', description: 'Reopen with #session, or read the team traces', tag: 'File log, OTel', z: 'runtime' }
+    S('deploy-stops', 2, 'Deploy checked the branch and stopped', {
+      scene: 'logs-tree', pill: 'Logs · tree view · Session A', view: 'Tree',
+      subtitle: 'Four tool calls, then a report to the parent. The report is the last thing Deploy said.',
+      filters: [{ label: 'Model requests', z: 'purple' }, { label: 'Tool calls', z: 'accent', on: true }],
+      tree: [
+        { type: 'Subagent', z: 'purple', text: 'Deploy · gpt-5.6-luna', status: '33 s', sz: 'local' },
+        { type: 'Tool call', z: 'accent', text: 'view × 3   AGENTS.md · deploy.agent.md · walkthrough.md', mono: true, indent: 1, status: '0.1 s', sz: 'local' },
+        { type: 'Tool call', z: 'accent', text: 'powershell   git status · diff · branch', mono: true, indent: 1, status: '28.1 s', sz: 'orange', hl: true,
+          expand: ['Branch: harness-microsoft-copilot-sdk', 'walkthrough.md untracked among unrelated changes'] },
+        { type: 'Report', z: 'green', text: 'Stopped without committing or pushing.', indent: 1 }
       ]
     }),
-    S('before-after', 0, 'From Guessing to Reading the Event', {
-      scene: 'recap', pill: 'the value recap',
-      subtitle: 'Each habit on the left became one piece of evidence you can open.',
+    S('tool-timing', 2, 'The parent handed one decision to me', {
+      scene: 'logs-tree', pill: 'decision 4 · who decides?', view: 'List',
+      subtitle: 'Filter to tool calls. The longest one is ask_user: the run waited while I chose.',
+      filters: [{ label: 'Tool calls', z: 'accent', on: true }],
+      tree: [
+        { type: 'Tool call', z: 'orange', text: 'ask_user · how should I proceed?', status: '119.4 s', sz: 'orange', hl: true,
+          expand: ['Waiting on a person', 'Worktree from main, commit here, or stop'] },
+        { type: 'Tool call', z: 'purple', text: 'task · Deploy subagent', status: '33.2 s', sz: 'local' },
+        { type: 'Tool call', z: 'accent', text: 'powershell · Deploy’s git status', status: '28.1 s', sz: 'local' },
+        { type: 'Tool call', z: 'accent', text: 'powershell · commit and push', status: '4.5 s', sz: 'local' }
+      ]
+    }),
+    S('parent-finishes', 2, 'The parent finished the job in a clean worktree', {
+      scene: 'four-phases', pill: 'decision 5 · who finishes?',
+      subtitle: 'After my choice, the parent ran the git steps itself. Deploy had already reported.',
+      stageLabel: 'Step', gateLabel: '✓ ok',
+      stages: [
+        { label: '1', name: 'Fetch main', icon: '🌐', description: 'Add a worktree from origin/main.' },
+        { label: '2', name: 'Copy one file', icon: '📄', description: 'Only walkthrough.md moves in.' },
+        { label: '3', name: 'Commit and push', icon: '📤', description: 'Snarky message, co-author trailer.', target: true },
+        { label: '4', name: 'Verify, clean up', icon: '✅', description: 'ls-remote shows 669e99c; worktree removed.' }
+      ]
+    }),
+    S('decision-trail', 2, 'Every decision left a receipt', {
+      scene: 'recap', pill: 'what the chat showed → what the record shows',
+      subtitle: 'The chat tells you what happened. The record tells you why.',
       lanes: [
-        { q: 'Did it load?', z: 'local', before: 'Guess whether the rule loaded', after: 'Read the Discovery event', where: 'Agent Debug Logs' },
-        { q: 'What was sent?', z: 'remote', before: 'Re-prompt and hope the model sees it', after: 'Find the rule in the system prompt', where: 'Chat Debug view' },
-        { q: 'What did it do?', z: 'github', before: 'Reload the window and try again', after: 'Ask /troubleshoot, confirm in the Logs view', where: '/troubleshoot + Logs' },
-        { q: 'Can I keep it?', z: 'runtime', before: 'Lose the evidence when the window closes', after: 'Keep file logs and OTel traces', where: 'File log + OTel' }
+        { q: 'Which agent?', z: 'purple', before: 'A Deploy card appeared.', after: 'Its description matched “snarky commit.”', where: 'subagent.started' },
+        { q: 'Which model?', z: 'local', before: 'The chat never said.', after: 'gpt-5.6-luna, from the agent file.', where: 'subagent.completed' },
+        { q: 'Why stop?', z: 'orange', before: 'Deploy stopped without committing.', after: 'The handoff said to stop on unrelated changes.', where: 'task prompt' },
+        { q: 'Who finished?', z: 'green', before: 'A commit landed on main.', after: 'The parent, in a worktree, after I chose.', where: 'ask_user → git' }
       ],
-      band: 'Every surprise now ends with a named event.'
+      band: 'One sentence from me. Every decision behind it is in the record.'
     }),
-    S('today', 0, 'What You Can Do Today', {
-      scene: 'today',
-      horizons: [
-        { icon: '⚡', label: 'Today', z: 'green', items: ['Open Agent Debug Logs on your next surprise', 'Ask /troubleshoot one question', 'Confirm its answer in the Logs view'] },
-        { icon: '🗓️', label: 'This Week', z: 'local', items: ['Turn on file logging', 'Check every instruction\'s Discovery status', 'Find one team rule in the system prompt'] },
-        { icon: '🚀', label: 'This Month', z: 'purple', items: ['Agree with your admin where traces go', 'Send OTel spans to a team collector', 'Share the symptom-to-view map'] }
+
+    S('part-3', 3, 'Where do agents talk to each other?', { scene: 'opener',
+      subtitle: 'Read each assignment going out and each report coming back.',
+      cards: [{ icon: '📤', title: 'Assignment', blurb: 'Parent → seat' }, { icon: '📥', title: 'Report', blurb: 'Seat → parent' }, { icon: '✅', title: 'Re-check', blurb: 'Parent proves it' }],
+      terminal: { context: 'Session B · /interrogate', detail: '6dec45ab…' } }),
+    S('flow-chart-b', 3, 'Three seats, three model families', {
+      scene: 'flow-chart', pill: 'Agent Flow Chart · Session B',
+      subtitle: 'The parent started all three in the same second. Select one to read its assignment.',
+      nodes: [
+        { id: 'ask', kind: 'chat', title: '/interrogate', detail: 'Three claims', z: 'accent', x: 0, y: 170, w: 200 },
+        { id: 'parent', kind: 'agent', title: 'Parent agent', detail: 'MAI Code 2 Flash', z: 'purple', x: 260, y: 170, w: 230 },
+        { id: 'p1', kind: 'subagent', title: 'panel-1', detail: 'gpt-6.2-sol', z: 'local', x: 560, y: 28 },
+        { id: 'p2', kind: 'subagent', title: 'panel-2', detail: 'claude-opus-5.5', z: 'local', x: 560, y: 170 },
+        { id: 'p3', kind: 'subagent', title: 'panel-3', detail: 'gemini-4-hydrogen', z: 'local', x: 560, y: 312, sel: true },
+        { id: 'glob', kind: 'tool', title: 'glob × 5', detail: 'started together', z: 'accent', x: 850, y: 312, w: 190 }
       ],
-      takeaway: 'Read the evidence in order: loaded, sent, done, kept.'
+      edges: [['ask', 'parent'], ['parent', 'p1'], ['parent', 'p2'], ['parent', 'p3'], ['p3', 'glob']],
+      inspect: { head: 'panel-3', lines: ['Assigned: demo-repro-audit', '17 tool calls', '146 s from start to stop'] },
+      hints: ['Recorded in Session B', 'In VS Code: select a node']
     }),
-    S('references', 0, 'References', {
-      scene: 'references',
-      groups: [
-        { icon: '🔍', title: 'Debug and Troubleshoot', z: 'local', items: [
-          { href: 'https://code.visualstudio.com/docs/agents/agent-troubleshooting/chat-debug-view', label: 'Debug chat interactions', description: 'Chat Debug view and Agent Debug Logs.' },
-          { href: 'https://code.visualstudio.com/docs/agents/agent-troubleshooting/troubleshooting', label: 'Troubleshoot agents', description: '/troubleshoot and customization diagnostics.' },
-          { href: 'https://code.visualstudio.com/docs/agents/agent-troubleshooting/cache-explorer', label: 'Cache Explorer', description: 'Find where consecutive requests diverge.' }
-        ] },
-        { icon: '🧩', title: 'Context and Customization', z: 'purple', items: [
-          { href: 'https://code.visualstudio.com/docs/agent-customization/overview', label: 'Agent customization overview', description: 'Agent Customizations editor.' },
-          { href: 'https://code.visualstudio.com/docs/agents/concepts/context', label: 'Context and compaction', description: 'What the window holds and what gets summarized.' },
-          { href: 'https://code.visualstudio.com/docs/agents/run/subagents', label: 'Subagents', description: 'Context isolation and transcripts.' }
-        ] },
-        { icon: '📈', title: 'Observability', z: 'green', items: [
-          { href: 'https://code.visualstudio.com/docs/agents/guides/monitoring-agents', label: 'Monitor agents with OpenTelemetry', description: 'Spans, attributes, and collectors.' },
-          { href: 'https://code.visualstudio.com/updates/v1_145', label: 'VS Code release notes: v1.145', description: 'Agent verbosity and the latest changes.' }
-        ] }
+    S('assignments', 3, 'Each seat got one claim to prove', {
+      scene: 'seat-briefs', pill: 'task prompts · Session B',
+      subtitle: 'The parent wrote three briefs with the same rules, and asked for every report in the same shape.',
+      parent: { label: 'SESSION B', title: 'Parent agent', detail: 'writes 3 briefs' },
+      seats: [
+        { seat: 'panel-1', family: 'GPT', model: 'gpt-6.2-sol', claim: 'Prove a menu label or setting is out of date.', z: 'local' },
+        { seat: 'panel-2', family: 'Claude', model: 'claude-opus-5.5', claim: 'Prove the flow chart omits an important handoff.', z: 'remote' },
+        { seat: 'panel-3', family: 'Gemini', model: 'gemini-4-hydrogen', claim: 'Prove a live-demo cue cannot be reproduced.', z: 'amber' }
+      ],
+      report: { label: 'EVERY REPORT', fields: ['Title', 'Exact command', 'Result', 'Why it matters'], leave: 'Leave out style findings.' },
+      rulesLabel: 'SAME RULES',
+      rules: ['read-only', 'one file: slides.js', 'proof by command or file read']
+    }),
+    S('child-receives', 3, 'A seat starts with two messages', {
+      scene: 'handoff-map', pill: 'inside panel-3 · Session B',
+      subtitle: 'Its agent definition arrives as the system message. The parent’s prompt arrives as the user message.',
+      parentHead: 'Parent conversation', parentZ: 'purple',
+      parent: ['The /interrogate request', 'arena plan and todo list', 'Three seats to launch'],
+      assignment: 'Break a live-demo cue',
+      sourcesPassed: 'via the task call',
+      childHead: 'panel-3 · Gemini starts with', childZ: 'amber',
+      messages: [
+        { kind: 'system.message · agent definition', text: 'Panel seat 3, a /poteto-mode delegate. Load poteto-mode first.' },
+        { kind: 'user.message · parent’s brief', text: 'Break a live-demo cue. Read-only, slides.js only.' }
+      ],
+      result: 'Title · command · result · why'
+    }),
+    S('report-backs', 3, 'Reports come back as notifications', {
+      scene: 'logs-tree', pill: 'Logs · Session B parent', view: 'List',
+      subtitle: 'The task calls return at once. Each report arrives later, and the parent reads it.',
+      filters: [{ label: 'Tool calls', z: 'accent', on: true }, { label: 'Model requests', z: 'purple' }],
+      tree: [
+        { type: 'Tool call', z: 'accent', text: '20:33:38   task × 3 → agent started in background', mono: true },
+        { type: 'Response', z: 'purple', text: '20:33:43   “Waiting for the three adversaries to finish.”', mono: true },
+        { type: 'Subagent', z: 'purple', text: '20:35:32 panel-2 · 20:35:52 panel-1 · 20:36:04 panel-3', mono: true, status: 'done', sz: 'green' },
+        { type: 'Notification', z: 'orange', text: '20:36:04   agent_idle × 3', mono: true },
+        { type: 'Tool call', z: 'accent', text: '20:36:04   read_agent × 3', mono: true, hl: true,
+          expand: ['Each result is the seat’s final message', 'Read it here, exactly as the parent did'] }
+      ],
+      footnote: 'Event names from Session B’s record. The panel labels them in its own words.'
+    }),
+    S('subagent-tree', 3, 'Open one seat to read its side of the conversation', {
+      scene: 'logs-tree', pill: 'Logs · tree view', view: 'Tree',
+      subtitle: 'The flat list interleaves three agents. The tree gives each one its own lane.',
+      filters: [{ label: 'Model requests', z: 'purple' }, { label: 'Tool calls', z: 'accent' }],
+      tree: [
+        { type: 'Subagent', z: 'purple', text: 'panel-1 · gpt-6.2-sol', status: '134 s', sz: 'local' },
+        { type: 'Subagent', z: 'purple', text: 'panel-2 · claude-opus-5.5', status: '114 s', sz: 'local' },
+        { type: 'Subagent', z: 'purple', text: 'panel-3 · gemini-4-hydrogen', status: '146 s', sz: 'local', hl: true },
+        { type: 'Model request', z: 'purple', text: '20:33:44   gemini-4-hydrogen   79,224 input tokens', mono: true, indent: 1 },
+        { type: 'Tool call', z: 'accent', text: '20:34:05   glob .vscode/**', mono: true, indent: 1, status: '69.0 s', sz: 'orange',
+          expand: ['Four of five parallel globs took 67–70 s', 'The searches took the time, not the model.'] }
       ]
     }),
-    S('thanks', 0, 'Copilot Chat Internals', {
-      scene: 'thanks', chrome: false,
-      subtitle: 'What loaded, what was sent, what it did, and the trail you keep.',
-      cards: [{ value: '4 questions', detail: 'One order to localize a surprise' }, { value: '1 command', detail: '/troubleshoot, confirmed in Logs' }, { value: '1 trail', detail: 'File logs and OTel for the team' }],
-      prompt: 'Which surprise will you read the evidence for first?'
-    })
+    S('reverify', 3, 'The parent re-ran every proof before reporting', {
+      scene: 'verify', pill: 'Session B · checking the reports',
+      subtitle: 'One seat guessed the VS Code install path. The parent caught it.',
+      claim: { who: 'panel-1 · gpt-6.2-sol', text: '“gear menu → View Agent Logs” in the deck is out of date.' },
+      evidence: [
+        { view: 'Parent · 20:36:42', line: 'Get-Command code -All', note: 'The seat’s inferred path missed the real install.', status: 'Retry' },
+        { view: 'Parent · 20:36:55', line: 'nls.messages.json · VS Code 1.148.0', note: 'Show and Open Agent Debug Logs exist. View Agent Logs does not.', status: 'Holds' }
+      ],
+      verdict: 'Verified after one correction. All three findings reached the final table.'
+    }),
+    S('cache-timeline', 3, 'Cache reuse fell at the synthesis turn', {
+      scene: 'cache-timeline', pill: 'cache reuse · Session B parent agent',
+      subtitle: 'Each bar is one parent model request. The first drop lands where the reports were merged.',
+      low: 50, gapAfter: 11, gapLabel: '80 min idle',
+      points: [
+        { t: '20:32:25', pct: 7 }, { t: '20:32:31', pct: 91 }, { t: '20:33:18', pct: 90 }, { t: '20:33:26', pct: 97 },
+        { t: '20:33:38', pct: 99 }, { t: '20:33:43', pct: 98 }, { t: '20:36:13', pct: 93 }, { t: '20:36:24', pct: 94 },
+        { t: '20:36:42', pct: 98 }, { t: '20:36:49', pct: 99 }, { t: '20:36:55', pct: 99 }, { t: '20:37:08', pct: 7 },
+        { t: '21:57:57', pct: 7 }, { t: '21:58:06', pct: 100 }, { t: '21:58:15', pct: 91 }, { t: '21:58:27', pct: 96 }, { t: '21:58:44', pct: 98 }
+      ],
+      marks: [
+        { i: 0, side: 'right', z: 'local', label: 'First request', detail: 'Nothing earlier to reuse yet.' },
+        { i: 11, side: 'left', label: '20:37:08 · final table', detail: 'Same turn, 99% → 7%. Open Cache Explorer here.' },
+        { i: 12, side: 'right', label: 'After 80 idle minutes', detail: 'The log records a 30-minute cache lifetime.' }
+      ]
+    }),
+    S('findings-fixed', 3, 'The findings rewrote this deck', {
+      scene: 'source-compare', pill: 'what the adversaries found',
+      subtitle: 'All three were real problems in the earlier version. Here is one, before and after.',
+      excerpts: [
+        { file: 'slides.js · before', location: 'Speaker cue', text: 'gear menu → View Agent Logs' },
+        { file: 'slides.js · now', location: 'Speaker cue', text: 'Developer: Open Agent Debug Logs' }
+      ],
+      question: 'Does the cue match the installed build?',
+      result: 'Now it does. The other fixes removed cues for missing files and redrew the chart.'
+    }),
+
+    S('part-4', 4, 'What can /troubleshoot tell me, and what do I still check?', { scene: 'opener',
+      subtitle: 'Let it reconstruct the run, then check its claims with what we’ve just practiced.',
+      cards: [{ icon: '🩺', title: 'Reconstruct', blurb: 'Timeline and chart' }, { icon: '🔍', title: 'Check', blurb: 'Claim → event' }, { icon: '🧾', title: 'Share', blurb: 'Only what’s needed' }],
+      terminal: { context: 'Chat · /troubleshoot', detail: 'Session B, after the review' } }),
+    S('troubleshoot-uses', 4, 'Reach for /troubleshoot when a run surprises you', {
+      scene: 'troubleshoot-hub', pill: 'primary uses',
+      subtitle: 'Start it from any of three places. It reads the session’s event log and answers in chat.',
+      waysLabel: 'WAYS IN',
+      ways: [
+        { label: 'The same chat', detail: '/troubleshoot' },
+        { label: 'Any recorded session', detail: '#session · Agents window' },
+        { label: 'The Chat panel', detail: '✨ attach a session' }
+      ],
+      node: 'reads the event log',
+      nodeNote: 'answers in chat',
+      uses: [
+        { icon: '⏱️', label: 'Slow request', question: 'Which tool or model call took the time?', z: 'local' },
+        { icon: '🔧', label: 'Tool failure', question: 'Which call failed, was denied, or never returned?', z: 'amber' },
+        { icon: '🧩', label: 'Customization', question: 'Did an instruction, skill, or agent load?', z: 'remote' },
+        { icon: '🧭', label: 'Reconstruction', question: 'What happened, in order, across every agent?', z: 'github' }
+      ]
+    }),
+    S('troubleshoot', 4, 'Ask for a timeline you can check', {
+      scene: 'terminal', pill: 'Session B · the prompt we used', termTitle: 'Chat · /troubleshoot',
+      subtitle: 'Ask for the chronology, a chart, and confirmation against Logs.',
+      transcript: [
+        { type: 'user', text: '/troubleshoot' },
+        { type: 'response', lines: [
+          'Summarize this session chronologically: skills loaded, subagents',
+          'started, tool calls and durations, model changes, permissions, failures.',
+          'Then produce a Mermaid flowchart and a compact ASCII fallback.',
+          'Confirm the important claims against the Logs view.'
+        ] },
+        { type: 'divider' },
+        { type: 'outcome', mark: '→', text: 'Read the answer as a set of claims.' }
+      ]
+    }),
+    S('troubleshoot-output', 4, 'What it found in Session B', {
+      scene: 'answer-audit', pill: '/troubleshoot · the recorded answer',
+      subtitle: 'A chronology, a flowchart, and counts. Most of it holds up; two items deserve a second look.',
+      window: 'Chat · /troubleshoot answer',
+      holdsLabel: 'HOLDS UP',
+      holds: [
+        { label: 'Chronology', detail: 'Source reads, interrogate and arena, three seats, reports by 20:36' },
+        { label: 'Models', detail: 'MAI Code 2 Flash parent; GPT, Claude, and Gemini seats' },
+        { label: 'Failures', detail: 'No failed tools · 28 permission requests, 28 completions' }
+      ],
+      checkLabel: 'WORTH A SECOND LOOK',
+      checks: [
+        { label: 'TOOL COUNTS', value: '62 → 61', caption: 'starts → completions', question: 'Which start has no completion?' },
+        { label: 'FLOWCHART', value: 'arena → 3', caption: 'seats launched', question: 'Who made the task calls?' }
+      ]
+    }),
+    S('troubleshoot-verify', 4, 'Check its claims with what you now know', {
+      scene: 'verify', pill: 'Session B · checking the reconstruction',
+      subtitle: 'Use the handoff events from Part 3 and the finished log.',
+      claim: { who: '/troubleshoot', text: 'arena started the three subagents. 62 tool starts, 61 completions.' },
+      evidence: [
+        { view: 'Logs · parent', line: '20:33:18 skill arena · 20:33:38 task × 3', note: 'arena shaped the plan. The parent’s task calls launched the seats.', status: 'Adjust' },
+        { view: 'Logs · finished run', line: '62 tool starts · 62 completions', note: 'One call was still running when it counted.', status: 'Explained' }
+      ],
+      verdict: 'Use the reconstruction as a map. Confirm each edge and count in the record before you repeat it.'
+    }),
+    S('share', 4, 'Keep the record, and share what the question needs', {
+      scene: 'share-path', pill: 'capture · export · team telemetry',
+      subtitle: 'Capture before the run, review the export before it leaves your machine, and let a teammate open the same view.',
+      machine: 'YOUR MACHINE',
+      steps: [
+        { label: '1 · CAPTURE', title: 'Turn it on first', lines: ['chat.agentHost.', 'agentDebugLog.enabled', 'before the run you keep'], mono: true, z: 'local' },
+        { label: '2 · EXPORT', title: 'OpenTelemetry JSON', lines: ['Use Export in the', 'Agent Debug Logs panel,', 'and read it first.'], z: 'purple' },
+        { label: '3 · IMPORT', title: 'A teammate’s panel', lines: ['They open the same Summary,', 'Logs, and Flow Chart that', 'you read today.'], z: 'remote' }
+      ],
+      gate: 'review first',
+      travelLabel: 'Travels with it:',
+      travels: ['prompts', 'file paths', 'code', 'tool output'],
+      collector: { label: 'TEAM DECISION · COLLECTOR', text: 'For patterns across many runs, agree on', chips: ['destination', 'access', 'retention'] }
+    }),
+    S('before-after', 0, 'Leave a note the next reviewer can check', {
+      scene: 'terminal', pill: 'take the method with you', termTitle: 'Hand-off note · one claim',
+      subtitle: 'A short note can be enough when it points to the right evidence.',
+      transcript: [
+        { type: 'response', lines: [
+          'Claim: What did the agent or review report?',
+          'Evidence: Which event or source lets a teammate check it?',
+          'Open question: What do we still need to verify?'
+        ] },
+        { type: 'divider' },
+        { type: 'outcome', mark: '→', text: 'Share only the detail the reviewer needs and is authorized to see.' }
+      ]
+    }),
+    S('today', 0, 'Try this on your next multi-agent run', { scene: 'today',
+      horizons: [
+        { icon: '⚡', label: 'Today', z: 'green', items: ['Open Agent Debug Logs on a recent run', 'Find one subagent and its model', 'Read one task prompt'] },
+        { icon: '🗓️', label: 'This week', z: 'local', items: ['Try /interrogate on a small change', 'Read each report before acting on it', 'Check one /troubleshoot claim in Logs'] },
+        { icon: '🔐', label: 'With your team', z: 'purple', items: ['Agree on log access and retention', 'Review before exporting a session', 'Decide which agents may run git'] }
+      ], takeaway: 'Read the decision, the handoff, and the report before you trust the result.' }),
+    S('references', 0, 'References', { scene: 'references', groups: [
+      { icon: '🔍', title: 'Inspect a run', z: 'local', items: [
+        { ...SRC.debug, description: 'Agent Debug Logs, capture, export, and privacy.' },
+        { ...SRC.trouble, description: 'Troubleshooting and /troubleshoot.' },
+        { ...SRC.cache, description: 'Compare consecutive model requests.' }
+      ] },
+      { icon: '🧩', title: 'Agents and delegation', z: 'purple', items: [
+        { ...SRC.sub, description: 'Delegation and subagent context.' },
+        { ...SRC.custom, description: 'Custom agents, models, and tools.' },
+        { ...SRC.pstack, description: 'The plugin used in this talk.' }
+      ] },
+      { icon: '📈', title: 'Operate safely', z: 'green', items: [
+        { ...SRC.monitor, description: 'OpenTelemetry settings and signals.' },
+        { ...SRC.mcp, description: 'MCP server troubleshooting.' },
+        { ...SRC.context, description: 'Context windows and compaction.' }
+      ] }
+    ] }),
+    S('thanks', 0, 'Which agent run will you read first?', { scene: 'thanks', chrome: false,
+      visual: 'run-inspector',
+      subtitle: 'Before you trust a multi-agent workflow, read its decisions, handoffs, and reports.',
+      cards: [{ value: 'Why', detail: 'Flow Chart, task prompt, model source' }, { value: 'Where', detail: 'Assignments, notifications, read_agent' }, { value: 'Check', detail: '/troubleshoot, then the record' }],
+      prompt: 'Questions and discussion' })
   ];
 
-  /* Speaker notes: the talk track for each slide.
-     notes: lines starting with " are spoken; lines starting with → bridge to the next slide; others are presenter direction.
-     know: facts to have ready for questions. sources: first-party evidence. seconds: time budget (estimates until a timed run-through). */
-  const U = (v) => ({ label: `VS Code release notes: v${v.replace('_', '.')}`, href: `https://code.visualstudio.com/updates/v${v}` });
-  const SRC = {
-    chatDebug: { label: 'Debug chat interactions (Chat Debug view, Agent Debug Logs)', href: 'https://code.visualstudio.com/docs/agents/agent-troubleshooting/chat-debug-view' },
-    troubleshooting: { label: 'Troubleshoot agents', href: 'https://code.visualstudio.com/docs/agents/agent-troubleshooting/troubleshooting' },
-    diagnostics: { label: 'Check customization diagnostics', href: 'https://code.visualstudio.com/docs/agents/agent-troubleshooting/troubleshooting#_check-customization-diagnostics' },
-    instrRef: { label: 'Custom instructions reference: discovery and activation', href: 'https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference#_discovery-and-activation' },
-    inspect: { label: 'Inspect chat interactions with /troubleshoot', href: 'https://code.visualstudio.com/docs/agents/agent-troubleshooting/troubleshooting#_inspect-chat-interactions' },
-    cache: { label: 'Cache Explorer', href: 'https://code.visualstudio.com/docs/agents/agent-troubleshooting/cache-explorer' },
-    custom: { label: 'Agent customization overview (Agent Customizations editor)', href: 'https://code.visualstudio.com/docs/agent-customization/overview#_agent-customizations-editor' },
-    context: { label: 'Context in agent sessions', href: 'https://code.visualstudio.com/docs/agents/concepts/context' },
-    subagents: { label: 'Subagents', href: 'https://code.visualstudio.com/docs/agents/run/subagents' },
-    agentsWindow: { label: 'Use the Agents window', href: 'https://code.visualstudio.com/docs/agents/run/agents-window' },
-    hooks: { label: 'Hooks', href: 'https://code.visualstudio.com/docs/agent-customization/hooks' },
-    mcp: { label: 'Troubleshoot MCP servers', href: 'https://code.visualstudio.com/docs/agents/run/manage-mcp-servers#_troubleshoot-mcp-servers' },
-    monitoring: { label: 'Monitor agents with OpenTelemetry', href: 'https://code.visualstudio.com/docs/agents/guides/monitoring-agents' },
-    cliOtel: { label: 'Copilot CLI reference: OpenTelemetry monitoring', href: 'https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#opentelemetry-monitoring' },
-    evals: { label: 'Chat Customizations Evaluations (Marketplace)', href: 'https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-chat-customizations-evaluations' },
-    v110panel: { label: 'v1.110: Agent Debug panel (Preview)', href: 'https://code.visualstudio.com/updates/v1_110#_agent-debug-panel-preview' },
-    v110compact: { label: 'v1.110: Context compaction', href: 'https://code.visualstudio.com/updates/v1_110#_context-compaction' },
-    v119: { label: 'v1.119: OpenTelemetry tracing for agent sessions', href: 'https://code.visualstudio.com/updates/v1_119#_opentelemetry-tracing-for-agent-sessions' },
-    v120compress: { label: 'v1.120: Terminal tool output compression (Preview)', href: 'https://code.visualstudio.com/updates/v1_120#_terminal-tool-output-compression-preview' },
-    v121grafana: { label: 'v1.121: Agents observability with OpenTelemetry and Grafana', href: 'https://code.visualstudio.com/updates/v1_121#_agents-observability-with-opentelemetry-and-grafana' },
-    v122otel: { label: 'v1.122: Richer OpenTelemetry signals for agents', href: 'https://code.visualstudio.com/updates/v1_122#_richer-opentelemetry-signals-for-agents' },
-    v122ctx: { label: 'v1.122: 1M context window for Anthropic and OpenAI models', href: 'https://code.visualstudio.com/updates/v1_122#_1m-context-window-for-anthropic-and-openai-models' },
-    v128otel: { label: 'v1.128: Manage Copilot telemetry export with OpenTelemetry', href: 'https://code.visualstudio.com/updates/v1_128#_manage-copilot-telemetry-export-with-opentelemetry' },
-    v145: { label: 'v1.145: Choose agent verbosity', href: 'https://code.visualstudio.com/updates/v1_145#_choose-agent-verbosity' },
-    v111: U('1_111'), v112: U('1_112'), v113: U('1_113'), v114: U('1_114'), v116: U('1_116'), v120: U('1_120'),
-    v121: U('1_121'), v126: U('1_126'), v127: U('1_127'), v128: U('1_128'), v131: U('1_131'), v142: U('1_142'), v144: U('1_144')
-  };
-
   const NOTES = {
-    title: { seconds: 30, sources: [SRC.chatDebug],
-      notes: [
-        `"Every agent run in VS Code leaves evidence: what loaded, what the model received, what the agent did. Today we read it."`,
-        `Set the frame: this is a clinic. Everything shown is in VS Code today; versions are on the slides so the audience can check their own build.`,
-        `→ Start with the question everyone in the room has asked.`
-      ],
-      know: [
-        `Version range covered: VS Code 1.110 (February 2026) through 1.145 (November 2026).`,
-        `Several views are still Preview or Experimental; each slide says which.`
-      ] },
-    'core-question': { seconds: 90,
-      notes: [
-        `"Why didn't the agent do what I expected, and how do I find out? Every agent run leaves evidence. Read it in order and the surprise has an address."`,
-        `Walk the four chips left to right: loaded, sent, done, kept. They are the four parts of the talk.`,
-        `Role cards: developers localize a surprise; team leads check shared instructions reach everyone; platform engineers put traces on the dashboards the team already reads.`,
-        `"The order matters. If the rule never loaded, nothing about the model or the prompt wording can fix it."`,
-        `→ Four parts, one per question.`
-      ] },
-    contents: { seconds: 30,
-      notes: [
-        `"Did my setup load, what did the model receive, what did the agent do, and how do we keep the trail."`,
-        `Part 3 is the centerpiece: the agent explains its own run, and we check the explanation.`,
-        `→ "First, what moved since early 2026."`
-      ] },
-    'one-surprise': { seconds: 120, sources: [SRC.troubleshooting],
-      notes: [
-        `"Here is the surprise we follow all talk. We asked the agent to add an orders endpoint. The team has a rule: log every request with its correlation ID. The new handler has no logging."`,
-        `This is a worked example with fictional file names; it stands in for any ignored instruction. Say so once here.`,
-        `Walk the rows. Each question has one place that answers it: Discovery events, the Chat Debug view, Agent Debug Logs, and file logging plus OpenTelemetry.`,
-        `"Each answer rules out a whole class of cause. That is how a vague surprise becomes a located fault."`,
-        `→ First question: did the rule even load?`
-      ],
-      know: [
-        `Common first reaction: rephrase the prompt or reload the window. Both change the run before you have read the evidence of the one that surprised you.`
-      ] },
-
-    'part-1': { seconds: 20, sources: [SRC.diagnostics],
-      notes: [
-        `"Most surprises start before the model sees anything. A file VS Code skipped, rejected, or never found."`,
-        `The worked example from here on: api-logging.instructions.md, release.agent.md, and services/orders/handler.ts are fictional names.`,
-        `→ Start with the inventory.`
-      ] },
-    'customizations-editor': { seconds: 90, sources: [SRC.custom, SRC.diagnostics, SRC.v113, SRC.v144],
-      notes: [
-        `"Chat: Open Customizations shows every instruction, prompt, agent, skill, hook, MCP server, and plugin VS Code found, with where each came from."`,
-        `Point at the orange row: a custom agent with a frontmatter error. The editor flags it on the file's own row.`,
-        `"If your file is not in this list, VS Code never found it. Check the folder and the file name first."`
-      ],
-      cue: [
-        `Run <b>Chat: Open Customizations</b> from the Command Palette.`,
-        `Open the <b>Instructions</b> tab and point at the source location for each file.`,
-        `Open a file with an error and show the message.`
-      ],
-      know: [
-        `The editor shipped as the Chat Customizations editor (Preview, v1.113); current docs call it the Agent Customizations editor. The command is still Chat: Open Customizations.`,
-        `Canvases joined the editor's sections in v1.144. A welcome page with AI-assisted "Customize Your Agent" generation arrived in v1.116.`,
-        `Monorepos: chat.useCustomizationsInParentRepositories (v1.112) discovers customization files from parent folders.`,
-        `The custom-agent property <code>infer</code> is replaced by <code>user-invocable</code> and <code>disable-model-invocation</code> [verify the version that changed].`
-      ] },
-    'discovery-events': { seconds: 120, sources: [SRC.diagnostics, SRC.chatDebug],
-      notes: [
-        `"The inventory says what VS Code found. Discovery events say what happened to each file on this run: loaded, skipped, or rejected, and why."`,
-        `Walk the three steps top to bottom. "Step one is the one people miss: capture has to be on before you reproduce. Turn it on, then rerun the request that surprised you."`,
-        `"Open the panel from the Chat view's ... menu, pick the session, and filter to Discovery."`,
-        `Point at the skipped row: the logging rule. Point at the rejected row: the agent with broken frontmatter.`,
-        `"A silent miss becomes a visible line with a reason."`,
-        `→ Why would a rule that exists be skipped?`
-      ],
-      cue: [
-        `Before the talk: enable <code>chat.agentHost.agentDebugLog.enabled</code> (Local harness: <code>github.copilot.chat.agentDebugLog.fileLogging.enabled</code>, then reload the window) and run one request that triggers the skipped rule.`,
-        `In the Chat view, select the <b>...</b> menu, then <b>Show Agent Debug Logs</b> (or run <b>Developer: Open Agent Debug Logs</b>).`,
-        `Select the session, open the <b>Logs</b> view, and set the event filter to <b>Discovery</b>.`,
-        `Expand the skipped event and read its reason aloud.`
-      ],
-      know: [
-        `Both capture settings are experimental, and the Agent Debug Logs panel is in Preview. chat.agentHost.agentDebugLog.enabled covers Agent Host sessions in the Chat view and the Agents window; the Local harness uses github.copilot.chat.agentDebugLog.fileLogging.enabled and needs a window reload before /troubleshoot can read the logs.`,
-        `Capture is not retroactive: a run made before the setting was on has no events. Reproduce after enabling.`,
-        `The Logs view shows a flat list or a tree grouped by subagent. Its filters cover model requests, tool calls, discovery, and errors. The panel keeps current and past sessions; persisted logs stay on the local machine.`,
-        `Debug logs can contain prompts, source code, file paths, and tool inputs and outputs. Review them before sharing.`,
-        `The rows on the slide paraphrase the events. Capture a real Discovery event from your build before presenting and match its wording [verify].`
-      ] },
-    'applyto-miss': { seconds: 120, sources: [SRC.instrRef, SRC.chatDebug, SRC.diagnostics],
-      notes: [
-        `"The rule's applyTo targets src/api. The agent put the new handler in services/orders. The pattern does not match, so the rule never applies to that file."`,
-        `Walk the four steps. "Read the pattern in the file itself, find the file the agent actually touched in the Logs view, and put them side by side."`,
-        `"Nothing errors. The file is valid; it just does not apply. That is why it feels like the agent ignored you."`,
-        `"Fix the pattern, repeat the task in a new chat, and check the same event: it now says loaded."`
-      ],
-      cue: [
-        `Run <b>Chat: Open Customizations</b>, open the <b>Instructions</b> tab, and open api-logging.instructions.md. Point at the <code>applyTo</code> line in the frontmatter.`,
-        `In <b>Agent Debug Logs</b>, select the session, filter the <b>Logs</b> view to tool calls, and expand the edit call to show the file path.`,
-        `Switch the filter to <b>Discovery</b> and expand the event for the same instruction file.`,
-        `Add the second pattern, start a new chat, repeat the request, and show the event now reads loaded.`
-      ],
-      know: [
-        `applyTo takes one or more comma-separated glob patterns. There is no default; <code>**</code> matches all files.`,
-        `Patterns are relative to the workspace or project root, not the folder that holds the instruction file. Use / separators on every operating system.`,
-        `In Copilot sessions, applyTo targets the files the agent works with. In Local sessions, matching file context attaches the instructions automatically when chat.includeApplyingInstructions is on, and the description can offer the file for on-demand loading.`,
-        `Because matching depends on the files in play, the same rule can load on one run and skip on the next.`,
-        `Discovery means the file was found; inclusion means its text reached the request. Neither guarantees the model follows it. Confirm inclusion in the Chat Debug view (next part).`,
-        `Claude rules in .claude/rules use a <code>paths</code> array instead of applyTo.`,
-        `Before widening a pattern, decide with the rule's owner whether the rule really belongs to the new folder.`
-      ] },
-    'evaluations-lint': { seconds: 120, sources: [SRC.evals],
-      notes: [
-        `"A rule can load and still confuse the model. Two lines that contradict each other give it a coin toss."`,
-        `Walk the three steps: install once, analyze the open file, read the Problems panel.`,
-        `Point at line 9 against line 4, then the vague line 12. "Each finding has a line number, so you go straight to the sentence."`,
-        `"Treat each finding as a review comment: it is a model's reading of your rules, and you decide what changes."`,
-        `→ The rule is loaded and clear. Did the model actually receive it?`
-      ],
-      cue: [
-        `Before the talk: install <b>Chat Customizations Evaluations</b> from the Extensions view and sign in to GitHub Copilot.`,
-        `Open api-logging.instructions.md and select the beaker icon in the editor title bar (or run <b>Chat Customizations Evaluations: Analyze Prompt</b>).`,
-        `Press <b>Ctrl+Shift+M</b> to open the Problems panel and select the contradiction finding to jump to line 9.`,
-        `Alternative in chat: with the file active, type <code>/analyze-prompt</code>; the chat summarizes the same diagnostics.`,
-        `Delete or reconcile one line, analyze again, and show the finding clear.`
-      ],
-      know: [
-        `Extension: Chat Customizations Evaluations, ms-vscode.vscode-chat-customizations-evaluations, published by Microsoft, MIT license. It checks SKILL.md, *.agent.md, *.instructions.md, and *.prompt.md files.`,
-        `Analysis runs through GitHub Copilot, so it needs a Copilot sign-in and no API key. Findings are LLM-generated, so the same file can produce slightly different findings on another run.`,
-        `Checks: contradictions, semantic ambiguity with rewrite suggestions, persona consistency, cognitive load, semantic coverage, and conflicts with files the prompt links to.`,
-        `Team-specific checks: chatCustomizationsEvaluations.customDiagnostics takes an array of { name, description } objects.`,
-        `For skills, the extension also scaffolds and runs Waza evaluations (Create Waza Eval Scaffold, Run Waza Evaluation).`,
-        `No VS Code release note names this extension; its ship version and date are [verify]. The how-to steps come from its Marketplace page.`
-      ] },
-
-    'part-2': { seconds: 20, sources: [SRC.chatDebug],
-      notes: [
-        `"A loaded file still has to reach the prompt, fit in the window, and survive compaction."`,
-        `→ Open the request itself.`
-      ] },
-    'chat-debug-anatomy': { seconds: 120, sources: [SRC.chatDebug],
-      notes: [
-        `"Developer: Show Chat Debug View opens every request the agent sent to the model. Each one has five sections."`,
-        `Walk them top to bottom: system prompt, user prompt, context, response, tool responses.`,
-        `"The system prompt is the one we care about for our surprise: it carries the customizations that loaded."`,
-        `"The response section shows tool calls the model asked for; tool responses show what came back. Together they explain most odd actions."`
-      ],
-      cue: [
-        `Run <b>Developer: Show Chat Debug View</b>.`,
-        `Pick the request for the orders endpoint and expand <b>System prompt</b>.`
-      ],
-      know: [
-        `The Chat Debug view is separate from the Agent Debug Logs panel: Chat Debug shows the content of each model request; Agent Debug Logs shows the sequence of events.`,
-        `For customizations, the troubleshooting doc points at the System prompt and References sections [verify where instruction text appears in your build].`
-      ] },
-    'prove-in-prompt': { seconds: 90, sources: [SRC.chatDebug, SRC.diagnostics],
-      notes: [
-        `"Search the system prompt for a phrase only your rule uses. For us: correlation ID."`,
-        `"If it is there, the model received the rule; the question moves to what it did. If it is absent, the model never saw it, and we go back to Discovery."`,
-        `"If you only find a summary of an older turn, compaction ran. That is the next slide."`,
-        `→ How full was the window?`
-      ] },
-    'context-window': { seconds: 90, sources: [SRC.context, SRC.v120, SRC.v126, SRC.v122ctx, SRC.v142],
-      notes: [
-        `"The context indicator tells you how much room is left and what the session has cost."`,
-        `Walk the four cards: tokens used, percent full, session cost in AI credits, and the window size you picked.`,
-        `"A gauge close to full predicts compaction. When the agent forgets something from an hour ago, look here first."`
-      ],
-      know: [
-        `Token usage became accurate for BYOK models in v1.120. Session cost in AI credits joined the session info popover in v1.126.`,
-        `1M-token windows for compatible Anthropic and OpenAI models arrived in v1.122, with higher AI credit use.`,
-        `Context size and thinking effort share one picker (v1.126); since v1.142 you set both by hovering a model in the picker.`,
-        `The March version of this talk described a per-category token breakdown on hover; confirm it in your build before showing it [verify].`
-      ] },
-    'compaction': { seconds: 120, sources: [SRC.context, SRC.v110compact, SRC.v121, SRC.subagents],
-      notes: [
-        `"Near the limit, VS Code summarizes older turns. The docs say it plainly: details from earlier messages can be summarized or omitted."`,
-        `Walk the cards. Automatic compaction runs in the background. /compact lets you compact now and name what to keep: for example, /compact focus on the logging rule and the test results.`,
-        `"A new chat inside the session keeps your files and changes and drops the conversation. A subagent isolates a side task so it never fills the main window. Isolation is different from summarization."`,
-        `→ Two more things shrink what the model sees, on purpose.`
-      ],
-      know: [
-        `/compact and automatic compaction shipped in v1.110, including for background and Claude agent sessions.`,
-        `v1.121: background compaction reuses the main agent's prompt cache.`,
-        `A sudden loss of a constraint or repeated questions after a long session are compaction symptoms; re-anchor by restating the constraint or starting a new chat in the session.`
-      ] },
-    'smaller-context': { seconds: 60, sources: [SRC.v120compress, SRC.v121],
-      notes: [
-        `"Terminal output compression trims npm install noise, long listings, and lockfile diffs before the model reads them. Deferred tools load about 30 core tools and find the rest with tool search."`,
-        `"Both leave room for what matters. They also explain a debugging surprise: if the agent missed a line in a long build log, check whether compression trimmed it."`
-      ],
-      know: [
-        `Setting: chat.tools.compressOutput.enabled (Preview, v1.120).`,
-        `Deferred tools and tool_search: v1.121 release notes, alongside cache breakpoint placement at the end of the system prompt, the end of tools, the last turn, and turn boundaries. VS Code reported more than 93% cache reuse with that placement.`
-      ] },
-    'cache-explorer': { seconds: 120, sources: [SRC.cache, SRC.chatDebug],
-      notes: [
-        `"When a session gets slow or input tokens climb, the Summary view tells you whether cache reuse dropped. Cache Explorer tells you why."`,
-        `Walk the steps. "Pick the slow turn. Cache Explorer lines it up against the request just before it and marks the first place they stop matching."`,
-        `Point at the orange row: "Someone enabled an MCP server between turns. The tool definitions changed, so the provider can reuse less of the earlier prefix."`,
-        `"Then decide. If the task needs that server, keep it and accept the lower reuse. If it doesn't, pick your tools before you start the session."`,
-        `"Quality beats the cache metric. Never strip instructions or tools the task needs just to raise reuse."`,
-        `→ We know what the model received. Now, what did the agent do with it?`
-      ],
-      cue: [
-        `Before the talk: run a session with two requests and enable an MCP server between them.`,
-        `In the Chat view, select <b>...</b> > <b>Show Agent Debug Logs</b>, select the session, then select the session description in the breadcrumb to open <b>Summary</b>.`,
-        `Select <b>Cache Explorer</b>, then the second turn in the side panel.`,
-        `Point at <b>Cache performance</b>, then the first divergence in <b>Prompt signature</b>, then expand the tool definitions under <b>Components</b>.`
-      ],
-      know: [
-        `Prompt caching depends on the provider and model. When it is supported, the provider can reuse an unchanged prefix of an earlier request, so a change early in the request reduces the reusable prefix.`,
-        `The main area has three parts: Cache performance (reported cache percentage and reused input tokens), Prompt signature (request components with the first divergence marked), and Components (expandable text diffs).`,
-        `The side panel lists model turns grouped by user request, with cache hit percentage, duration, model, and timestamp. A turn with no earlier model request has nothing to compare.`,
-        `If the Summary view shows no cache information, the model or provider might not report it; use the Logs view for duration, errors, and tool calls instead.`,
-        `Keep requests stable: choose model, reasoning effort, context size, and tools before the first request; avoid editing instruction or agent files mid-comparison; attach only the context the task needs; use a subagent for separate research; reset with a new session or /compact when history stops helping.`,
-        `Some components are assembled by VS Code, extensions, or the provider. If the divergence is outside your configuration, treat it as evidence, not something to prompt around.`,
-        `A change in the diff is evidence about request structure, not proof that caching caused all of the latency.`
-      ] },
-
-    'part-3': { seconds: 20, sources: [SRC.chatDebug, SRC.v110panel],
-      notes: [
-        `"Every tool call, hook, and subagent is an event. Then the agent explains its own run, and we check it."`,
-        `The /troubleshoot answer on the coming slides is an example built on the same fictional files.`
-      ] },
-    'debug-logs-views': { seconds: 90, sources: [SRC.chatDebug, SRC.v110panel, SRC.v116],
-      notes: [
-        `"Developer: Open Agent Debug Logs. Four views: Logs, Summary, the agent flow chart, and Cache Explorer."`,
-        `"Logs is the raw record. Summary is the totals. The flow chart is the shape of the run. Cache Explorer is cost."`
-      ],
-      cue: [`Run <b>Developer: Open Agent Debug Logs</b>, or open the Chat view's <b>...</b> menu and choose <b>Show Agent Debug Logs</b>.`],
-      know: [
-        `Shipped as the Agent Debug panel (Preview) in v1.110, replacing the Diagnostics chat action; renamed Agent Debug Logs in v1.116. Still Preview as of November 2026.`,
-        `Debug logs cover Copilot CLI and Claude CLI sessions since v1.113.`
-      ] },
-    'logs-tree': { seconds: 90, sources: [SRC.chatDebug],
-      notes: [
-        `"This is the Logs view in tree mode. Each step sits under the request that caused it, so you read the run top to bottom."`,
-        `Walk the levels: Discovery and the first model request at the top, the tool calls, subagent, and hook it triggered one level in, and the subagent's own tools one level further.`,
-        `Point at the orange row, two levels deep: an MCP tool call inside the Explore subagent returned an error. Expand it to read the message and the inputs that produced it.`,
-        `"On a long run, select the Errors filter and the tree collapses to exactly this row. The tree answers who did it: the main agent, a subagent, a tool, or a hook."`
-      ],
-      cue: [
-        `In the Agent Debug Logs panel, open <b>Logs</b>, switch the view from list to tree, then select the errors filter.`,
-        `Expand the failing event to show its message.`
-      ],
-      know: [
-        `The toolbar filters cover model requests, tool calls, discovery, and errors; tree mode groups events by subagent.`,
-        `Event and tool names on the slide are examples built on the deck's fictional repository; labels in your build may differ [verify against your build].`
-      ] },
-    'summary-view': { seconds: 75, sources: [SRC.chatDebug],
-      notes: [
-        `"Summary gives you four totals for the session: tool calls, tokens, errors, and duration."`,
-        `"Read the totals first. A count of errors above zero has an event worth opening. A spike in tool calls points to a loop."`
-      ] },
-    'flow-chart': { seconds: 90, sources: [SRC.chatDebug, SRC.subagents],
-      notes: [
-        `"The flow chart shows who handed work to whom. Your request goes to the main agent, and every line out of it is a handoff."`,
-        `Trace the branches: the Explore subagent with its own search and read tools, the terminal running the tests, and the format hook after each edit.`,
-        `Point at the selected Explore node and its card: who handed it the work, that it ran in its own context, what it called, and what it returned.`,
-        `"When a result looks wrong, the chart tells you which branch produced it. Select that node and you are looking at its event."`
-      ],
-      cue: [
-        `In the Agent Debug Logs panel, select the session in the breadcrumb to open <b>Summary</b>, then choose <b>Agent Flow Chart</b>.`,
-        `Pan and zoom to the subagent branch, then select its node to inspect the event.`
-      ],
-      know: [
-        `Plan mode uses the Explore subagent for read-only codebase research since v1.110.`,
-        `Node names on the slide are examples from the deck's fictional run.`
-      ] },
-    'subagents': { seconds: 90, sources: [SRC.subagents, SRC.agentsWindow, SRC.v127, SRC.v128, SRC.v131],
-      notes: [
-        `"A subagent starts fresh. It sees only what the parent passes it, so a rule in the parent's conversation may never reach it."`,
-        `"Its work is visible: a read-only peer chat in the Agents window, live status inline, and its own cost on hover."`
-      ],
-      know: [
-        `Local harness: the runSubagent tool starts a subagent; it does not inherit main conversation history unless passed explicitly.`,
-        `Nested subagents: chat.subagents.allowInvocationsFromSubagents (v1.113).`,
-        `A SKILL.md <code>context</code> attribute can run a skill in a dedicated subagent context [verify version].`
-      ] },
-    'reasoning-verbosity': { seconds: 75, sources: [SRC.v113, SRC.v142, SRC.v145],
-      notes: [
-        `"Two separate controls. Thinking effort sets how hard the model reasons. View Mode sets how much of that work the transcript shows you."`,
-        `Walk the three modes: Conversation, Compact (the default), and Verbose.`,
-        `"When you are debugging, switch to Verbose for that session and read the steps as they happen."`
-      ],
-      know: [
-        `Thinking effort arrived in the model picker in v1.113, replacing github.copilot.chat.anthropic.thinking.effort and github.copilot.chat.responsesApiReasoningEffort. It reached Copilot CLI in v1.116 and BYOK reasoning models in v1.120.`,
-        `v1.142 redesigned the picker: hover a model to set effort and context size.`,
-        `View Mode: Chat view, More Actions menu; setting chat.persistentProgressVerbosity (Experimental, v1.145).`
-      ] },
-    'troubleshoot-explained': { seconds: 120, sources: [SRC.inspect, SRC.v112, SRC.v114, SRC.v127],
-      notes: [
-        `"So what just happened? /troubleshoot did in one answer what we did by hand: read the events, follow the tree, pick the branch."`,
-        `Left column: /troubleshoot is a chat skill, in Preview. It reads the session's captured debug events, the same records the panel shows, and answers the one question you type after it.`,
-        `Middle column: it works on any session whose events were captured. Agent Host sessions in the Chat view or the Agents window need chat.agentHost.agentDebugLog.enabled. Local harness sessions need file logging turned on and a window reload. Add #session to point it at an earlier run.`,
-        `Point at the bar under the columns. "The catch: capture is not retroactive. Turn logging on, reproduce the problem, then ask."`,
-        `Right column: the four problem families from the release notes, each with a question that fits it. Customizations that did not load, tools or subagents used or skipped, slow responses, and network failures.`,
-        `"Ask one narrow question per request. A narrow question gets an answer you can check against a single event."`,
-        `→ "Back to the answer we got. It is a hypothesis, so let's prove it."`
-      ],
-      cue: [
-        `Show the setting in Settings: search <code>agentDebugLog</code> to show both capture settings.`,
-        `In the Agents window, type <code>/troubleshoot #session</code> and show the session picker.`
-      ],
-      know: [
-        `/troubleshoot (Preview) arrived in v1.112. Its release note lists four uses: why tools or subagents were used or skipped, why instructions or skills did not load, what made responses slow, and whether network connectivity problems occurred.`,
-        `v1.112 read JSONL debug files from github.copilot.chat.agentDebugLog.fileLogging.enabled; current docs use chat.agentHost.agentDebugLog.enabled for Agent Host sessions and keep file logging for Local harness sessions.`,
-        `#session for past sessions arrived in v1.114; /troubleshoot #session for Agents window sessions in v1.127.`,
-        `Alternative without a slash command: the sparkle icon in the Agent Debug Logs panel attaches a snapshot of the session's events to chat.`,
-        `The questions in the right column are examples; the first two come from the docs.`
-      ] },
-    'troubleshoot': { seconds: 90, sources: [SRC.inspect],
-      notes: [
-        `"Now the agent explains its own run. Type /troubleshoot and ask one question."`,
-        `Let the transcript play. Read the skipped line aloud: the file, the pattern, and the file it missed.`,
-        `"That is the whole Part 1 investigation in one answer. It read the same Discovery events we read by hand."`,
-        `"Notice the last two lines. This is a hypothesis, and we will confirm it."`,
-        `→ "First, what exactly did it read, and where does it work?"`
-      ],
-      cue: [
-        `In the session that ignored the rule, type <code>/troubleshoot Which customizations were loaded, and did any fail?</code>`,
-        `For an earlier run, add <code>#session</code> and pick it from the list.`
-      ],
-      know: [
-        `The answer on the slide is an example; real wording varies by run.`
-      ] },
-    'troubleshoot-verify': { seconds: 90, sources: [SRC.chatDebug, SRC.diagnostics],
-      notes: [
-        `"The explanation is fast. The event makes it trustworthy."`,
-        `Start on the left: the claim, word for word from the /troubleshoot answer.`,
-        `Follow each line to its evidence. The Logs view Discovery event names the same file as skipped. The Chat Debug view system prompt has no correlation ID text, so the rule never reached the model.`,
-        `"Then fix the pattern and run it again. Discovery shows loaded, and the rule text is in the prompt."`,
-        `"Two independent views agree with the claim, and the fixed run proves it. Now we know."`
-      ],
-      cue: [
-        `In Agent Debug Logs, filter <b>Logs</b> to Discovery and find the instructions file.`,
-        `In the Chat Debug view, open the request's <b>System prompt</b> and search it with Ctrl+F for the rule text.`
-      ],
-      know: [`When /troubleshoot and the events disagree, trust the events and ask a narrower question.`] },
-    'mcp-hooks': { seconds: 105, sources: [SRC.troubleshooting, SRC.mcp, SRC.hooks, SRC.monitoring],
-      notes: [
-        `"Some failures live outside the model. MCP servers and hooks run as their own processes, and their own output says why they failed."`,
-        `Left panel, MCP. Walk the four steps: MCP: List Servers and the server's status, Show Output for the error, fix and Restart Server, then retry.`,
-        `"The sneaky case is a server that runs fine and a tool the model never calls. Open the Chat Debug view and look for the tool in the tool definitions. If it is not there, the model never had the option."`,
-        `Right panel, hooks. Confirm which harness the session uses and where the hook comes from, then run the script by hand with a safe sample event and read its exit status and JSON.`,
-        `"A hook file in the editor does not prove it ran. Start a throwaway session and find the hook event in Agent Debug Logs."`,
-        `"Test timeouts on their own: a preToolUse error denies the tool call, but a timeout falls through to normal permissions."`,
-        `→ Everything so far lives in one window. Part 4 keeps it.`
-      ],
-      cue: [
-        `Run <b>MCP: List Servers</b>, select a server, and choose <b>Show Output</b>.`,
-        `In Agent Debug Logs, filter to tool calls and point at a hook event.`
-      ],
-      know: [
-        `MCP steps follow the docs' Troubleshoot MCP servers procedure; the tool-not-invoked steps follow Debug chat interactions.`,
-        `Hook formats: the Copilot harness (shared by VS Code, the GitHub Copilot app, and Copilot CLI), Claude, and Codex each have their own reference; the older Local harness has a separate reference for migration. A shared file location does not make a hook compatible.`,
-        `Old Local setups: Chat: Configure Hooks lists the files, and the GitHub Copilot Chat Hooks output channel shows command errors.`,
-        `Agent-scoped hooks in .agent.md frontmatter: chat.useCustomAgentHooks (v1.111).`,
-        `Hook logging: keep full prompts, arguments, and environment variables out of hook logs.`,
-        `Servers discovered from plugins and extensions show in the Customizations editor (around v1.141) [verify version].`,
-        `The legacy .vscode/mcp.json is labeled deprecated in the guided Add Server flow since around v1.140 [verify version].`
-      ] },
-
-    'part-4': { seconds: 20, sources: [SRC.chatDebug, SRC.monitoring],
-      notes: [
-        `"Evidence that outlives the window lets a teammate, or a dashboard, read the same run."`,
-        `→ Start with the file on disk.`
-      ] },
-    'file-logging': { seconds: 90, sources: [SRC.chatDebug, SRC.v112, SRC.v116, SRC.v111, SRC.v114],
-      notes: [
-        `"Turn on file logging once. Every session writes JSONL to disk and stays readable after you close the window."`,
-        `Point at the two settings: one for the Local harness, one for Agent Host sessions in the Chat view and the Agents window.`,
-        `"/troubleshoot #session reopens a past run. #debugEventsSnapshot attaches the events to a chat."`
-      ],
-      know: [
-        `v1.112 introduced JSONL files with two settings; v1.116 persisted logs across sessions and merged them into github.copilot.chat.agentDebugLog.fileLogging.enabled.`,
-        `#debugEventsSnapshot: v1.111.`
-      ] },
-    'export-share': { seconds: 75, sources: [SRC.chatDebug, SRC.v112],
-      notes: [
-        `"Export the session, and a teammate imports it and reads the same events on their machine."`,
-        `Point at the orange row. "Logs carry your prompts, file content, and tool output. You decide what leaves your machine; read before you share."`
-      ],
-      know: [
-        `Export and import (Preview) arrived in v1.112. Current docs say export produces an OpenTelemetry JSON file in OTLP format.`
-      ] },
-    'otel': { seconds: 120, sources: [SRC.monitoring, SRC.v119, SRC.v122otel, SRC.cliOtel],
-      notes: [
-        `"OpenTelemetry turns every run into a trace your existing tools already read."`,
-        `Walk the tree: invoke_agent is the root; chat, execute_tool, and execute_hook nest under it.`,
-        `"It works for local sessions, Copilot CLI background sessions, and Claude agents."`
-      ],
-      cue: [`Show the two settings: <code>github.copilot.chat.otel.enabled</code> and <code>github.copilot.chat.otel.otlpEndpoint</code>.`],
-      know: [
-        `Shipped in v1.119 using GenAI semantic conventions: traces, metrics, and events.`,
-        `v1.122 added the github.copilot.* namespace matching Copilot CLI: repository context, agent type, structured tool parameters, and hook outcomes. copilot_chat.* is legacy.`,
-        `Copilot CLI documents the same conventions in its command reference.`
-      ] },
-    'team-dashboard': { seconds: 90, sources: [SRC.v128otel, SRC.v121grafana, SRC.monitoring],
-      notes: [
-        `"The org decides where traces go. Admins can set the collector endpoint in Copilot managed settings."`,
-        `Walk the path: managed settings, the OTel Collector, Application Insights, and the prebuilt Azure Managed Grafana dashboard.`,
-        `"Agree on the destination and on who can read it before you turn it on; traces describe your code and your prompts."`
-      ],
-      know: [
-        `Managed telemetry export: v1.128. Prebuilt Grafana dashboard: v1.121.`,
-        `Any OTLP-compatible collector works; the Azure path is the one VS Code documented with a ready dashboard.`
-      ] },
-    'decision-map': { seconds: 120, sources: [SRC.troubleshooting, SRC.chatDebug, SRC.cache, SRC.monitoring],
-      notes: [
-        `"This is the slide to photograph. Start from the symptom you see, and open the view that answers it."`,
-        `Walk all seven rows quickly; each maps back to a part of the talk.`,
-        `"When nothing fits, ask /troubleshoot, then confirm in the Logs view."`
-      ] },
-    'what-changed': { seconds: 60, sources: [SRC.v110panel, SRC.v116, SRC.v113, SRC.v126, SRC.custom],
-      notes: [
-        `"Before the story starts: if you learned this in early 2026, a few names moved. Here is the map, so nothing later surprises you."`,
-        `Walk the list. The Diagnostics action and Edit Mode are gone; the panel and settings were renamed; the docs moved.`,
-        `"Old links to /docs/copilot return a 404; every link in this talk uses the new paths."`,
-        `→ "Now the surprise we follow all talk."`
-      ],
-      know: [
-        `Edit Mode: deprecated v1.110, removed with its setting in v1.126.`,
-        `No release note dates the docs move from /docs/copilot to /docs/agents [verify date if asked].`,
-        `Also gone: the built-in Ollama provider (v1.127, use the Ollama extension) and the OpenAI Compatible provider (marked for deprecation in v1.121, replaced by Custom Endpoint).`
-      ] },
-
-    'before-after': { seconds: 60,
-      notes: [
-        `"Each column is one question from the start of the talk, and one habit swapped for one piece of evidence."`,
-        `Walk left to right: guessing became the Discovery event, re-prompting became the system prompt, reloading became /troubleshoot plus the Logs view, and lost evidence became file logs and traces.`,
-        `"Every surprise now ends with a named event."`
-      ] },
-    today: { seconds: 90, sources: [SRC.chatDebug, SRC.inspect],
-      notes: [
-        `"Today, on your next surprise: open Agent Debug Logs, ask /troubleshoot one question, and confirm the answer in the Logs view."`,
-        `This week, turn on file logging, check every team instruction's Discovery status, and find one rule in the system prompt. This month, agree with your admin where traces go and send spans to a team collector.`,
-        `"Read the evidence in order: loaded, sent, done, kept."`
-      ],
-      know: [
-        `Signal that it worked: the next surprise ends with a named event, rather than a reworded prompt.`,
-        `Boundary: several views are Preview or Experimental; names and layouts can change between releases.`
-      ] },
-    references: { seconds: 30,
-      notes: [`Leave this up while questions start. Every link is first-party and current as of November 2026.`] },
-    thanks: { seconds: 15,
-      notes: [`"Which surprise will you read the evidence for first?" Take one from the room and walk it through the decision map.`] }
+    title: { seconds: 30, sources: [SRC.debug], notes: [
+      '"Multi-agent workflows are fun to watch and fast to run. Today we’ll learn to read one, so the result is something we can trust.',
+      'Before presenting, complete the prep steps in the live walkthrough. Confirm that Sessions A and B appear in the panel’s session list.'
+    ] },
+    'core-question': { seconds: 75, sources: [SRC.debug], notes: [
+      '"Here’s the situation. You type one command, and several agents on several models go to work. The chat shows you the outcome. It doesn’t show you why the agents chose what they chose, what they told each other, or whether the final report matches what they did.',
+      '"Agent Debug Logs keeps all of that. We’ll use two runs I recorded earlier, a commit and an adversarial review, plus one we’ll start live. The agent names, models, and timings on the slides come from those recordings.',
+      '→ Four questions, one panel.'
+    ] },
+    contents: { seconds: 45, notes: [
+      '"First, a quick look at pstack and what one command sets in motion. Then three questions: why did the agent decide that, what did the agents say to each other, and which parts of /troubleshoot’s story hold up.',
+      '→ Let’s meet pstack.'
+    ] },
+    'part-1': { seconds: 30, sources: [SRC.pstack], notes: [
+      '"pstack is the most fun way I know to watch several agents work one problem. That’s exactly why it’s worth learning to read.'
+    ] },
+    pstack: { seconds: 105, sources: [SRC.pstack], notes: [
+      '"pstack started as Lauren Tan’s personal agent stack; poteto is her handle. Michael Denyer ported it to more tools, and Tsuyoshi Ushio rebuilt it for GitHub Copilot as pstack-ghcp.',
+      '"Here’s why people like it. You give it a goal, and /poteto-mode picks the workflow: reproduce a bug, plan a feature, review a branch. It proves the work, so you get the failing and passing output along with the fix. And its role agents pin their own models, so one problem gets several model families.',
+      '"The number on the left is from the project’s own evaluation: Copilot picked the expected workflow in 34 of 36 runs with the plugin, and 6 of 36 without one.',
+      '"One command gets you a rigorous process. Before you lean on it, you’ll want to see what that process actually does.',
+      '→ Let’s start one.'
+    ], know: [
+      'Evaluation figures come from the pstack-ghcp README and its eval report; they are the project’s own measurements, not an independent benchmark.',
+      'The same eval reports 0.73x the input tokens and 0.77x the tool calls of pstack-claude across six tasks, with credits about equal (0.98x).',
+      'The plugin has no server and no telemetry; content the agent reads still goes to your model provider.'
+    ], cue: ['Show the repository page or the installed plugin in the Agent Customizations view. Keep it brief.'] },
+    'live-interrogate': { seconds: 180, sources: [SRC.pstack, SRC.sub], notes: [
+      '"/interrogate assigns adversaries to break a change or a design. A finding counts only when the adversary proves it with a command or a file read. I’m giving it three claims about this very talk.',
+      '"The parent reads the request, picks a plan, and starts three seats, each on a different model family. You’ll see tool calls and approvals stream by in the chat.',
+      '"The debug record for a live run takes a little while to show up, so we’ll read a recorded run of the same request in a minute.',
+      '→ While it works, here’s what else is in the box.'
+    ], cue: [
+      'Paste the review prompt from step 1 of the live walkthrough. Approve read-only tool calls as they appear.',
+      'Let it run. Return to the deck while the seats work.'
+    ], know: ['The live run decides its own branches and findings. Sessions A and B are the evidence for every deep dive; the live run is the hook.'] },
+    'pstack-skills': { seconds: 120, sources: [SRC.pstack], notes: [
+      '"A few skills people try first. /interrogate is the one running now. /arena has several candidates attempt the same task, then grafts the best parts into one result. /blast-radius looks beyond the diff for what a change could break, and proves it.',
+      '"/unslop cleans AI patterns out of prose. And the panel agents, panel-1, 2, and 3, are three seats that /interrogate and /arena launch. Each defaults to a different model family, so a review gets genuinely different perspectives. You’ll see those names in the Flow Chart later.',
+      '"poteto-mode is the router underneath: it picks the right workflow for a task. That makes the behavior powerful, and a little opaque. So let’s open the record.',
+      '→ Switch to Agent Debug Logs.'
+    ], cue: ['Glance back at the live chat to show it’s still working.'] },
+    'panel-tour': { seconds: 90, sources: [SRC.debug], notes: [
+      '"This is Agent Debug Logs as a map. Sessions on the left, Summary across the top, then Logs with filters, the Agent Flow Chart, and Cache Explorer. The sparkle and Export handle sharing.',
+      '"The live run is at the top of the session list. Below it are Session A, the commit, and Session B, the same interrogate request recorded earlier.',
+      '→ One quick aside about the other debug view.'
+    ], cue: ['Open <b>Developer: Open Agent Debug Logs</b>. Point to the session list and the breadcrumb. Select Session A.'] },
+    'chat-debug-aside': { seconds: 45, sources: [SRC.harness, SRC.harnessBlog, SRC.debug], notes: [
+      '"You may know Chat Debug View. It shows Local-harness sessions, and the Local harness is on its way out: VS Code 1.146 deprecated it, and it’s removed in February 2027.',
+      '"The Copilot harness has been the default for new sessions since 1.143, and Agent Debug Logs is where its record lives. If Chat Debug View shows only modelList and contentExclusion, you’re already on the Copilot harness.',
+      '"If you still have Local sessions, start a new session and pick Copilot under Session Target.',
+      '→ Now, Session A.'
+    ], know: [
+      'Dates come from the GitHub changelog of 2026-11-16 and the VS Code blog of 2026-11-18. The enterprise setting vscode.temporaryDefaultToLocalHarness is removed with the Local harness, so keeping it configured does not extend the Local harness.',
+      'The Local-harness call list comes from a rehearsal run in the presenter’s build.'
+    ] },
+    'part-2': { seconds: 30, sources: [SRC.sub], notes: [
+      '"One sentence from me turned into a subagent, a model switch, a question, and a commit. Let’s find out why each of those happened.'
+    ] },
+    'chat-window': { seconds: 120, sources: [SRC.sub], notes: [
+      '"I asked for a snarky commit of the walkthrough, pushed to main. Here’s what came back in the chat.',
+      '"A Deploy subagent ran and stopped without committing. Then the chat asked me a question: I was on a feature branch, the file was untracked, and there were lots of unrelated changes. Did I want a worktree from main, a commit on this branch, or to stop?',
+      '"I picked the worktree. A minute later the commit was on main. That’s the whole story the chat tells. Let’s see the one the record tells.',
+      '→ Open the Flow Chart.'
+    ], cue: ['Switch to the Session A chat and scroll through it: the Deploy card, the question, the commit.'] },
+    'session-a-chart': { seconds: 120, sources: [SRC.debug, SRC.sub], notes: [
+      '"The parent on MAI Code 2 Flash has two branches. One goes to Deploy, which ran on a different model and made four tool calls. The other goes to ask_user, which is where I made my choice, and then to the worktree and push.',
+      '"Deploy never touched git history. The parent did the commit after I answered.',
+      '→ Let’s take those decisions one at a time, starting with why Deploy.'
+    ], cue: ['In Session A, open Summary → <b>Agent Flow Chart</b>. Select the Deploy node.'] },
+    'agent-choice': { seconds: 120, sources: [SRC.custom, SRC.sub], notes: [
+      '"I never named the Deploy agent. The parent found it. Custom agent descriptions are part of the parent’s context from the first request, and Deploy’s description says it writes a snarky commit and pushes it.',
+      '"The subagent.started event records which agent was picked, along with that exact description. When the wrong agent runs, this is the line to read: what did its description promise?',
+      '→ Next: what did the parent tell Deploy?'
+    ], cue: ['Expand the Deploy subagent start in Logs. Then open <code>.github/agents/deploy.agent.md</code> and point to the description.'] },
+    'handoff-prompt': { seconds: 120, sources: [SRC.sub], notes: [
+      '"Expand the task call and read the prompt. My request was one sentence. The parent turned it into a full assignment: pre-flight the branch, status, and diff, never amend, follow AGENTS.md and the Deploy instructions.',
+      '"And one rule I never typed: if the repo has unrelated changes, stop and report. That rule is the reason Deploy stopped. The safety came from the parent’s rewrite.',
+      '→ Deploy also ran on a different model. Here’s why.'
+    ], cue: ['In Session A Logs, expand the task tool call and scroll its prompt. Read the stop-and-report line aloud.'] },
+    'deploy-model': { seconds: 90, sources: [SRC.custom, SRC.sub], notes: [
+      '"The chat ran on MAI Code 2 Flash. Deploy ran on GPT-5.6 Luna, because its agent file names that model. The completion event even says why: modelSelectionSource, agent definition default.',
+      '"The tools came from the same file. So the parent picked the agent, and the agent file picked the model and the tools.',
+      '→ What did Deploy actually do?'
+    ], cue: ['Show the model and tools lines in <code>deploy.agent.md</code>, then the subagent completion event.'] },
+    'deploy-stops': { seconds: 90, sources: [SRC.debug], notes: [
+      '"Switch Logs to the tree and expand Deploy. It read AGENTS.md, its own agent file, and the walkthrough. Then one PowerShell call checked branch, status, and diff. That call took 28 seconds, because the diff was large.',
+      '"It found the feature branch and the untracked file, and reported back: stopped without committing or pushing. That report is all the parent received.',
+      '→ The parent then asked me.'
+    ], cue: ['In Session A, switch Logs to Tree, expand Deploy, and expand the PowerShell call.'] },
+    'tool-timing': { seconds: 75, sources: [SRC.debug], notes: [
+      '"Filter to tool calls and sort by duration in your head. The longest is ask_user, at nearly two minutes. That was me, deciding.',
+      '"The parent could have committed on the current branch. It asked instead, with three options. When a run feels slow, check whether it was waiting on a person.',
+      '→ After I answered, who did the work?'
+    ], cue: ['Turn on the Tool calls filter, switch to List, and expand ask_user to show the options.'] },
+    'parent-finishes': { seconds: 90, sources: [SRC.debug], notes: [
+      '"The parent did it, not Deploy. It fetched main, added a temporary worktree, copied in only the walkthrough, committed with a snarky message and the co-author trailer, and pushed.',
+      '"Then it verified the remote had the commit and removed the worktree. My feature branch was never touched.',
+      '→ Let’s put the receipts side by side.'
+    ], cue: ['Expand the last three PowerShell calls in Session A. Point to <code>git worktree add</code> and the push.'] },
+    'decision-trail': { seconds: 75, sources: [SRC.debug], notes: [
+      '"The chat showed a Deploy card, a stop, a question, and a commit. The record shows why: a description that matched, a model from the agent file, a stop rule from the handoff, and a parent that finished after I chose.',
+      '"That’s the method: start with what you saw, then find the event that explains it.',
+      '→ Session A had one subagent. Session B has three, talking back.'
+    ] },
+    'part-3': { seconds: 30, sources: [SRC.sub], notes: [
+      '"Now we know how to follow one decision. Session B has three seats working at once. Where do they talk to each other?'
+    ] },
+    'flow-chart-b': { seconds: 105, sources: [SRC.debug, SRC.sub], notes: [
+      '"This is Session B, the same interrogate request you saw me start. The parent started three seats in the same second: GPT, Claude, and Gemini.',
+      '"I’ve selected panel-3. Its assignment was to prove that a demo cue can’t be reproduced. It made 17 tool calls in about two and a half minutes.',
+      '→ What exactly did each seat get?'
+    ], cue: ['Select Session B, open the Agent Flow Chart, and select panel-3. If the live run has fanned out by now, show its chart too.'] },
+    'assignments': { seconds: 105, sources: [SRC.sub], notes: [
+      '"Each task call carries a prompt, and these are the three. One claim per seat. Each one is read-only, scoped to one file, and asked for a title, the exact command, the result, and why.',
+      '"Notice the last rule: no style findings, and leave out anything you can’t prove. The parent wrote the contract for the report before the seat started.',
+      '→ What does a seat see when it starts?'
+    ], cue: ['In Session B Logs, expand the three task calls and read each intent line.'] },
+    'child-receives': { seconds: 90, sources: [SRC.sub], notes: [
+      '"Open panel-3’s first events. It starts with two messages. The system message is its agent definition: panel seat 3, a delegate of a poteto-mode run. The user message is the parent’s assignment.',
+      '"That’s everything it knows. None of our earlier conversation comes along. Then it loads poteto-mode on its own, because its definition tells it to.',
+      '→ Now the return trip.'
+    ], cue: ['In the panel-3 lane, expand the first system and user messages.'] },
+    'report-backs': { seconds: 105, sources: [SRC.sub, SRC.debug], notes: [
+      '"The three task calls returned immediately: agent started in background. The parent said it was waiting.',
+      '"The seats finished at 20:35:32, 20:35:52, and 20:36:04. The parent heard about all three at 20:36:04 as idle notifications, and called read_agent for each.',
+      '"That read_agent result is the report. It’s the seat’s final message, and you can read it exactly as the parent did.',
+      '→ Let’s look at one seat’s side of the conversation.'
+    ], cue: ['In the parent lane, find the notifications and expand one read_agent call. Point to the finding, command, and result.'] },
+    'subagent-tree': { seconds: 90, sources: [SRC.debug], notes: [
+      '"Switch to the tree and each seat gets its own lane. Open panel-3: its first model request carried about 79,000 input tokens, then five glob searches started together, and four took around 68 seconds each.',
+      '"That’s the seat’s side of the story, which you can compare with its report.',
+      '→ Did the parent take the reports at face value?'
+    ], cue: ['In Session B Logs, toggle List and Tree. Expand panel-3 and the <code>.vscode/**</code> glob.'] },
+    reverify: { seconds: 120, sources: [SRC.debug], notes: [
+      '"It didn’t. The parent said it would rerun the strongest proof commands and drop anything without a reproducible result.',
+      '"panel-1 claimed the deck’s gear-menu label was stale, but it had guessed the VS Code install path. The parent noticed, located the real install, and read the localization file itself. The finding held: Show and Open Agent Debug Logs exist; View Agent Logs doesn’t.',
+      '"Only then did it build the final table. Dropped: none.',
+      '→ That synthesis turn shows up somewhere else too.'
+    ], cue: ['In the parent lane, expand the PowerShell calls at 20:36:42 and 20:36:55.'] },
+    'cache-timeline': { seconds: 75, sources: [SRC.cache], notes: [
+      '"Each bar is one parent request, with the share of input read from cache. Reuse sits in the 90s, then drops to 7% at 20:37:08, the turn that wrote the final table.',
+      '"If cost or latency surprises you, open Cache Explorer at that turn and look for the first component that changed. The later drop has a simpler explanation: I stepped away for 80 minutes, and the cache lasts 30.',
+      '→ And the findings themselves?'
+    ], cue: ['Optional: open Summary → <b>Cache Explorer</b> and select 20:37:08.'], know: ['The event log does not name the cause of the 20:37:08 drop. Cache Explorer shows the divergence for this model when cache data is available.'] },
+    'findings-fixed': { seconds: 75, sources: [SRC.debug], notes: [
+      '"All three findings were real problems in an earlier version of this deck. The speaker cue said gear menu, View Agent Logs. Today it says Developer: Open Agent Debug Logs.',
+      '"The other two removed cues for files this repo never had and redrew the flow chart. The adversaries improved the talk you’re watching.',
+      '→ Last question: what can /troubleshoot add?'
+    ] },
+    'part-4': { seconds: 30, sources: [SRC.trouble], notes: [
+      '"Reading the record by hand works. /troubleshoot reads it for you. Let’s see what it says, and check it.'
+    ] },
+    'troubleshoot-uses': { seconds: 90, sources: [SRC.trouble, SRC.debug], notes: [
+      '"Use /troubleshoot when a run surprises you: a slow request, a tool that failed or was denied, a customization that didn’t load, or a run you want reconstructed in order.',
+      '"Ask it in the same chat, point it at any recorded session with #session from the Agents window, or use the sparkle in the panel to attach a session.',
+      '→ Here’s the prompt I used after the interrogate run.'
+    ] },
+    troubleshoot: { seconds: 75, sources: [SRC.trouble], notes: [
+      '"I asked for a chronology, a Mermaid flowchart with an ASCII fallback, and confirmation against the Logs view.',
+      '"Asking for something you can check keeps the answer honest.',
+      '→ Here’s what it said.'
+    ], cue: ['In Session B, scroll to the /troubleshoot response. If the live run has finished, you can run the same prompt there.'], know: ['VS Code documents a built-in /troubleshoot, and pstack also ships one. Confirm during rehearsal which one your command resolves to.'] },
+    'troubleshoot-output': { seconds: 90, sources: [SRC.trouble], notes: [
+      '"It got a lot right: the chronology, the skills, the models, no failed tools, and 28 permission requests matched by 28 completions.',
+      '"Two things deserve a second look. It counted 62 tool starts and 61 completions. And its flowchart draws arena as the thing that started the three subagents.',
+      '→ We know how to check both.'
+    ], cue: ['Show the Mermaid chart in the recorded answer.'] },
+    'troubleshoot-verify': { seconds: 120, sources: [SRC.debug, SRC.trouble], notes: [
+      '"From Part 3, we know where launches live. The parent loaded the arena skill at 20:33:18, and its own task calls started the seats at 20:33:38. Arena shaped the plan; the parent did the launching. The chart is a fair summary with one edge to adjust.',
+      '"For the counts, the finished log has 62 starts and 62 completions. One call was still running when /troubleshoot counted.',
+      '"So the reconstruction is a good map. Confirm the edges and numbers you plan to repeat.',
+      '→ One last practical step: sharing.'
+    ], cue: ['In Session B Logs, show the arena skill event and the three task calls side by side.'] },
+    share: { seconds: 90, sources: [SRC.debug, SRC.monitor], notes: [
+      '"Turn capture on before the run you want to keep. Past sessions stay in the panel, like the two we used today.',
+      '"When a teammate needs a run, export it as OpenTelemetry JSON and they import it into their own panel. Prompts, paths, code, and tool output travel with it, so review it first.',
+      '"For patterns across many runs, a collector is a team decision about destination, access, and retention.',
+      '→ Let’s wrap up.'
+    ], cue: ['Show the setting and the Export and Import controls. Leave export and collection off during the talk.'] },
+    'before-after': { seconds: 45, notes: [
+      '"Write down the claim, the event or source that supports it, and what you still don’t know. That gives a teammate a place to start.'
+    ] },
+    today: { seconds: 45, sources: [SRC.debug], notes: [
+      '"Today, open Agent Debug Logs on a run you already have, find a subagent and its model, and read one task prompt.',
+      '"This week, try /interrogate on a small change and read every report before you act. With your team, agree on log sharing and on which agents may run git.',
+      '→ References are in the notes.'
+    ] },
+    references: { seconds: 15, notes: ['"The notes link to the first-party docs and to the pstack-ghcp repository.'] },
+    thanks: { seconds: 15, notes: ['"Before you trust a multi-agent workflow, read its decisions, its handoffs, and its reports. Let’s take questions.'] }
   };
   slides.forEach((s) => Object.assign(s, NOTES[s.id]));
-
-  window.DECK = {
-    meta: {
-      slug: 'copilot-chat-internals', title: 'Copilot Chat Internals', short: 'Chat Internals', category: 'tech-talks', source: 'tech-talks/copilot-chat-internals/README.md',
-      question: 'Why didn\'t the agent do what I expected, and how do I find out?',
-      thesis: 'Every agent run leaves evidence: what loaded, what the model received, what the agent did, and a trail you can keep. Read it in that order and a surprise becomes a located fault.'
-    },
-    slides
-  };
+  window.DECK = { meta: {
+    slug: 'copilot-chat-internals', title: 'Copilot Chat Internals', short: 'Chat Internals', category: 'tech-talks',
+    source: 'tech-talks/copilot-chat-internals/README.md',
+    question: 'Before I trust a multi-agent workflow, how do I check its work?',
+    thesis: 'Agent Debug Logs records every decision, handoff, and report in a multi-agent run. Read them there, and check /troubleshoot’s reconstruction against the record, before you trust the result.'
+  }, slides };
 })();
