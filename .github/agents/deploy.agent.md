@@ -45,6 +45,10 @@ one-liner, then push the current branch.
    recent style (`fix: stop pretending…`, `fix: remind people the Agents
    window exists`). Subject ≤ 72 chars. Optional body only if the diff is
    non-trivial. Include trailers if the session requires them.
+   A subject must contain a concrete object and a dry consequence or
+   implication. Reject neutral subjects such as `add`, `update`, or `fix
+   <n>` unless no judgment is available. If the subject could describe a
+   routine commit in any repository, rewrite it.
 
 ---
 
