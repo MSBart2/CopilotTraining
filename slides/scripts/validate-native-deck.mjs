@@ -11,20 +11,61 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { getNativeDeck } from './native-decks.mjs';
+import { extractDeckMeta, renderDeckHtml, renderNotesHtml } from '../native/render-html.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 const args = process.argv.slice(2);
 const deckRel = args.find((a) => !a.startsWith('--'))?.replace(/\\/g, '/').replace(/\/$/, '');
 if (!deckRel) { console.error('usage: validate-native-deck.mjs <category/slug> [--shots dir] [--live] [--only 1,2]'); process.exit(2); }
+const [deckCat, deckSlug] = deckRel.split('/');
+const deckInfo = getNativeDeck(root, deckSlug, deckCat);
+if (!deckInfo) { console.error(`native deck not found: ${deckRel}`); process.exit(2); }
 const flag = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
 const shots = flag('--shots');
 const live = args.includes('--live');
 const only = flag('--only')?.split(',').map(Number);
 
+const deckMeta = deckInfo.generatedHtml
+  ? extractDeckMeta(fs.readFileSync(deckInfo.source, 'utf8'), deckSlug)
+  : null;
+const renderOpts = deckInfo.generatedHtml
+  ? {
+      category: deckInfo.category,
+      slug: deckInfo.slug,
+      title: deckMeta.title,
+      description: deckMeta.description,
+      slidesFile: deckInfo.slidesFile,
+      scenesFile: deckInfo.scenesFile,
+      cssFile: deckInfo.cssFile,
+    }
+  : null;
+
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2' };
 const server = http.createServer((req, res) => {
-  const p = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+  const pathname = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  const deckPrefix = `/${deckRel}/`;
+  if (pathname.startsWith(deckPrefix)) {
+    const rel = pathname.slice(deckPrefix.length);
+    if (deckInfo.generatedHtml && rel === 'index.html') {
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+      res.end(renderDeckHtml(renderOpts));
+      return;
+    }
+    if (deckInfo.generatedHtml && rel === 'notes.html') {
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+      res.end(renderNotesHtml(renderOpts));
+      return;
+    }
+    const deckFile = path.join(deckInfo.dir, rel);
+    if (deckFile.startsWith(deckInfo.dir) && fs.existsSync(deckFile) && !fs.statSync(deckFile).isDirectory()) {
+      res.writeHead(200, { 'content-type': types[path.extname(deckFile)] || 'application/octet-stream' });
+      fs.createReadStream(deckFile).pipe(res);
+      return;
+    }
+  }
+  const p = path.join(root, pathname);
   if (!p.startsWith(root) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); res.end(); return; }
   res.writeHead(200, { 'content-type': types[path.extname(p)] || 'application/octet-stream' });
   fs.createReadStream(p).pipe(res);

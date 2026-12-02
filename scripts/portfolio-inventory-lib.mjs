@@ -146,7 +146,9 @@ export function collectPortfolio(root) {
         readme: fileRecord(root, readmePath),
         recipe: fileRecord(root, join(talksRoot, slug, "deck.recipe.yml")),
         deck: fileRecord(root, deckPath),
-        ...(nativeDeck ? { notesHtml: fileRecord(root, nativeDeck.notes) } : {}),
+        ...(nativeDeck
+          ? { notesHtml: fileRecord(root, nativeDeck.generatedHtml ? nativeDeck.source : nativeDeck.notes) }
+          : {}),
         agendaMarkdown: fileRecord(root, join(companionsRoot, slug, "agenda.md")),
         agendaHtml: fileRecord(root, join(companionsRoot, slug, "agenda.html")),
         deckPdf: fileRecord(root, join(companionsRoot, slug, "deck.pdf")),

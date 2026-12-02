@@ -63,7 +63,7 @@ test("native talks use README metadata and provide their notes page", () => {
   const surfaces = inventory.talks.find(({ slug }) => slug === "surfaces");
   assert.equal(surfaces.deckFormat, "native");
   assert.equal(surfaces.deckSection, surfaces.section);
-  assert.equal(surfaces.files.deck.path, "slides/tech-talks/surfaces/slides.js");
+  assert.equal(surfaces.files.deck.path, "tech-talks/surfaces/surfaces.slides.js");
   assert.equal(surfaces.files.notesHtml.exists, true);
   assert.ok(!surfaces.errors.some((error) => /agenda|deckPdf/.test(error)));
 });

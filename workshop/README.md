@@ -132,10 +132,9 @@ Every module connects back to these core ideas:
 | **0: The Challenge** | 60 min | Meet the team, experience Copilot struggling without context | — | Why context matters |
 | **1: Repository Instructions** | 90 min | Document architecture, create `.github/copilot-instructions.md` | Generic → Architecture-aware | Repository instructions |
 | **2: Agent Plan Mode** | 90 min | Structured thinking, systematic AI workflows | Reactive → Strategic | Plan mode, agent config |
-| **3: Custom Prompts** | 90 min | Reusable test & spec functions in `.github/prompts/` | Manual → Automated | Prompt functions, templates |
-| **4: Agent Skills** | 90 min | Domain expertise in `.github/skills/` | Generic → Domain expert | SKILL.md format |
-| **5: MCP Servers** | 75 min | Connect to SQLite, GitHub via Model Context Protocol | Knowledge → Action | MCP config, databases |
-| **6: Custom Agents** ⭐ | 90 min | **THE FINALE** — Autonomous agent orchestrates everything you've built | Sequential → Autonomous | Agent design, orchestration |
+| **3: Prompts & Skills** | 90 min | Reusable prompt functions (`.github/prompts/`) and portable Agent Skills (`.github/skills/`) | Manual → Automated & Domain-aware | Prompt files, SKILL.md |
+| **4: MCP Servers** | 75 min | Connect to SQLite, local APIs, and GitHub via Model Context Protocol | Knowledge → Action | MCP config, live systems |
+| **5: Custom Agents** ⭐ | 90 min | **THE FINALE** — Autonomous agent orchestrates everything you've built | Sequential → Autonomous | Agent design, orchestration |
 
 **Featured Personas:** Sarah (skeptical senior), Marcus (DevOps), David (architect), Elena (QA), Rafael (product), Jessica (junior)
 

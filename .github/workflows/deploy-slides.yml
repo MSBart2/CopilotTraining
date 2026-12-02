@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - "slides/**"
+      - "tech-talks/**"
+      - "workshop/**"
       - ".github/workflows/deploy-slides.yml"
   workflow_dispatch:
 

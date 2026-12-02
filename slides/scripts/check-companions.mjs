@@ -76,7 +76,8 @@ function discoverDecks() {
         category: cat,
         slug: deck.slug,
         deckPath: deck.source,
-        notesPath: deck.notes,
+        notesPath: deck.generatedHtml ? deck.source : deck.notes,
+        generatedHtml: Boolean(deck.generatedHtml),
         native: true,
         key: deck.key,
       });

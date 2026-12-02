@@ -4,6 +4,8 @@ import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SLIDES_ROOT } from './repo.mjs';
+import { getNativeDeck } from '../../../../slides/scripts/native-decks.mjs';
+import { extractDeckMeta, renderDeckHtml, renderNotesHtml } from '../../../../slides/native/render-html.mjs';
 
 const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const PAGES = { '/': ['index.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'], '/app.css': ['app.css', 'text/css'] };
@@ -115,6 +117,38 @@ export class InstanceServer {
     try { decoded = decodeURIComponent(rel); } catch { return send(res, 400, { error: 'Bad path.' }); }
     if (decoded.includes('\0') || decoded.split(/[\\/]/).includes('..') || !DECK_PREFIXES.some((x) => decoded.startsWith(x))) {
       return send(res, 404, { error: 'Not found.' });
+    }
+    const parts = decoded.split('/');
+    if (parts[0] === 'tech-talks' && parts.length >= 3) {
+      const deckInfo = getNativeDeck(SLIDES_ROOT, parts[1], 'tech-talks');
+      if (deckInfo?.generatedHtml) {
+        const sub = parts.slice(2).join('/');
+        if (sub === 'index.html' || sub === 'notes.html') {
+          const meta = extractDeckMeta(await readFile(deckInfo.source, 'utf8'), deckInfo.slug);
+          const opts = {
+            category: deckInfo.category,
+            slug: deckInfo.slug,
+            title: meta.title,
+            description: meta.description,
+            slidesFile: deckInfo.slidesFile,
+            scenesFile: deckInfo.scenesFile,
+            cssFile: deckInfo.cssFile,
+          };
+          const html = sub === 'index.html' ? renderDeckHtml(opts) : renderNotesHtml(opts);
+          res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
+          return res.end(html);
+        }
+        const deckFile = path.resolve(deckInfo.dir, sub);
+        const deckType = TYPES[path.extname(deckFile).toLowerCase()];
+        if (deckFile.startsWith(deckInfo.dir + path.sep) && deckType) {
+          try {
+            if ((await stat(deckFile)).isFile()) {
+              res.writeHead(200, { 'content-type': deckType, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
+              return res.end(await readFile(deckFile));
+            }
+          } catch { /* fall through */ }
+        }
+      }
     }
     const file = path.resolve(SLIDES_ROOT, decoded);
     const type = TYPES[path.extname(file).toLowerCase()];

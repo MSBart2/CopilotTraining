@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-import { cpSync, copyFileSync, existsSync, mkdirSync, rmSync } from "node:fs";
+import { cpSync, copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { NATIVE_CATEGORIES, discoverNativeDecks } from "./native-decks.mjs";
+import { extractDeckMeta, renderDeckHtml, renderNotesHtml } from "../native/render-html.mjs";
 
 const scriptsDir = fileURLToPath(new URL(".", import.meta.url));
 const slidesRoot = join(scriptsDir, "..");
@@ -26,7 +27,7 @@ if (folderFilter && !NATIVE_CATEGORIES.includes(folderFilter)) {
 const available = discoverNativeDecks(slidesRoot, folderFilter ? [folderFilter] : NATIVE_CATEGORIES);
 const decks = available.filter((deck) => !deckFilter || deck.slug === deckFilter);
 if (deckFilter && !decks.length) {
-  console.log(`No native deck selected for ${deckFilter}; Slidev build selection is unchanged.`);
+  console.log(`No native deck selected for ${deckFilter}.`);
   process.exit(0);
 }
 if (!decks.length) {
@@ -39,9 +40,6 @@ for (const deck of decks) {
   const key = `${deck.category}/${deck.slug}`;
   if (keys.has(key)) throw new Error(`Duplicate native deployment target: ${key}`);
   keys.add(key);
-  if (existsSync(join(slidesRoot, deck.category, `${deck.slug}.md`))) {
-    console.log(`Using native ${key}; preserving its Slidev source as a conversion reference.`);
-  }
 }
 
 for (const deck of decks) {
@@ -72,6 +70,31 @@ for (const category of new Set(decks.map((deck) => deck.category))) {
 for (const deck of decks) {
   const target = join(distRoot, deck.category, deck.slug);
   rmSync(target, { recursive: true, force: true });
-  cpSync(deck.dir, target, { recursive: true });
+  mkdirSync(target, { recursive: true });
+
+  copyFileSync(deck.source, join(target, deck.slidesFile));
+  copyFileSync(deck.scenes, join(target, deck.scenesFile));
+  if (deck.css) copyFileSync(deck.css, join(target, deck.cssFile));
+
+  const imagesDir = join(deck.dir, "images");
+  if (existsSync(imagesDir)) cpSync(imagesDir, join(target, "images"), { recursive: true });
+
+  if (deck.generatedHtml) {
+    const meta = extractDeckMeta(readFileSync(deck.source, "utf8"), deck.slug);
+    const opts = {
+      category: deck.category,
+      slug: deck.slug,
+      title: meta.title,
+      description: meta.description,
+      slidesFile: deck.slidesFile,
+      scenesFile: deck.scenesFile,
+      cssFile: deck.cssFile,
+    };
+    writeFileSync(join(target, "index.html"), renderDeckHtml(opts), "utf8");
+    writeFileSync(join(target, "notes.html"), renderNotesHtml(opts), "utf8");
+  } else {
+    copyFileSync(deck.entry, join(target, "index.html"));
+    copyFileSync(deck.notes, join(target, "notes.html"));
+  }
   console.log(`Published ${deck.category}/${deck.slug}.`);
 }

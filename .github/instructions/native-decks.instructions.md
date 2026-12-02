@@ -1,11 +1,11 @@
 ---
-applyTo: "slides/native/**,slides/tech-talks/*/**,slides/workshop/*/**"
-description: "Use when editing native HTML decks (slides.js, scenes.js, deck.css) for tech talks, executive talks, or workshop modules, or the shared engine in slides/native/. Covers the source of truth for each deck type, scene and layout authoring rules, and required validation."
+applyTo: "slides/native/**,tech-talks/*/*.slides.js,tech-talks/*/*.scenes.js,tech-talks/*/*.deck.css,workshop/*/*.slides.js,workshop/*/*.scenes.js,workshop/*/*.deck.css"
+description: "Use when editing native HTML decks (<slug>.slides.js, <slug>.scenes.js, <slug>.deck.css) co-located in tech-talks/<slug>/ or workshop/<slug>/, or the shared engine in slides/native/. Covers the source of truth for each deck type, scene and layout authoring rules, and required validation."
 ---
 
 # Native decks
 
-Native decks cover practitioner tech talks, executive talks (`tech-talks/exec-*`), and workshop modules that have a `slides/workshop/<slug>/` folder. Workshop decks without a native folder stay on Slidev (`slidev-decks.instructions.md` covers those).
+Native decks cover practitioner tech talks, executive talks (`tech-talks/exec-*`), and workshop modules (`workshop/<slug>/`). Each deck is **co-located** directly in its content folder with slug-prefixed filenames (`<slug>.slides.js`, `<slug>.scenes.js`, optional `<slug>.deck.css`) so `@`/`#` file mentions pick the exact file cleanly. `index.html` and `notes.html` are generated automatically at build and validation time from `slides/native/render-html.mjs`.
 
 Executive decks follow the Executive talk section in `AGENTS.md`: a technical decision maker audience, a persuasive case for GitHub Copilot, third-person voice, and the decision, owner, evidence class, and boundary visible. "Proof" on an executive slide is a sourced fact, an evidence-class label, a first-party capability, or a named control, never an invented result.
 

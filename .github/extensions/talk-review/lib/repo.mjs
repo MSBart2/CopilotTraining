@@ -49,7 +49,7 @@ export async function listTalks() {
     if (fm.status !== 'active') continue;
     const slug = entry.name;
     const title = (/^# (.+)$/m.exec(body)?.[1] ?? slug).trim();
-    const kind = existsSync(path.join(DECKS_DIR, slug, 'slides.js')) ? 'native'
+    const kind = (existsSync(path.join(TALKS_DIR, slug, `${slug}.slides.js`)) || existsSync(path.join(DECKS_DIR, slug, 'slides.js'))) ? 'native'
       : existsSync(path.join(DECKS_DIR, `${slug}.md`)) ? 'slidev' : 'none';
     talks.push({ slug, title, section: fm.section ?? '', updated: fm.updated ?? '', exec: slug.startsWith('exec-'), kind });
   }
@@ -59,7 +59,9 @@ export async function listTalks() {
 const slideCache = new Map();
 
 export async function loadSlides(talk) {
-  const file = talk.kind === 'native' ? path.join(DECKS_DIR, talk.slug, 'slides.js')
+  const colocated = path.join(TALKS_DIR, talk.slug, `${talk.slug}.slides.js`);
+  const file = talk.kind === 'native'
+    ? (existsSync(colocated) ? colocated : path.join(DECKS_DIR, talk.slug, 'slides.js'))
     : talk.kind === 'slidev' ? path.join(DECKS_DIR, `${talk.slug}.md`) : null;
   if (!file) return [];
   const { mtimeMs } = await stat(file);
