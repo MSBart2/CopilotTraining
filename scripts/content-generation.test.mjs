@@ -170,15 +170,10 @@ test("deck instructions own the actor, question, and proof slide contract", asyn
     instructions,
     /show a representative input, action, or artifact together with its observable result/,
   );
-  assert.match(
-    await read(".github/instructions/slidev-decks.instructions.md"),
-    /Actor, Question, Proof contract/,
-  );
 });
 
 test("tech-talk slides enforce actor, question, and proof clarity", async () => {
   for (const path of [
-    ".github/agents/tech-talk-slide-generator.agent.md",
     ".github/agents/native-deck-author.agent.md",
   ]) {
     const generator = await read(path);
@@ -229,7 +224,6 @@ test("practitioner deck budgets allow 30+ slides and separate spine from teachin
   for (const path of [
     ".github/instructions/native-decks.instructions.md",
     ".github/agents/native-deck-author.agent.md",
-    ".github/agents/tech-talk-slide-generator.agent.md",
     ".github/skills/deck-recipe-review/SKILL.md",
     ".github/skills/deck-recipe-review/DECK-RECIPE-TEMPLATE.yml",
   ]) {
@@ -254,9 +248,7 @@ test("practitioner deck budgets allow 30+ slides and separate spine from teachin
 test("live content machinery has no deleted editorial dependencies", async () => {
   const machinery = [
     ...workshopMachinery,
-    ".github/agents/slide-generator.agent.md",
     ".github/agents/tech-talk-generator.agent.md",
-    ".github/agents/tech-talk-slide-generator.agent.md",
     ".github/agents/native-deck-author.agent.md",
     ".github/skills/deck-recipe-review/SKILL.md",
   ];
@@ -280,8 +272,6 @@ test("content planning and recipe review consume the judgment contract", async (
     ".github/agents/module-planner.agent.md",
     ".github/agents/module-creator.agent.md",
     ".github/agents/tech-talk-generator.agent.md",
-    ".github/agents/slide-generator.agent.md",
-    ".github/agents/tech-talk-slide-generator.agent.md",
     ".github/agents/native-deck-author.agent.md",
     ".github/skills/module-author/SKILL.md",
     ".github/skills/exercise-author/SKILL.md",

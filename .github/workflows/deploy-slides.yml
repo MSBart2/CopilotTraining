@@ -64,13 +64,13 @@ jobs:
           FAILED=0
           SKIPPED=0
 
-          # Shared slide infrastructure changes must rebuild every deck, even if
-          # individual frontmatter dates did not change.
+          # Shared Slidev infrastructure fingerprint (excludes slides/native/ so
+          # native engine edits never rebuild frozen archived Slidev decks).
           SHARED_FINGERPRINT=$({
             printf '%s\0' style.css vite.config.ts package.json package-lock.json global-top.vue global-bottom.vue
-            find components layouts setup native -type f -print0
+            find components layouts setup -type f -print0
             find tech-talks -maxdepth 1 -type f \( -name 'global-*.vue' -o -name 'sdp-logo.png' \) -print0
-            find exec-talks -maxdepth 1 -type f \( -name 'global-*.vue' -o -name 'sdp-logo.png' \) -print0
+            find exec-talks -maxdepth 1 -type f \( -name 'global-*.vue' -o -name 'sdp-logo.png' \) -print0 2>/dev/null || true
           } | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
           echo "🧩 Shared fingerprint: ${SHARED_FINGERPRINT}"
 
@@ -166,6 +166,14 @@ jobs:
             if [ -f "${CATEGORY}/${BASENAME}/slides.js" ]; then
               echo "🧭 ${KEY} has a native deck — keeping the Slidev source out of deployment"
               continue
+            fi
+            # Frozen archived Slidev decks: reuse cached dist without rebuilding
+            if head -20 "$SLIDE_FILE" | grep -q '^status:[[:space:]]*archived'; then
+              if [ -d "dist/${KEY}" ]; then
+                echo "🧊 ${KEY} is archived and cached — keeping frozen output"
+                SKIPPED=$((SKIPPED + 1))
+                continue
+              fi
             fi
             CURRENT_UPDATED=$(get_updated "$SLIDE_FILE")
             # Date plus content hash, so same-day edits still rebuild

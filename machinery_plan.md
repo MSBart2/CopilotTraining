@@ -362,8 +362,8 @@ This is the active migration phase.
 - [x] Convert `05-mcp-servers`.
 - [x] Convert `06-custom-agents`.
 - [x] Convert `fanhub-unplugged`.
-- [ ] Retire the converted workshop Slidev sources in their cutover commits.
-- [ ] Remove workshop-only Slidev machinery after the final converted consumer.
+- [x] Retire the converted workshop Slidev sources in their cutover commits.
+- [x] Remove workshop-only Slidev machinery after the final converted consumer.
 
 ---
 
