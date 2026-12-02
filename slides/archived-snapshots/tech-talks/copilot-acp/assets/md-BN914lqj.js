@@ -1,0 +1,7 @@
+import{_ as n}from"./CodeWithFeaturesSlide-Xk3Tu8Bo.js";import{o as i,b as s,w as c,g as l,d as p,v as d,x as u,T as t}from"./modules/vue-kivjjC44.js";import{I as m}from"./slidev/default-CUet4Oqh.js";import{K as f,am as g}from"./index-BFCJWgRj.js";import"./useSectionTheme-BuBusCbi.js";import"./modules/shiki-C8oM4tIv.js";const C={__name:"copilot-acp.md__slidev_12",setup(_){const{$clicksContext:o,$frontmatter:r}=f();return o.setup(),(S,e)=>{const a=n;return i(),s(m,d(u(t(g)(t(r),11))),{default:c(()=>[e[0]||(e[0]=l("h1",null,"Shopfleet Scenario Arc",-1)),p(a,{partNumber:3,pillIcon:"🗺️",pillLabel:"Section 3 · Scenario Arc",title:"Five Scenarios, One Operator Playbook",codePosition:"left",code:{language:"markdown",filename:"SCENARIO.md",content:`1. service-audit-and-api-alignment
+2. payment-expansion
+3. loyalty-feature-rollout
+4. inventory-sync-coordination
+5. security-audit-shared-upgrade
+
+Suggested: 1 -> 2 -> 3 -> 4 -> 5`},features:[{icon:"🏁",title:"Start with architecture truth",description:"Scenario 1 creates a shared baseline across all repos"},{icon:"🔁",title:"Escalate complexity",description:"Scenarios 2-4 layer feature rollout and dependency routing"},{icon:"🚨",title:"End with critical path ops",description:"Scenario 5 proves security sequencing under pressure"}],progressDots:{current:2,total:6,activeColor:"bg-indigo-400 shadow-lg shadow-indigo-500/50"}})]),_:1},16)}}};export{C as default};

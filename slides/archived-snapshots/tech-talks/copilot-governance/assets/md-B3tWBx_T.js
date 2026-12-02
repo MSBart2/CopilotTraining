@@ -1,0 +1,9 @@
+import{_ as r}from"./CodeWithFeaturesSlide-zEYJ6HC0.js";import{o as s,b as c,w as i,g as p,j as l,d as u,v as d,x as m,T as t}from"./modules/vue-kivjjC44.js";import{I as h}from"./slidev/default-BHAflYUe.js";import{K as f,am as v}from"./index-D-dB79ER.js";import"./useSectionTheme-CYNVZ7bv.js";import"./modules/shiki-C8oM4tIv.js";const C={__name:"copilot-governance.md__slidev_21",setup(E){const{$clicksContext:o,$frontmatter:a}=f();return o.setup(),(g,e)=>{const n=r;return s(),c(h,d(m(t(v)(t(a),20))),{default:i(()=>[e[0]||(e[0]=p("h1",null,"Enforce the Acceptance Boundary",-1)),l(" SLIDE: Enforce the Acceptance Boundary "),u(n,{partNumber:4,pillIcon:"🛡️",pillLabel:"Merge Authority · Ruleset",title:"Rulesets Recheck Every Acceptance Condition at Merge",codePosition:"top",code:{language:"text",filename:"Protected default branch · ruleset evaluation",content:`TARGET  ~DEFAULT_BRANCH                  ENFORCEMENT  active
+
+REQUIRE code-owner approval             ✓ auth owner approved
+REQUIRE approval after the latest push   ✗ new commit needs review
+REQUIRE resolved review threads          ✗ 1 conversation open
+REQUIRE current change-evidence check    ✓ passed on latest commit
+BYPASS  none
+
+RESULT   MERGE BLOCKED`},features:[{icon:"🎯",title:"Target + enforcement",description:"The active ruleset evaluates every change headed for the default branch"},{icon:"👥",title:"Qualified approval",description:"An approval counts only when the matching code owner supplies it"},{icon:"🔄",title:"Fresh after each push",description:"A later commit can require new approval and a current status check"},{icon:"∅",title:"Explicit bypass",description:"An empty bypass list leaves no actor outside these merge conditions"}],insight:{icon:"🛡️",text:"A passing check is insufficient by itself: every required condition must be current at merge time."},progressDots:{current:2,total:6,activeColor:"bg-purple-400 shadow-lg shadow-purple-500/50"}})]),_:1},16)}}};export{C as default};

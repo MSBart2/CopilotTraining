@@ -24,7 +24,7 @@ This document records findings, proposed decisions, and phases. Items marked
 | Executive tech talks | **Complete** | `exec-strategy` is native; presenter run-through remains |
 | Workshop decks | **Complete** | All seven workshop decks are native, updated for the Copilot harness, and passing validation; Slidev source retirement remains for cutover |
 | Slidev companion generation | **Partial** | Native agenda/PDF generation remains Phase 5 |
-| Archived Slidev policy | **Open** | Separate archive snapshot decision |
+| Archived Slidev policy | **Complete** | All 21 archived Slidev decks frozen into `slides/archived-snapshots/`; Slidev CLI, Vue components, layouts, and CI build loop removed |
 
 As of 2026-12-02, the practitioner-tech-talk, executive-talk, and workshop
 native conversions are all built and passing validation. Native folders exist
@@ -291,10 +291,9 @@ A Playwright script serves the deck statically and, for every slide:
   section from the README. The inventory validates required native files and
   the notes page without requiring Slidev frontmatter or native agenda/PDF
   companions.
-- [ ] Decide on archived Slidev decks: CI builds them today, while local
-  `build-all` skips them. **Proposed:** freeze each archived deck's compiled
-  `dist` output as a committed snapshot, which removes archived decks from the
-  Slidev build path.
+- [x] Decide on archived Slidev decks: frozen compiled snapshots of all 21
+  archived Slidev decks committed under `slides/archived-snapshots/`; Slidev
+  removed from `slides/package.json` and `deploy-slides.yml`.
 
 ### Phase 1: Pilot, `surfaces` (iterate until it is the reference)
 
@@ -342,8 +341,8 @@ end, and the scenes vocabulary has stabilized.
 
 - [x] Native folders are the teaching sources for all active practitioner
   tech talks and `exec-strategy`.
-- [ ] Remove unused tech-talk-only Vue components and legacy scripts after any
-  remaining unconverted/archived talk dependencies are reconciled.
+- [x] Remove unused tech-talk-only Vue components and legacy scripts after
+  freezing archived Slidev snapshots.
 
 ### Phase 5: Native companions
 

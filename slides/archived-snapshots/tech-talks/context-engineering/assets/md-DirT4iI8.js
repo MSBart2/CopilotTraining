@@ -1,0 +1,7 @@
+import{_ as s}from"./CodeWithFeaturesSlide-BRgcyCll.js";import{o as n,b as a,w as l,g as c,j as d,d as m,v as p,x as u,T as t}from"./modules/vue-kivjjC44.js";import{I as g}from"./slidev/default-BIxrMy_3.js";import{K as f,am as _}from"./index-DXoQTVzK.js";import"./useSectionTheme-Eled__su.js";import"./modules/shiki-C8oM4tIv.js";const B={__name:"context-engineering.md__slidev_12",setup(x){const{$clicksContext:o,$frontmatter:r}=f();return o.setup(),(h,e)=>{const i=s;return n(),a(g,p(u(t(_)(t(r),11))),{default:l(()=>[e[0]||(e[0]=c("h1",null,"A Valid Rule Can Be Ineligible",-1)),d(" SLIDE: A Valid Rule Can Be Ineligible "),m(i,{partNumber:3,pillIcon:"⚠️",pillLabel:"Inspection · Broken Fixture",title:"The Committed Selector Excludes the Orders Task",codePosition:"left",code:{language:"yaml",filename:"orders-context.broken.instructions.md",content:`---
+applyTo: src/payments/**/*.ts
+---
+
+# Orders API Context
+Return domain outcomes as Result<T, OrderError>.
+Map HTTP responses only in the route adapter.`},features:[{icon:"✅",title:"Rule is valid",description:"The domain and adapter guidance remains correct."},{icon:"❌",title:"Selector is wrong",description:"The task targets src/orders, so this artifact is not eligible."},{icon:"📌",title:"Fixture is committed",description:"The failure stays reproducible instead of becoming a story."}],progressDots:{current:2,total:5,activeColor:"bg-indigo-400 shadow-lg shadow-indigo-500/50"}})]),_:1},16)}}};export{B as default};

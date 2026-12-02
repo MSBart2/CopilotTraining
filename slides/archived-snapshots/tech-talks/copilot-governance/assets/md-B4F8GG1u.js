@@ -1,0 +1,8 @@
+import{_ as a}from"./CodeWithFeaturesSlide-zEYJ6HC0.js";import{o as n,b as r,w as l,g as c,j as p,d as u,v as d,x as m,T as t}from"./modules/vue-kivjjC44.js";import{I as h}from"./slidev/default-BHAflYUe.js";import{K as f,am as _}from"./index-D-dB79ER.js";import"./useSectionTheme-CYNVZ7bv.js";import"./modules/shiki-C8oM4tIv.js";const v={__name:"copilot-governance.md__slidev_7",setup(g){const{$clicksContext:o,$frontmatter:i}=f();return o.setup(),(C,e)=>{const s=a;return n(),r(h,d(m(t(_)(t(i),6))),{default:l(()=>[e[0]||(e[0]=c("h1",null,"Validate All Three Routes",-1)),p(" SLIDE: Validate All Three Routes "),u(s,{partNumber:1,pillIcon:"🧪",pillLabel:"Clear Runtime Routes · Fixture Results",title:"Deterministic Fixtures Prove All Three Runtime Boundaries",codePosition:"top",code:{language:"text",filename:"Condensed PreToolUse payloads · 3/3 verified",content:`IN   tool_name=edit   path=src/auth/middleware.ts
+OUT  hookSpecificOutput.permissionDecision="allow"
+
+IN   tool_name=shell  command=git push origin feature/auth-timeout
+OUT  hookSpecificOutput.permissionDecision="ask"
+
+IN   tool_name=edit   path=src/auth/policy/production.json
+OUT  hookSpecificOutput.permissionDecision="deny"`},features:[{icon:"✓",title:"Middleware edit",description:"Copilot continues because the file is inside the agreed boundary"},{icon:"?",title:"Git push",description:"Copilot pauses because publication changes repository state"},{icon:"→",title:"Policy edit",description:"Copilot stops because the protected path requires its owner"}],insight:{icon:"✓",text:"Allow, ask, and deny are alternative answers to separate requests, not steps in a sequence."},progressDots:{current:3,total:4,activeColor:"bg-cyan-400 shadow-lg shadow-cyan-500/50"}})]),_:1},16)}}};export{v as default};

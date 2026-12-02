@@ -1,0 +1,8 @@
+import{_ as i}from"./CodeWithFeaturesSlide-zEYJ6HC0.js";import{o as a,b as n,w as c,g as l,j as u,d as p,v as h,x as m,T as t}from"./modules/vue-kivjjC44.js";import{I as d}from"./slidev/default-BHAflYUe.js";import{K as f,am as w}from"./index-D-dB79ER.js";import"./useSectionTheme-CYNVZ7bv.js";import"./modules/shiki-C8oM4tIv.js";const N={__name:"copilot-governance.md__slidev_20",setup(g){const{$clicksContext:o,$frontmatter:r}=f();return o.setup(),(E,e)=>{const s=i;return a(),n(d,h(m(t(w)(t(r),19))),{default:c(()=>[e[0]||(e[0]=l("h1",null,"Declare Review Ownership",-1)),u(" SLIDE: Declare Review Ownership "),p(s,{partNumber:4,pillIcon:"👥",pillLabel:"Merge Authority · CODEOWNERS",title:"Code Ownership Routes Review to the Authorized Team",codePosition:"left",code:{language:"text",filename:".github/CODEOWNERS + pull-request result",content:`/src/auth/ @octo-org/auth-service-owners
+/test/auth/ @octo-org/auth-service-owners
+/.github/workflows/ @octo-org/platform-security
+/.github/CODEOWNERS @octo-org/platform-security
+
+CHANGED  src/auth/middleware.ts
+MATCHED  /src/auth/
+REQUEST  @octo-org/auth-service-owners`},features:[{icon:"📍",title:"Path match",description:"GitHub compares each changed file with the CODEOWNERS patterns"},{icon:"👥",title:"Review request",description:"The matching team is requested because it owns that part of the repository"},{icon:"🛡️",title:"Enforcement handoff",description:"CODEOWNERS names the reviewer; the ruleset on slide 21 requires their approval"}],insight:{icon:"✓",text:"Ownership selects the reviewer. The ruleset turns that selection into a merge condition."},progressDots:{current:1,total:6,activeColor:"bg-purple-400 shadow-lg shadow-purple-500/50"}})]),_:1},16)}}};export{N as default};

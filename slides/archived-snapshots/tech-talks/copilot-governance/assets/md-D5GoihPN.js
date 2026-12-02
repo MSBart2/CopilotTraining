@@ -1,0 +1,7 @@
+import{_ as n}from"./CodeWithFeaturesSlide-zEYJ6HC0.js";import{o as r,b as s,w as c,g as l,j as m,d as u,v as p,x as d,T as t}from"./modules/vue-kivjjC44.js";import{I as f}from"./slidev/default-BHAflYUe.js";import{K as h,am as _}from"./index-D-dB79ER.js";import"./useSectionTheme-CYNVZ7bv.js";import"./modules/shiki-C8oM4tIv.js";const k={__name:"copilot-governance.md__slidev_6",setup(v){const{$clicksContext:o,$frontmatter:a}=h();return o.setup(),(w,e)=>{const i=n;return r(),s(f,p(d(t(_)(t(a),5))),{default:c(()=>[e[0]||(e[0]=l("h1",null,"Route Each Action",-1)),m(" SLIDE: Route Each Action "),u(i,{partNumber:1,pillIcon:"🧭",pillLabel:"Clear Runtime Routes · Evaluator",title:"Three Runtime Routes Keep Development Moving Safely",codePosition:"left",code:{language:"javascript",filename:"scripts/pre-tool-use.mjs",content:`if (matchesSensitivePath(values))
+  return decision("deny", ownerLedRoute)
+
+if (matchesPublicationCommand(values))
+  return decision("ask", confirmationReason)
+
+return decision("allow", workspaceReason)`},features:[{icon:"✓",title:"Allow Copilot",description:"A routine middleware edit continues automatically"},{icon:"?",title:"Ask the developer",description:"A git push waits for explicit human confirmation"},{icon:"→",title:"Route to the owner",description:"A protected policy edit moves to the authorized team"}],progressDots:{current:2,total:4,activeColor:"bg-cyan-400 shadow-lg shadow-cyan-500/50"}})]),_:1},16)}}};export{k as default};
