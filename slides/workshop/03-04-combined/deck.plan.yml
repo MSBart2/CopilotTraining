@@ -1,0 +1,52 @@
+module: workshop/03-04-combined
+deck: slides/workshop/03-04-combined
+sources:
+  - workshop/03-custom-prompts/README.md
+  - workshop/04-agent-skills/README.md
+status: ready-for-review
+coverage:
+  - section: "Module 3 Story & Mindful Moment: From Ad-Hoc to Reusable"
+    slides: [title, team-before, story, mindful-prompts, prompt-anatomy]
+  - section: "Exercise 3.1: Creating a Docs Refresh Prompt"
+    slides: [ex-3-1-explain, ex-3-1, ex-3-1-check]
+  - section: "Exercise 3.2: Creating a Context-Aware Prompt File"
+    slides: [ex-3-2-explain, ex-3-2, ex-3-2-check]
+  - section: "Exercise 3.3: Lore Entry Accuracy Check Prompt"
+    slides: [ex-3-3-explain, ex-3-3, ex-3-3-check]
+  - section: "Module 4 Mindful Moment & Progressive Disclosure"
+    slides: [mindful-skills, progressive-loading]
+  - section: "Exercise 4.1: Install make-skill-template"
+    slides: [ex-4-1-explain, ex-4-1, ex-4-1-check]
+  - section: "Exercise 4.2: Character Change Test Workflow"
+    slides: [ex-4-2-explain, ex-4-2, ex-4-2-check]
+  - section: "Exercise 4.3: Character Detail Readiness Checker"
+    slides: [ex-4-3-explain, ex-4-3, ex-4-3-check]
+  - section: "Exercise 4.4: Show-Lore Skill"
+    slides: [ex-4-4-explain, ex-4-4, ex-4-4-check]
+  - section: "Compounding Value & Next Module"
+    slides: [team-after, debrief, next, references]
+exercises:
+  - id: "3.1"
+    file: workshop/03-custom-prompts/exercise-3.1.md
+    minutes: 6
+  - id: "3.2"
+    file: workshop/03-custom-prompts/exercise-3.2.md
+    minutes: 12
+  - id: "3.3"
+    file: workshop/03-custom-prompts/exercise-3.3.md
+    minutes: 12
+  - id: "4.1"
+    file: workshop/04-agent-skills/exercise-4.1.md
+    minutes: 10
+  - id: "4.2"
+    file: workshop/04-agent-skills/exercise-4.2.md
+    minutes: 10
+  - id: "4.3"
+    file: workshop/04-agent-skills/exercise-4.3.md
+    minutes: 10
+  - id: "4.4"
+    file: workshop/04-agent-skills/exercise-4.4.md
+    minutes: 15
+notes:
+  - "Preserves the combined deck URL slides/workshop/03-04-combined/ covering Modules 3 and 4."
+  - "Legacy slides/workshop/03-04-combined.md retained until cutover review."

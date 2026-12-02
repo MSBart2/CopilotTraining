@@ -1,31 +1,63 @@
 ---
 status: active
-updated: 2026-11-09
+updated: 2026-12-02
 ---
 
 # Slide Machinery Conversion Plan
 
-Convert live tech-talk decks from Slidev to a native HTML, CSS, JavaScript, and
-SVG presentation engine inspired by Harald Kirschner's *The Agent Has Left the
-Chat*. We work deck by deck, simplifying and beautifying each one as it moves.
-`surfaces` is the pilot.
+Convert live tech-talk, executive, and workshop decks from Slidev to a native
+HTML, CSS, JavaScript, and SVG presentation engine inspired by Harald
+Kirschner's *The Agent Has Left the Chat*. We work deck by deck, simplifying
+and beautifying each one as it moves. `surfaces` is the tech-talk pilot.
 
 This document records findings, proposed decisions, and phases. Items marked
 **Proposed** need approval before implementation.
 
 ## Resume point
 
-All 14 active practitioner talks are converted to native and published on
-`main`. This includes the six talks omitted from the original tracker and
-authorized on 2026-10-31, the subsequent merger of `copilot-plugins` into
-`enterprise-patterns`, and the resurrection of `copilot-chat-internals`.
-The active portfolio also has one executive talk, which stays on Slidev.
-The user authorized autonomous conversion on 2026-10-30 and will review content
-after conversion. The publication baseline is
-`b6da6dd6608607eb792964559dcb9c7427074efc`; all 14 active practitioner talk
-directories match `origin/main`, and their review records now say `pushed`.
+### Status at a glance
+
+| Workstream | State | What remains |
+|---|---|---|
+| Shared native engine and publishing machinery | **Complete** | Use the existing engine; no new foundation work is required |
+| Active practitioner tech talks | **Complete** | Presenter/content review and separately approved refreshes |
+| Executive tech talks | **Complete** | `exec-strategy` is native; presenter run-through remains |
+| Workshop decks | **Complete** | All seven workshop decks are native, updated for the Copilot harness, and passing validation; Slidev source retirement remains for cutover |
+| Slidev companion generation | **Partial** | Native agenda/PDF generation remains Phase 5 |
+| Archived Slidev policy | **Open** | Separate archive snapshot decision |
+
+As of 2026-12-02, the practitioner-tech-talk, executive-talk, and workshop
+native conversions are all built and passing validation. Native folders exist
+for all active practitioner tech talks, `exec-strategy`, and all seven workshop
+modules (`00-orientation`, `01-instructions`, `02-agent-plan-mode`,
+`03-04-combined`, `05-mcp-servers`, `06-custom-agents`, and
+`fanhub-unplugged`). Legacy workshop Slidev `.md` files remain in place until
+cutover review.
+
 The 2026-11-06 routing inbox remains a discovery snapshot, not an approved
-content-refresh queue.
+content-refresh queue. Recipe reconciliation remains separate from deck
+machinery.
+
+### Work remaining
+
+All seven workshop modules now have validated native decks matching the
+`01-instructions` visual system and layout conventions:
+
+1. `01-instructions` — complete (32 slides, 75 hands-on min)
+2. `00-orientation` — complete (25 slides, 40 hands-on min)
+3. `02-agent-plan-mode` — complete (24 slides, 45 hands-on min)
+4. `03-04-combined` — complete (32 slides, 75 hands-on min)
+5. `05-mcp-servers` — complete (22 slides, 57 hands-on min)
+6. `06-custom-agents` — complete (28 slides, 77 hands-on min)
+7. `fanhub-unplugged` — complete (16 slides, 60-min sprint)
+
+Remaining work is cutover review, deleting the seven superseded workshop Slidev
+`.md` sources in their cutover commit(s), and Phase 5 native companions.
+
+Stop after each deck for full validation and visual inspection. Do not batch
+workshop migrations into one implementation pass. Each deck is a separate
+cutover with its README/exercise sources, native folder, companions, and
+Slidev-source deletion.
 
 - `surfaces` and the Phase 0/2 machinery are committed and deployed. The CI
   correction in `6d6a17c` installs Chromium and gates artifact upload on native
@@ -44,11 +76,11 @@ content-refresh queue.
 - The integrated native publishing gate validates all 14 native decks,
   totaling 473 slides at the publication baseline. Native discovery tests and the strict tech-talk
   handout check pass. The index maps all 14 native decks and their dates.
-  Active portfolio reconciliation confirms only `exec-strategy` remains
-  on Slidev. Recipe reconciliation remains a separate content-review task.
-- Next: presenter/content review of each converted talk, then separately
-  approved product-content refreshes. Speaking budgets remain estimates.
-  Workshop and exec decks stay out of scope; archived talks remain frozen.
+  The active executive deck `exec-strategy` is also native. Recipe
+  reconciliation remains a separate content-review task.
+- Completed follow-up: presenter/content review and approved product-content
+  refreshes remain separate review work. Speaking budgets remain estimates.
+  Archived talks remain frozen.
 - `vscode-latest` received an approved Universe/1.144 content and recipe
   refresh on 2026-10-31 and an approved announcement-led expansion on 2026-11-01.
   On 2026-11-03 it was restructured around four verbs, Pick → Place → Steer →
@@ -124,11 +156,11 @@ with an acknowledgement in the engine README.
 
 ## 2. Where we start
 
-- **Active tech talks:** 15. Nine have Slidev decks under `slides/tech-talks/`:
-  `agentic-workflows` (36), `copilot-on-github` (39), `copilot-primitives` (33),
-  `custom-agents` (25), `exec-strategy` (20), `harness-fundamentals` (31),
-  `local-agentic-sdlc` (28), `surfaces` (28), and `vscode-latest` (24). The other
-  six have no deck under a matching name; the inventory phase confirms them.
+- **Completed tech/exec work:** practitioner tech-talk decks and `exec-strategy`
+  already use native folders under `slides/tech-talks/<slug>/`. They do not need
+  another bulk conversion pass.
+- **Workshop work remaining:** seven Slidev decks remain under
+  `slides/workshop/*.md`. No workshop native folder exists yet.
 - **Deploy:** `.github/workflows/deploy-slides.yml` runs `slidev build` for every
   `*.md` in `workshop/`, `tech-talks/`, and `exec-talks/` with an incremental
   manifest. It then copies `index-custom.html`, `404.html`, and companions.
@@ -299,21 +331,39 @@ end, and the scenes vocabulary has stabilized.
   to the clarity gate and the judgment contract, and to check the notes-first
   outputs.
 
-### Phase 3: Convert the remaining active decks one at a time
+### Phase 3: Convert practitioner tech talks and the executive talk
 
-Each conversion passes through the recipe refresh, which approves the
-slide-count consolidation. It then follows this sequence: `slides.js`, scenes,
-validation, presenter run-through, deletion of the `.md`, and an update to
-companions.
+- [x] Convert the active practitioner tech talks deck by deck.
+- [x] Convert `exec-strategy` onto the native engine.
+- [x] Add native publishing and validation to CI.
+- [ ] Complete presenter/content review and separately approved refreshes.
 
 ### Phase 4: Retire Slidev for tech talks
 
-Remove unused Vue components and Slidev-only scripts after the last consumer
-moves. Workshop and exec Slidev decks remain until their own decision.
+- [x] Native folders are the teaching sources for all active practitioner
+  tech talks and `exec-strategy`.
+- [ ] Remove unused tech-talk-only Vue components and legacy scripts after any
+  remaining unconverted/archived talk dependencies are reconciled.
 
 ### Phase 5: Native companions
 
-Add native agenda and PDF generation, then remove the pilot exemption.
+- [ ] Add native agenda and PDF generation.
+- [ ] Remove the native pilot companion exemption.
+
+### Phase 6: Convert workshop decks
+
+This is the active migration phase.
+
+- [x] Establish `slides/workshop/01-instructions/` as the workshop reference
+  deck.
+- [x] Convert `00-orientation`.
+- [x] Convert `02-agent-plan-mode`.
+- [x] Convert `03-04-combined`.
+- [x] Convert `05-mcp-servers`.
+- [x] Convert `06-custom-agents`.
+- [x] Convert `fanhub-unplugged`.
+- [ ] Retire the converted workshop Slidev sources in their cutover commits.
+- [ ] Remove workshop-only Slidev machinery after the final converted consumer.
 
 ---
 
@@ -402,7 +452,50 @@ historical conversion checks, whose counts and estimated budgets can differ.
 | copilot-with-foundry | 27 | native | Conversion complete; awaiting presenter/content review | Native validation: 35 slides, 35 PDF pages, estimated 41:40; local publishing passes |
 | enterprise-patterns | 37 | native | 2026-11-05 rebuilt from the approved recipe: absorbs copilot-plugins; Universe 2026 layered baseline (package, place, ride the same rails, prove); patched for two planes, .github-private governance repo, org controls, MCP allowlist; checklist slides removed (13-row checklist lives in the README) | Native validation passes: 37 slides, estimated 53:00; presenter run-through pending |
 | copilot-chat-internals | 30 | native | 2026-12-01 demo-first restructure: live `/interrogate` review, evidence scenes for the handoff and timing, and separate checks for `/troubleshoot` claims and source findings; presenter run-through pending | Estimated 51:00; 4 minutes for questions |
-| exec-strategy | 20 | native | 2026-11-10 converted from the approved `nativePlan` (23 slides); README slimmed to a landing page; Slidev `.md` kept until Phase 0; presenter run-through pending | Native validation: 23 slides, 23 PDF pages, estimated 34:30 |
+| exec-strategy | 20 | native | 2026-11-10 converted from the approved `nativePlan` (23 slides); README slimmed to a landing page; presenter run-through pending | Native validation: 23 slides, 23 PDF pages, estimated 34:30 |
+
+### Workshop conversion tracker
+
+`slides/workshop/01-instructions/` is complete as the reference workshop deck.
+The existing `slides/workshop/00-orientation/` directory contains only images
+and `slides/workshop/setup/` contains tooling.
+
+| Deck | Slidev slides | Native target | State | Next action |
+|---|---:|---|---|---|
+| `01-instructions` | 38 | `slides/workshop/01-instructions/` | **Complete** | Reference workshop deck (32 slides, 75 hands-on min, Copilot harness context updated); Slidev source cutover handled at publish |
+| `00-orientation` | 27 | `slides/workshop/00-orientation/` | **Complete** | Native validation passes (25 slides, 25 PDF pages, 40 hands-on min, 8 bespoke SVG scenes + `ws-eras`, 5 meta-habits + Copilot harness context); Slidev source cutover handled at publish |
+| `02-agent-plan-mode` | 23 | `slides/workshop/02-agent-plan-mode/` | **Complete** | Native validation passes (24 slides, 24 PDF pages, 45 hands-on min, 8 bespoke SVG scenes, Copilot harness context); README synced with `exercise-2.1.md`–`exercise-2.4.md`; Slidev source cutover handled at publish |
+| `03-04-combined` | 44 | `slides/workshop/03-04-combined/` | **Complete** | Native validation passes (32 slides, 32 PDF pages, 75 hands-on min, 9 bespoke SVG scenes, `Chat: Open Customizations` updated); covers Modules 3 and 4 at the combined URL; Slidev source cutover handled at publish |
+| `05-mcp-servers` | 26 | `slides/workshop/05-mcp-servers/` | **Complete** | Native validation passes (22 slides, 22 PDF pages, 57 hands-on min, 6 bespoke SVG scenes, Copilot harness MCP references); Slidev source cutover handled at publish |
+| `06-custom-agents` | 29 | `slides/workshop/06-custom-agents/` | **Complete** | Native validation passes (28 slides, 28 PDF pages, 77 hands-on min, 8 bespoke SVG scenes, Copilot harness context); Slidev source cutover handled at publish |
+| `fanhub-unplugged` | 17 | `slides/workshop/fanhub-unplugged/` | **Complete** | Native validation passes (16 slides, 16 PDF pages, 60-min timed sprint, 8 bespoke SVG scenes); Slidev source cutover handled at publish |
+
+The sequence above is the status record. Update each row's State and Next action
+when a deck starts or passes cutover; do not infer completion from the presence
+of an old `slides/workshop/*.md` source alone.
+
+### Workshop-specific migration contract
+
+Workshop conversion is different from tech-talk conversion:
+
+- Use `.github/instructions/native-decks.instructions.md`; do not use a talk
+  recipe or the tech-talk notes-first workflow.
+- The module README and linked `exercise-*.md` files remain the curriculum.
+  Native slides follow their order, while `slides.js` feeds the facilitator
+  notes and handout.
+- Start with "The team, before" and close with "The team, after". Use the
+  `ws-team` before/after layouts with the established persona colors.
+- Convert every Mindful Moment to `ws-mindful`.
+- Every exercise needs explain, do, and check slides. Put copy/paste prompts in
+  the `ws-exercise` workboard and expected validation in `ws-check`.
+- Record README and exercise coverage in `deck.plan.yml`.
+- Match the running order and layout conventions established by the Module 1
+  reference deck. Shared improvements go in `slides/native/workshop.js` and
+  `workshop.css`; one-slide exceptions stay in `deck.css`.
+- Validate each slide with `--only <n> --shots`, visually inspect every exercise
+  screenshot, then run the full workshop validation.
+- Keep the Slidev source until the native deck passes validation and is ready
+  for cutover. Delete that source in the commit that publishes the native deck.
 
 ## 8. Decision log
 
@@ -411,10 +504,10 @@ historical conversion checks, whose counts and estimated budgets can differ.
 | 2026-10-30 | Can we reuse the reference code directly? | No license is published, so all rights are reserved. | Independent implementation of the general techniques |
 | 2026-10-30 | Engine, palette, motion, pilot scope | Shared `slides/native/` engine; current brand palette; animate once on entry; keep 28 slides with identical content; pilot starts with the engine plus title, matrix, and routes. | Consolidation and new layouts follow once the scenes exist; numeric links stay compatible |
 | 2026-10-30 | Where does the teaching content live? | Notes-first: `slides.js` notes carry the spoken argument, facts, and sources; the README is a landing page. `research.md` holds approved evidence and is never published. | Refreshes patch notes, not a long README; the notes page is the handout |
-| 2026-10-30 | Scope of the refactor | Practitioner tech talks only (the one-hour show and tell). Workshop and exec decks stay on Slidev. | Legacy Slidev agent and skills remain for those decks and for unconverted talks |
+| 2026-10-30 | Initial scope of the refactor | Practitioner tech talks only (the one-hour show and tell). Workshop and exec decks stay on Slidev. | Historical decision; superseded for `exec-strategy` on 2026-11-10 and for the workshop migration planned 2026-12-02 |
 | 2026-10-30 | Template action horizons and agenda | Today / This Week / This Month, mirroring the `today` slide; native decks carry the agenda in the core-question notes. | Converted talks drop the agenda slide |
 | 2026-10-30 | Conversion and content-review sequence | The user authorized building the tracked active decks autonomously and reviewing them after conversion. Convert first; refresh product content separately. | Recipe approval pauses waived for this batch; mechanical validation remains required; presenter/content review is pending |
-| 2026-10-31 | Reconcile the tracker with the active portfolio | Convert the six omitted active practitioner talks: agentic-sdlc, copilot-azure-mcp, copilot-cli, copilot-plugins, copilot-with-foundry, enterprise-patterns. | All 14 active practitioner talks are in scope; exec-strategy stays on Slidev; autonomous conversion and later content review continue |
+| 2026-10-31 | Reconcile the tracker with the active portfolio | Convert the six omitted active practitioner talks: agentic-sdlc, copilot-azure-mcp, copilot-cli, copilot-plugins, copilot-with-foundry, enterprise-patterns. | All 14 active practitioner talks are in scope; executive and workshop conversions remain later decisions |
 | 2026-11-05 | Merge copilot-plugins into enterprise-patterns? | Yes. Universe 2026 made enterprise managed settings, team files, repository defaults, and personal choice one layered path for plugins, models, and policy; the two talks taught halves of it and duplicated managed settings. Keep the enterprise-patterns slug; APM becomes a boundary section. | copilot-plugins archived with a redirect; 13 active practitioner talks; enterprise-patterns goes through the full brief → research → recipe → deck path |
 | 2026-11-10 | Move executive talks onto the native engine? | Yes. The user approved native exec decks; the executive voice, evidence-class labels, and recipe slide budget apply. | exec-strategy converted first; other exec talks follow when their recipes carry a per-slide plan |
 

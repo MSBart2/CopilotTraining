@@ -1,0 +1,6 @@
+/* FanHub Unplugged uses the shared workshop layouts; this file adds deck-wide rhythm only. */
+.sc-title .ws-title-main { max-width: 980px; }
+.sc-team-before .ws-voice,
+.sc-team-after .ws-voice { border-radius: 18px; }
+.sc-mindful-director .ws-mindful { max-width: 1440px; }
+.sc-references .ws-refs { max-width: 1380px; width: 100%; margin-left: auto; margin-right: auto; }

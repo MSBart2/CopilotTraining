@@ -57,14 +57,15 @@ Each module README.md (~100-150 lines) contains:
 
 ## Core Principles
 
-Before generating, review `AGENTS.md` for the canonical education north star, content fitness gate, voice and prose contract, evidence discipline, and formatting requirements. Read `workshop/00-orientation/PERSONAS.md` and its linked profiles for:
+Before generating, review `AGENTS.md` for the canonical education north star, five workshop meta-habits (`Context Is Everything`, `Specify Intent & "Done"`, `Scope & Plan First`, `Verify With Evidence`, `Encode What Repeats`), Copilot harness rules, content fitness gate, voice and prose contract (never use "should"), evidence discipline, and formatting requirements. Read `workshop/00-orientation/PERSONAS.md` and its linked profiles for:
 
 - Training philosophy (Syntax Wizards → Markdown Whisperers)
-- Persona characteristics and voice guidelines
-- Metrics requirements (quantifiable improvements)
-- Official docs requirements (1-3 GitHub/MS links)
-- Emoji vocabulary for consistent visual language
-- Section separators (`---` between all major sections)
+- Persona characteristics and voice guidelines (Jessica amber, David blue, Sarah green, Elena purple, Marcus orange, Rafael cyan)
+- Evidence discipline (baseline → target hypothesis → learner-run validation; never present unverified targets as observed results)
+- Standardized Copilot harness syntax (`#<file>` / `@<file>`, `#selection`, plain-English search/MCP, pasted URLs, `Chat: Open Customizations` — no `@workspace`, `#codebase`, `#fetch`, `#mcp-*`, `/create-*`)
+- Native deck sync: every `| [N.X](exercise-N.X.md) |` row in the Exercise Planning table is validated by `npm run validate:native` against `slides/workshop/<slug>/slides.js`
+- Official docs requirements (1-3 first-party GitHub/VS Code/Microsoft Learn links)
+- Emoji vocabulary and section separators (`---` between major sections)
 - Outcome-based language (professionals demonstrating results, not students learning)
 
 ---

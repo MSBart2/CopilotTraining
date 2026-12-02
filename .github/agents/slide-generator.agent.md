@@ -1,20 +1,20 @@
 ---
 name: Slide Generator
-description: Generate Slidev presentation slides for CopilotTraining workshop decks. Executive and tech-talk decks use the native engine (Native Deck Author agent).
+description: LEGACY Slidev generator for archived/unconverted workshop decks. All 7 active workshop modules now use the native engine (slides/workshop/<slug>/, reference: 01-instructions/) under native-decks.instructions.md.
 tools: ["read", "edit/createFile", "edit/editFiles", "run"]
 model: Claude Sonnet 4.6
 argument-hint: Provide content path (e.g., workshop/03-custom-prompts)
 ---
 
-# Slide Generator Agent (Workshop)
+# Slide Generator Agent (Workshop — Native Primary, Slidev Legacy)
 
-Generates `slides/workshop/*.md` from audience-facing README files.
-
-> **Executive or tech-talk decks?** Use the **Native Deck Author** agent. This agent covers workshop decks only.
+> **All 7 active workshop decks are now native** (`00-orientation`, `01-instructions`, `02-agent-plan-mode`, `03-04-combined`, `05-mcp-servers`, `06-custom-agents`, `fanhub-unplugged`).
 >
-> **Native workshop decks:** when `slides/workshop/<slug>/slides.js` exists (Module 1 today), that folder is the deck. Edit it under `.github/instructions/native-decks.instructions.md` (Workshop decks) and never regenerate the retained `slides/workshop/<slug>.md`.
+> **Authoring or editing any workshop deck:** work in `slides/workshop/<slug>/` (`slides.js`, `scenes.js`, `deck.css`, `deck.plan.yml`) following the **Workshop decks** section of `.github/instructions/native-decks.instructions.md`, using `slides/workshop/01-instructions/` as the reference deck. Validate with `npm run validate:native -- workshop/<slug> --shots ..\tmp\<slug>`, visually inspect every `ws-exercise` screenshot, and run `node slides/scripts/sync-index-dates.mjs`. Never regenerate a retained `slides/workshop/<slug>.md`.
 >
-> **Converting a module to native:** when asked to convert a workshop module, build `slides/workshop/<slug>/` by following the Workshop decks section of `.github/instructions/native-decks.instructions.md` (layout chooser and conversion steps), using `slides/workshop/01-instructions/` as the reference deck. Skip the Slidev steps below.
+> **Executive or tech-talk decks?** Use the **Native Deck Author** agent.
+>
+> The Slidev steps below apply **only** if you are explicitly asked to patch an unconverted or legacy Slidev `.md` deck.
 
 ---
 

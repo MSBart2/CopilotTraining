@@ -28,12 +28,21 @@ You do **NOT** create individual exercise files—that's the module-creator's jo
 
 ## Core Philosophy
 
-All content reinforces the shift from **"Syntax Wizards" to "Markdown Whisperers"**:
+All content reinforces the shift from **"Syntax Wizards" to "Markdown Whisperers"** through five non-overlapping meta-habits:
 
-1. **Clarity beats cleverness** — Write code people can understand
-2. **Intent over implementation** — Clear descriptions enable AI collaboration
-3. **Documentation is leverage** — Communication scales knowledge
-4. **AI amplifies clarity** — Better expression yields better results
+1. **Context Is Everything** — Put persistent team knowledge in the repo and point Copilot at the exact files or live data each task needs
+2. **Specify Intent & "Done"** — State outcomes, constraints, and acceptance criteria plainly; let AI draft the syntax
+3. **Scope & Plan First** — Map files, dependencies, and open questions in small slices before touching code
+4. **Verify With Evidence** — Copilot proposes, humans decide; back review with tests, scripts, and live runtime checks
+5. **Encode What Repeats** — Turn recurring prompts or review fixes into instructions, prompts, skills, or agents so quality compounds
+
+### Copilot Harness Standards
+
+Write all planned prompts, tool workflows, and commands for the standardized **Copilot harness** (`#<file>` / `@<file>`, `#selection`, plain-English workspace search and MCP queries, pasted URLs, `Chat: Open Customizations`, and natural-language skill/prompt creation). Do not include deprecated Local-harness tokens (`@workspace`, `#codebase`, `#fetch`, `#mcp-*`, `#file:path`, `/create-*`, `Chat: Configure Skills`).
+
+### Native Deck Alignment
+
+Every workshop module now pairs its curriculum README and `exercise-*.md` files with a native HTML deck in `slides/workshop/<slug>/` (README-led, reference: `slides/workshop/01-instructions/`). Keep the Exercise Planning table's links (`| [N.X](exercise-N.X.md) |`) exact — `npm run validate:native` cross-checks every README exercise against its `ws-exercise` workboard.
 
 Every module must also be:
 

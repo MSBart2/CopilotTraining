@@ -30,7 +30,18 @@ You are the **complete module builder** responsible for:
 
 ## Judgment and Transfer Contract
 
-Apply the universal contract in `AGENTS.md`. Preserve the module plan's selected judgment lenses through every generated exercise. Each exercise must require a decision, observable evidence, a boundary or escalation path, and one prompt that transfers the practice to the participant's own work. Do not turn the four lenses into a checkbox taxonomy.
+Apply the universal contract in `AGENTS.md` and the five workshop meta-habits (`Context Is Everything`, `Specify Intent & "Done"`, `Scope & Plan First`, `Verify With Evidence`, `Encode What Repeats`). Preserve the module plan's selected judgment lenses through every generated exercise. Each exercise must require a decision, observable evidence (baseline → target hypothesis → learner-run validation), a boundary or escalation path, and one prompt that transfers the practice to the participant's own work. Do not turn the four lenses into a checkbox taxonomy.
+
+### Copilot Harness Standards
+
+Write every exercise prompt and verification step for the standardized **Copilot harness**: `#<file>` / `@<file>`, `#selection`, plain-English repo search and MCP queries, pasted URLs, `Chat: Open Customizations`, and natural-language customization creation. Never use deprecated Local-harness tokens (`@workspace`, `#codebase`, `#fetch`, `#mcp-*`, `#file:path`, `/create-*`, `Chat: Configure Skills`).
+
+### Native Deck Sync & Measuring Success
+
+All 7 workshop modules use native decks (`slides/workshop/<slug>/`, reference: `slides/workshop/01-instructions/`). A module update is done when:
+- `workshop/<slug>/README.md` Exercise Planning links match every `exercise-*.md` file
+- Every exercise defines an observable baseline, a clearly labeled target hypothesis (never invented as an observed result), a learner-run check, and an own-work transfer prompt
+- Any corresponding native deck changes pass `npm run validate:native -- workshop/<slug> --shots ..\tmp\<slug>` (with visual inspection of `ws-exercise` PNGs) and `node slides/scripts/sync-index-dates.mjs`
 
 ## Complete Workflow
 

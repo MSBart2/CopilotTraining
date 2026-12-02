@@ -77,9 +77,12 @@ so and stop (nothing to ship).
 
 ### Native decks
 
-Tech talks, executive talks, and converted workshop modules use native HTML folders
+All active tech talks, executive talks, and workshop modules (`00-orientation`,
+`01-instructions`, `02-agent-plan-mode`, `03-04-combined`, `05-mcp-servers`,
+`06-custom-agents`, `fanhub-unplugged`) use native HTML folders
 (`slides/tech-talks/<slug>/`, `slides/workshop/<slug>/`) and the shared engine in
-`slides/native/`; unconverted workshop modules stay on Slidev.
+`slides/native/`. Only archived or unconverted Slidev decks use the Slidev
+companion pipeline.
 
 For every native folder that is dirty, or every native folder when
 `slides/native/` changed:
@@ -91,12 +94,14 @@ npm run validate:native -- tech-talks/<slug>   # or workshop/<slug>
 
 **A failing `validate:native` is a hard stop**, same as `--strict`.
 
-The deployment pipeline validates and copies the native folder and shared
-engine. If a matching Slidev `.md` remains during conversion, the native deck
-is authoritative and the Slidev source stays in the repository as a reference.
-The notes page is the native handout and replaces agenda/PDF chips until native
-companion generation lands in Phase 5. Stage native folders, `slides/native/**`,
-and the native build/validation scripts alongside deck changes.
+The deployment pipeline (`deploy-slides.yml` → `build-native-decks.mjs`)
+validates and copies every native folder and the shared engine, and skips any
+retained same-slug Slidev `.md` source automatically so there are no duplicate
+targets. The notes page (`notes.html`) is the native handout and replaces
+agenda/PDF chips until native companion generation lands in Phase 5. Stage
+native folders, `slides/native/**`, `slides/index-custom.html` (after
+`npm run sync-index`), and the native build/validation scripts alongside deck
+changes.
 
 ---
 

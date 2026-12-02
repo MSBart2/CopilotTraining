@@ -126,14 +126,14 @@ When you invoke the plan agent, it automatically reads:
 
 ## 📋 Exercise Planning
 
-The exercises below use plan mode to design and build the "Universe at a Glance" homepage feature — live stat cards and a quick-add form that seeds show-specific data for Modules 3–6. Each exercise demonstrates how planning before coding surfaces hidden complexity and prevents mid-implementation surprises.
+The exercises below align the FanHub seed data to your chosen show, then use plan mode to design, combine, and build the **Lore card, `/lore` page, and Show Lore form** — seeding show-specific canon data for Modules 3–6. Each planning exercise demonstrates how mapping the work before coding surfaces hidden complexity and prevents mid-implementation surprises.
 
 | # | Exercise | Lead | Support | Problem | Solution | Key Metrics | Artifacts |
 |---|----------|------|---------|---------|----------|-------------|-----------|
-| [2.1](exercise-2.1.md) | Plan the Universe Stat Cards | Marcus | Sarah, Elena | Homepage has no live data; building the stat card row touches 5–7 files unseen without a plan | Use plan agent to research the "Universe at a Glance" stat card row — DB schema, API endpoints, React component, homepage wiring | 30→7 min planning, 5–7 files surfaced before first keystroke | `docs/universe-dashboard-plan.md` (partial) |
-| [2.2](exercise-2.2.md) | Plan the Quick-Add Form | David | Elena, Sarah | Quick-add form has hidden complexity: two insert paths, form state, counter refresh, duplicate handling | Use plan agent to research the collapsible add form and verify it correctly references the tables from 2.1 | One open question resolved, plan references 2.1 schema — continuity check passed | `docs/universe-dashboard-plan.md` (partial) |
-| [2.3](exercise-2.3.md) | Combine Plans into a Delivery Roadmap | Marcus | Elena | Two parallel plans have hidden overlaps (shared tables, shared homepage wiring) that create merge conflicts if executed independently | Merge 2.1 and 2.2 plans into one dependency-safe delivery roadmap | 0 duplicate steps, dependency-safe sequence: DB → API → Components → Homepage | `docs/universe-dashboard-plan.md` (final) |
-| [2.4](exercise-2.4.md) | Execute the Plan and Populate Your Universe | Sarah | Marcus, David | Plans don't ship code; execution still risks drift from the plan | Execute merged roadmap in agent mode, verify the UI, then populate with real show data via the new quick-add form | 6+ show entries added, counters change from 0·0·0 to real numbers | Running homepage with live stat cards; show data seeded for Modules 3–6 |
+| [2.1](exercise-2.1.md) | Swap the Show | Rafael | Sarah | Seed data still uses Breaking Bad placeholder content instead of the team's chosen show | Use Agent mode to audit seed files and replace placeholder content using `docs/[show]-universe.md` | 10 min alignment; 3+ characters and 1+ episode swapped, zero Breaking Bad leftovers | Updated FanHub seed data for your chosen show |
+| [2.2](exercise-2.2.md) | Plan the Lore Card & Page | Jessica | Elena, Marcus | Adding a homepage Lore card and `/lore` page touches 4–6 files across DB, API, routing, and UI — easy to underestimate | Run `/plan` read-only to map migration, `GET /api/lore-entries`, `/lore` page, homepage card, and routing; save as `.prompt.md` | File-count guess (2–3) vs plan (4–6); zero files modified during planning | Saved Lore card `.prompt.md` plan |
+| [2.3](exercise-2.3.md) | Plan the Show Lore Form | David | Elena, Sarah | Jessica's plan creates `lore_entries` and reads from it, but has no write path — independent planning risks table/route drift | Open Jessica's plan file, run `/plan` for the Show Lore form, choose **Combine**, verify `lore_entries` continuity, and answer an open question | 0 table/route drift (`lore_entries` + `POST /api/lore-entries`); ≥ 1 open question resolved | Saved combined `.prompt.md` plan |
+| [2.4](exercise-2.4.md) | Execute the Plan and Populate Your Universe | Sarah | Marcus, David | Plans do not ship code; execution still risks deviating from the roadmap | Switch to Agent mode, run the combined `.prompt.md` plan, monitor for deviations, verify `POST /api/lore-entries`, and add ≥ 3 Show Lore entries | 5 homepage cards live; `POST /api/lore-entries` returns 200; ≥ 3 show-specific lore entries added | Running Lore card, `/lore` page, form, and seeded Show Lore for Modules 3–6 |
 
 ---
 
@@ -144,10 +144,10 @@ The exercises below use plan mode to design and build the "Universe at a Glance"
 **When to use it:** When implementing features that span multiple files or layers, refactoring code with unclear dependencies, or breaking down ambiguous requirements into actionable steps.
 
 **What you'll build:**
-- **"Universe at a Glance" stat card row** — Three animated counter cards (Characters · Locations · Show Lore) fetching live counts from new API endpoints
-- **Quick-add form panel** — A collapsible homepage form that writes to the database and refreshes the correct counter on submit
-- **Delivery roadmap** — A merged, dependency-safe plan saved to `docs/universe-dashboard-plan.md`
-- **Seeded show data** — At least 6 real entries from the participant's chosen show, ready for Modules 3–6
+- **Show-aligned seed data** — FanHub characters, episodes, and locations swapped from Breaking Bad to your chosen show
+- **Homepage Lore card and `/lore` page** — A fifth stat card showing live lore count that navigates to a card grid of show lore facts
+- **Show Lore entry form** — A form on `/lore` backed by `POST /api/lore-entries` that writes to `lore_entries` and refreshes the list and homepage count
+- **Combined `.prompt.md` roadmap & seeded lore** — Two plans merged with continuity checks, executed in Agent mode, and populated with at least 3 fan-specific Show Lore entries for Modules 3–6
 
 **Official Documentation:**
 - 📖 [Planning in VS Code Chat](https://code.visualstudio.com/docs/copilot/chat/chat-planning) — How to use the plan agent and iterate on plans

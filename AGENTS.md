@@ -98,6 +98,15 @@ Avoid shame, threat framing, unsupported superlatives, frictionless success stor
 
 Use an attempt → inspect → adjust → rerun → validate loop. Planned metrics are targets until participants produce evidence. End with an explicit transfer question about their own work.
 
+All workshop content reinforces five non-overlapping meta-habits for AI-assisted software delivery:
+1. **Context Is Everything** — persistent repo knowledge plus exact files or live data per task
+2. **Specify Intent & "Done"** — plain outcomes, constraints, and acceptance criteria
+3. **Scope & Plan First** — map files, dependencies, and open questions before editing
+4. **Verify With Evidence** — human review backed by tests, scripts, and live runtime checks
+5. **Encode What Repeats** — turn recurring prompts and review fixes into repo assets
+
+Keep prompts and exercises aligned with the standardized **Copilot harness** (`#<file>` / `@<file>`, `#selection`, plain-English workspace search and MCP queries, direct URLs, `Chat: Open Customizations`, and natural-language customization creation). Do not teach deprecated Local-harness tokens (`@workspace`, `#codebase`, `#fetch`, `#mcp-*`, `#file:path`, `/create-*`, `Chat: Configure Skills`).
+
 ### Practitioner tech talk
 
 A practitioner tech talk is a coherent argument for one consequential decision. The template supplies coverage prompts; it does not supply the narrative or require its headings to become the running order. Teach a decision model, demonstrate it through a working artifact, validate the outcome, and name when the pattern stops fitting. Leave practitioners with a concrete application to their own repository or workflow.
@@ -124,7 +133,7 @@ Persuasion earns its credibility from evidence. Build the case on first-party so
 
 | Content | Location | Agents |
 |---|---|---|
-| Workshop modules (personas, exercises, metrics) | `workshop/` | `module-planner`, `module-creator`; decks: native workshop folders `slides/workshop/<slug>/` (README-led, see `native-decks.instructions.md`), otherwise **Slide Generator** (Slidev) |
+| Workshop modules (personas, exercises, metrics) | `workshop/` | `module-planner`, `module-creator`; all 7 active workshop decks are native (`slides/workshop/<slug>/`, README-led, see `native-decks.instructions.md`, `01-instructions/` reference, validated via `validate-native-deck`); **Slide Generator** is legacy Slidev only |
 | Practitioner tech talks (the 1-hour show-and-tell) | `tech-talks/` | **Tech Talk Generator** (research, landing README, recipe), then **Native Deck Author** (deck and speaker notes in `slides/tech-talks/<slug>/slides.js`); unconverted Slidev decks: **Tech Talk Slide Generator** (legacy, patches only) |
 | Executive talks | `tech-talks/exec-*` | **Tech Talk Generator** in executive mode (research, landing README, recipe), then **Native Deck Author** (deck and speaker notes in `slides/tech-talks/<slug>/slides.js`) |
 

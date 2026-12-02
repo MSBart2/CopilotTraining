@@ -1,0 +1,44 @@
+module: workshop/06-custom-agents
+deck: slides/workshop/06-custom-agents
+source: workshop/06-custom-agents/README.md
+status: ready-for-review
+coverage:
+  - section: "Story: The Context-Switching Problem & Mindful Moment"
+    slides: [title, team-before, story, mindful-presets]
+  - section: "Key Concepts: Orchestration Hierarchy, Agent Anatomy & Controls"
+    slides: [orchestration-stack, agent-anatomy]
+  - section: "Exercise 6.1: Understand the Default Plan Agent"
+    slides: [ex-6-1-explain, ex-6-1, ex-6-1-check]
+  - section: "Exercise 6.2: Create Character Review Agent"
+    slides: [ex-6-2-explain, ex-6-2, ex-6-2-check]
+  - section: "Exercise 6.3: Create Implementation Agent"
+    slides: [ex-6-3-explain, ex-6-3, ex-6-3-check]
+  - section: "Exercise 6.4: Sharpen the Feature Spec"
+    slides: [ex-6-4-explain, ex-6-4, ex-6-4-check]
+  - section: "Exercise 6.5: Explore Agent Teams with Squad"
+    slides: [ex-6-5-explain, ex-6-5, ex-6-5-check]
+  - section: "Exercise 6.6: The Show-Expert Agent (Finale)"
+    slides: [ex-6-6-explain, ex-6-6, ex-6-6-check]
+  - section: "Compounding Value & Workshop Finale"
+    slides: [team-after, debrief, next, references]
+exercises:
+  - id: "6.1"
+    file: workshop/06-custom-agents/exercise-6.1.md
+    minutes: 10
+  - id: "6.2"
+    file: workshop/06-custom-agents/exercise-6.2.md
+    minutes: 12
+  - id: "6.3"
+    file: workshop/06-custom-agents/exercise-6.3.md
+    minutes: 15
+  - id: "6.4"
+    file: workshop/06-custom-agents/exercise-6.4.md
+    minutes: 10
+  - id: "6.5"
+    file: workshop/06-custom-agents/exercise-6.5.md
+    minutes: 10
+  - id: "6.6"
+    file: workshop/06-custom-agents/exercise-6.6.md
+    minutes: 20
+notes:
+  - "Legacy slides/workshop/06-custom-agents.md retained until cutover review."

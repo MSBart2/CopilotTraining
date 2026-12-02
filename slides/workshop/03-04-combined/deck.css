@@ -1,0 +1,21 @@
+/* Modules 3 & 4 Combined uses the shared workshop layouts; this file adds deck-wide rhythm only. */
+.sc-title .ws-title-main { max-width: 980px; }
+.sc-team-before .ws-voice,
+.sc-team-after .ws-voice { border-radius: 18px; }
+.sc-mindful-prompts .ws-mindful,
+.sc-mindful-skills .ws-mindful { max-width: 1440px; }
+.sc-ex-3-1 .ws-board,
+.sc-ex-3-2 .ws-board,
+.sc-ex-3-3 .ws-board,
+.sc-ex-4-1 .ws-board,
+.sc-ex-4-2 .ws-board,
+.sc-ex-4-3 .ws-board,
+.sc-ex-4-4 .ws-board { max-width: 1440px; width: 100%; margin: 0 auto; }
+.sc-ex-3-1-check .ws-check,
+.sc-ex-3-2-check .ws-check,
+.sc-ex-3-3-check .ws-check,
+.sc-ex-4-1-check .ws-check,
+.sc-ex-4-2-check .ws-check,
+.sc-ex-4-3-check .ws-check,
+.sc-ex-4-4-check .ws-check { max-width: 1440px; width: 100%; margin: 0 auto; }
+.sc-references .ws-refs { max-width: 1380px; width: 100%; margin-left: auto; margin-right: auto; }

@@ -1,0 +1,37 @@
+module: workshop/00-orientation
+deck: slides/workshop/00-orientation
+source: workshop/00-orientation/README.md
+status: ready-for-review
+coverage:
+  - section: "Story: Monday Morning, 9:00 AM & The Team"
+    slides: [title, before-we-start, team-before, story]
+  - section: "The Mindset Shift: Syntax Wizards to Markdown Whisperers"
+    slides: [eras, mindful-shift, markdown-medium]
+  - section: "Five Principles & Copilot Customization Map"
+    slides: [five-principles, customization-map]
+  - section: "Exercise 0.1: Clone FanHub & Pick Your Stack"
+    slides: [ex-0-1-explain, ex-0-1, ex-0-1-check]
+  - section: "Exercise 0.2: Context Fundamentals"
+    slides: [ex-0-2-explain, ex-0-2, ex-0-2-check]
+  - section: "Exercise 0.3: Experience The Struggle"
+    slides: [ex-0-3-explain, ex-0-3, ex-0-3-check]
+  - section: "Exercise 0.4: Set Your Success Metrics"
+    slides: [ex-0-4-explain, ex-0-4, ex-0-4-check]
+  - section: "Key Takeaways & Next Steps"
+    slides: [team-after, debrief, next, references]
+exercises:
+  - id: "0.1"
+    file: workshop/00-orientation/exercise-0.1.md
+    minutes: 10
+  - id: "0.2"
+    file: workshop/00-orientation/exercise-0.2.md
+    minutes: 10
+  - id: "0.3"
+    file: workshop/00-orientation/exercise-0.3.md
+    minutes: 10
+  - id: "0.4"
+    file: workshop/00-orientation/exercise-0.4.md
+    minutes: 10
+notes:
+  - "Source conflict noted: exercise-0.2.md, exercise-0.3.md, and exercise-0.4.md carry legacy H1 titles (0.1/0.2/0.3); the deck follows workshop/00-orientation/README.md numbering (0.1-0.4)."
+  - "Legacy slides/workshop/00-orientation.md retained until cutover review."

@@ -151,28 +151,28 @@ The teams that invest in clear, well-structured markdown will compound their adv
 </tr>
 <tr>
 <td align="center">1</td>
-<td>🔍 <strong>Clarity Over Cleverness</strong></td>
-<td>Clear thinking enables effective AI collaboration. If you can't explain it clearly to a human, you can't explain it to AI.</td>
+<td>🧩 <strong>Context Is Everything</strong></td>
+<td>Put persistent team knowledge in the repo, and point Copilot at the exact files or live systems each task needs.</td>
 </tr>
 <tr>
 <td align="center">2</td>
-<td>🎯 <strong>Intent Over Implementation</strong></td>
-<td>Describe <em>WHAT</em> you want (outcomes, constraints), not <em>HOW</em> to build it (loops, syntax). Your expertise is knowing what to build.</td>
+<td>🎯 <strong>Specify Intent &amp; "Done"</strong></td>
+<td>State the outcome, constraints, and acceptance criteria plainly — let AI draft the syntax and boilerplate.</td>
 </tr>
 <tr>
 <td align="center">3</td>
-<td>📚 <strong>Documentation as Leverage</strong></td>
-<td>Write once, benefit infinitely. Documentation helps humans <em>AND</em> AI. Every piece of context you document pays dividends forever.</td>
+<td>🗺️ <strong>Scope &amp; Plan First</strong></td>
+<td>Break complex work into small, reviewable slices; map files, dependencies, and open questions before touching code.</td>
 </tr>
 <tr>
 <td align="center">4</td>
-<td>🧩 <strong>Context is Everything</strong></td>
-<td>AI doesn't read your mind—it reads your context. Quality of suggestions matches quality of context you provide.</td>
+<td>⚖️ <strong>Verify With Evidence</strong></td>
+<td>AI proposes; you decide. Back human code review with tests, scripts, and live runtime checks rather than eyeballing alone.</td>
 </tr>
 <tr>
 <td align="center">5</td>
-<td>⚖️ <strong>Validate, Don't Automate</strong></td>
-<td>AI proposes; you decide. Your expertise catches what AI misses. Treat AI as a collaborator requiring code review.</td>
+<td>📚 <strong>Encode What Repeats</strong></td>
+<td>Turn every recurring prompt or review correction into a repo instruction, prompt file, skill, or agent so quality compounds across the team.</td>
 </tr>
 </table>
 
@@ -243,10 +243,11 @@ The quality of suggestions is directly proportional to the quality of context yo
 | Every prompt requires extensive explanation | AI already understands your project standards |
 
 **Your investment:** Learn what context to provide when:
-- **Instructions** for persistent patterns
-- **`@workspace`** for project awareness
-- **`#file`** for targeted focus
-- **Images** for visual design
+- **Instructions** for persistent repo patterns
+- **`#<file>` / `@<file>` or `#selection`** for targeted files and code
+- **Direct URLs & GitHub Issues/PRs** for external docs and work items
+- **Images & Screenshots** for visual design and UI errors
+- **Plain English** for workspace search and MCP tools (the Copilot harness picks built-in tools automatically)
 
 ---
 
@@ -373,7 +374,7 @@ This will be YOUR FanHub throughout the training.
 | # | Exercise | Lead | Support | Time | Topic |
 |---|----------|------|---------|------|-------|
 | [0.1](exercise-0.1.md) | Clone FanHub & Pick Your Stack | All ⭐ | All 🤝 | 10 min | Clone the FanHub starter repo, choose your language flavor and fan theme, get the app running locally. |
-| [0.2](exercise-0.2.md) | Context Fundamentals | All ⭐ | All 🤝 | 10 min | Quick practice with `#file`, `@workspace`, `#codebase`, `#fetch`, and images. |
+| [0.2](exercise-0.2.md) | Context Fundamentals | All ⭐ | All 🤝 | 10 min | Quick practice attaching `#<file>` / `@<file>`, `#selection`, direct URLs, images/screenshots, and natural-language search. |
 | [0.3](exercise-0.3.md) | Experience "The Struggle" | All ⭐ | All 🤝 | 10 min | Experience what happens when you build with AI that doesn't understand your codebase. |
 | [0.4](exercise-0.4.md) | Set Your Success Metrics | All ⭐ | All 🤝 | 10 min | Define how you'll personally measure success with AI-assisted development. |
 
@@ -438,11 +439,11 @@ You've experienced:
 - **Markdown is the medium** — Your `.md` files are direct conversations with AI
 
 **Five Principles of AI-Assisted Development:**
-1. 🔍 **Clarity Over Cleverness** — Clear thinking enables effective AI collaboration
-2. 🎯 **Intent Over Implementation** — Describe WHAT you want, not HOW to build it
-3. 📚 **Documentation as Leverage** — Write once, benefit infinitely (for humans AND AI)
-4. 🎯 **Context is Everything** — Quality of suggestions matches quality of context provided
-5. ⚖️ **Validate, Don't Automate** — AI proposes, you decide; always review critically
+1. 🧩 **Context Is Everything** — Put persistent knowledge in the repo and point Copilot at the exact files or live data each task needs
+2. 🎯 **Specify Intent & "Done"** — State outcomes, constraints, and acceptance criteria plainly; let AI draft the syntax
+3. 🗺️ **Scope & Plan First** — Map files, dependencies, and open questions in small slices before editing code
+4. ⚖️ **Verify With Evidence** — AI proposes, you decide; back human review with tests, scripts, and live checks
+5. 📚 **Encode What Repeats** — Turn recurring prompts and review fixes into instructions, prompts, skills, or agents so quality compounds
 
 **What You Experienced:**
 - The FanHub challenge (build a production app in 8 hours)

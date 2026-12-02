@@ -369,9 +369,8 @@ The exercises below demonstrate how agent skills teach Copilot specialized capab
 - 📖 [About Agent Skills (GitHub Docs)](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) — Understanding skills across Copilot products
 - 📖 [Agent Skills Standard](https://agentskills.io/) — Open standard specification and portability details
 
-**Management Commands (VS Code 1.109+):**
-- `Chat: Configure Skills` — View all available skills and their load status
-- `Chat: New Skill File` — Create a new skill in your workspace or user home
+**Management Commands (Copilot Harness):**
+- `Chat: Open Customizations` — View, create (`+`), and inspect all skills, instructions, prompts, and agents across Workspace and User scopes (also available via **Customizations** in the Agents window sidebar)
 
 **Settings:**
 - `chat.useAgentSkills` — Enable/disable agent skills (default: `true` in 1.109+)

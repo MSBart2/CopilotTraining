@@ -1,0 +1,37 @@
+module: workshop/02-agent-plan-mode
+deck: slides/workshop/02-agent-plan-mode
+source: workshop/02-agent-plan-mode/README.md
+status: ready-for-review
+coverage:
+  - section: "Story So Far & The Complexity Problem"
+    slides: [title, team-before, story]
+  - section: "Mindful Moment: From Implementation to Orchestration"
+    slides: [mindful-orchestration]
+  - section: "Key Concepts: Plan-First Workflow, Foundation Inputs, Plans vs Todos"
+    slides: [plan-workflow, plan-foundation, plan-vs-todos]
+  - section: "Exercise 2.1: Swap the Show"
+    slides: [ex-2-1-explain, ex-2-1, ex-2-1-check]
+  - section: "Exercise 2.2: Plan the Lore Card & Page"
+    slides: [ex-2-2-explain, ex-2-2, ex-2-2-check]
+  - section: "Exercise 2.3: Plan the Show Lore Form"
+    slides: [ex-2-3-explain, ex-2-3, ex-2-3-check]
+  - section: "Exercise 2.4: Execute the Plan and Populate Your Universe"
+    slides: [ex-2-4-explain, ex-2-4, ex-2-4-check]
+  - section: "Compounding Value, Evergreen Docs & Next Module"
+    slides: [evergreen, team-after, debrief, next, references]
+exercises:
+  - id: "2.1"
+    file: workshop/02-agent-plan-mode/exercise-2.1.md
+    minutes: 10
+  - id: "2.2"
+    file: workshop/02-agent-plan-mode/exercise-2.2.md
+    minutes: 10
+  - id: "2.3"
+    file: workshop/02-agent-plan-mode/exercise-2.3.md
+    minutes: 10
+  - id: "2.4"
+    file: workshop/02-agent-plan-mode/exercise-2.4.md
+    minutes: 15
+notes:
+  - "2026-12-02: Synced workshop/02-agent-plan-mode/README.md Exercise Planning table and What You'll Build section with exercise-2.1.md through exercise-2.4.md (Lore arc)."
+  - "Legacy slides/workshop/02-agent-plan-mode.md retained until cutover review."

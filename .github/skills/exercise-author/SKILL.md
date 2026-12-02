@@ -22,9 +22,15 @@ Invoke this skill when:
 
 **Example invocations:**
 
-- "@exercise-author create missing exercises for module 99"
+- "Use the exercise-author skill to create missing exercises for module 99"
 - "Generate all exercise files for workshop/06-custom-agents/"
 - "Look at module 5 and create any exercises that don't exist yet"
+
+## Copilot Harness & Outcome Rules
+
+- Write all prompts and steps for the standardized **Copilot harness** (`#<file>` / `@<file>`, `#selection`, plain-English workspace search and MCP queries, pasted URLs, `Chat: Open Customizations`, natural-language customization creation). Never use deprecated Local-harness tokens (`@workspace`, `#codebase`, `#fetch`, `#mcp-*`, `#file:path`, `/create-*`, `Chat: Configure Skills`).
+- Every exercise measures success through an observable loop: **baseline** (what participants observe first) → **target hypothesis** (clearly labeled as a target, never presented as an observed result, and kept off slides) → **learner-run check** (exact command, tool output, or UI behavior) → **own-work transfer prompt**.
+- Keep filenames and exercise numbers (`exercise-N.X.md`) identical to the `README.md` Exercise Planning table so `npm run validate:native` passes cleanly.
 
 ## How It Works
 
@@ -193,7 +199,7 @@ Add frontmatter comments to generated example files linking back to source exerc
 
 ## Example Workflow
 
-User says: "@exercise-author create missing exercises for module 99"
+User says: "Use the exercise-author skill to create missing exercises for module 99"
 
 You:
 

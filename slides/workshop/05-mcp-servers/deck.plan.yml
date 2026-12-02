@@ -1,0 +1,34 @@
+module: workshop/05-mcp-servers
+deck: slides/workshop/05-mcp-servers
+source: workshop/05-mcp-servers/README.md
+status: ready-for-review
+coverage:
+  - section: "Story: The Context Problem & Mindful Moment"
+    slides: [title, team-before, story, mindful-dynamic]
+  - section: "Key Concepts: MCP Architecture, Transports & Security"
+    slides: [mcp-architecture, stdio-vs-http]
+  - section: "Exercise 5.1: Connect to FanHub Character Data"
+    slides: [ex-5-1-explain, ex-5-1, ex-5-1-check]
+  - section: "Exercise 5.2: Upgrade Character Test Workflow with MCP"
+    slides: [ex-5-2-explain, ex-5-2, ex-5-2-check]
+  - section: "Exercise 5.3: Validate Running Character Detail API"
+    slides: [ex-5-3-explain, ex-5-3, ex-5-3-check]
+  - section: "Exercise 5.4: Live Data + Show Knowledge"
+    slides: [ex-5-4-explain, ex-5-4, ex-5-4-check]
+  - section: "Compounding Value & Next Module"
+    slides: [team-after, debrief, next, references]
+exercises:
+  - id: "5.1"
+    file: workshop/05-mcp-servers/exercise-5.1.md
+    minutes: 15
+  - id: "5.2"
+    file: workshop/05-mcp-servers/exercise-5.2.md
+    minutes: 15
+  - id: "5.3"
+    file: workshop/05-mcp-servers/exercise-5.3.md
+    minutes: 15
+  - id: "5.4"
+    file: workshop/05-mcp-servers/exercise-5.4.md
+    minutes: 12
+notes:
+  - "Legacy slides/workshop/05-mcp-servers.md retained until cutover review."

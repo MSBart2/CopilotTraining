@@ -103,14 +103,28 @@
   const pages = [...deckRoot.querySelectorAll('.slide')];
 
   let current = -1;
-  const show = (index, { replace = true } = {}) => {
+  /* In-slide steps: a layout marks a container [data-steps="N"] and its parts [data-at="i"].
+     Forward and back walk the steps before leaving the slide; print and notes keep the static view. */
+  let step = 0;
+  const stepBox = (page) => page?.querySelector('[data-steps]');
+  const stepCount = (page) => Number(stepBox(page)?.dataset.steps || 0);
+  const setStep = (page, n) => {
+    const box = stepBox(page);
+    if (!box) return;
+    step = n;
+    box.classList.toggle('is-stepping', n >= 0);
+    box.querySelectorAll('[data-at]').forEach((el) => el.classList.toggle('is-on', Number(el.dataset.at) === n));
+  };
+  const show = (index, { replace = true, fromEnd = false } = {}) => {
     const next = Math.max(0, Math.min(total - 1, index));
     if (next === current) return;
     const prev = pages[current];
-    if (prev) prev.classList.remove('is-current', 'is-live');
+    if (prev) { prev.classList.remove('is-current', 'is-live'); setStep(prev, -1); }
     current = next;
     const page = pages[current];
     page.classList.add('is-current');
+    step = 0;
+    if (stepCount(page)) setStep(page, fromEnd ? stepCount(page) - 1 : 0);
     // Two frames: the first lays out the slide, the second starts its motion from zero.
     requestAnimationFrame(() => requestAnimationFrame(() => { if (pages[current] === page) page.classList.add('is-live'); }));
     const hash = `#${page.id}`;
@@ -119,6 +133,8 @@
     channel?.postMessage({ id: page.id, index: current });
   };
   const replay = () => { const page = pages[current]; page.classList.remove('is-live'); void page.offsetWidth; page.classList.add('is-live'); };
+  const forward = () => (step < stepCount(pages[current]) - 1 ? setStep(pages[current], step + 1) : show(current + 1));
+  const back = () => (step > 0 ? setStep(pages[current], step - 1) : show(current - 1, { fromEnd: true }));
 
   const fromLocation = () => {
     const key = decodeURIComponent(location.hash.slice(1)) || params.get('slide') || '';
@@ -139,8 +155,8 @@
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || isInteractive(e.target)) return;
     const k = e.key;
     let handled = true;
-    if (['ArrowRight', 'ArrowDown', 'PageDown', 'Enter'].includes(k) || (k === ' ' && !e.shiftKey)) show(current + 1);
-    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k) || (k === ' ' && e.shiftKey)) show(current - 1);
+    if (['ArrowRight', 'ArrowDown', 'PageDown', 'Enter'].includes(k) || (k === ' ' && !e.shiftKey)) forward();
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k) || (k === ' ' && e.shiftKey)) back();
     else if (k === 'Home') show(0);
     else if (k === 'End') show(total - 1);
     else if (k === 'o' || k === 'O' || (k === 'Escape' && document.body.classList.contains('overview'))) toggleOverview();
@@ -158,7 +174,7 @@
       if (page) { show(pages.indexOf(page)); toggleOverview(false); }
       return;
     }
-    show(current + (e.shiftKey ? -1 : 1));
+    if (e.shiftKey) back(); else forward();
   });
 
   let touchX = null;
@@ -167,13 +183,13 @@
     if (touchX === null) return;
     const dx = e.clientX - touchX;
     touchX = null;
-    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 50) { if (dx < 0) forward(); else back(); }
   });
 
   window.addEventListener('hashchange', () => show(fromLocation()));
   window.addEventListener('beforeprint', () => root.classList.add('settled'));
   window.addEventListener('afterprint', () => root.classList.toggle('settled', params.has('settled')));
 
-  window.DeckRuntime = { show, replay, get index() { return current; }, total, slides };
+  window.DeckRuntime = { show, replay, forward, back, get index() { return current; }, get step() { return step; }, total, slides };
   show(fromLocation());
 })();

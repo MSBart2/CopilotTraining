@@ -1,0 +1,21 @@
+module: workshop/fanhub-unplugged
+deck: slides/workshop/fanhub-unplugged
+source: workshop/fanhub-unplugged/README.md
+status: ready-for-review
+coverage:
+  - section: "The Setup: What Is FanHub?"
+    slides: [title, team-before, story]
+  - section: "Mental Model: Director, Not Implementer & Two Surfaces"
+    slides: [mindful-director, sprint-timeline, surfaces]
+  - section: "Phase 1: Pick, Orient, and Run (0:00-0:20)"
+    slides: [phase1-init]
+  - section: "Phase 2: Choose Your Adventure & Build Sprint (0:20-0:48)"
+    slides: [paths-overview, sprint-rules]
+  - section: "Phase 3: MCP Power Move, Polish & Show-and-Tell (0:48-1:00)"
+    slides: [mcp-power-move, polish-demo]
+  - section: "Honest Tradeoffs, Team After, Debrief & References"
+    slides: [honest-tradeoffs, team-after, debrief, next, references]
+exercises: []
+notes:
+  - "Standalone 60-minute timed build sprint with 3 phases (no linked exercise-*.md files in README)."
+  - "Legacy slides/workshop/fanhub-unplugged.md retained until cutover review."

@@ -1,0 +1,21 @@
+/* Module 1 uses the shared workshop layouts; this file adds deck-wide rhythm only.
+   Changes here remain local to this workshop deck. */
+.sc-title .ws-title-main { max-width: 980px; }
+.sc-team-before .ws-voice,
+.sc-team-after .ws-voice { border-radius: 18px; }
+.sc-mindful-layers .ws-mindful { max-width: 1440px; }
+.sc-ex-1-0 .ws-board,
+.sc-ex-1-1 .ws-board,
+.sc-ex-1-2 .ws-board,
+.sc-ex-1-3 .ws-board,
+.sc-ex-1-4 .ws-board,
+.sc-ex-1-5 .ws-board,
+.sc-ex-1-6 .ws-board { max-width: 1440px; width: 100%; margin: 0 auto; }
+.sc-ex-1-0-check .ws-check,
+.sc-ex-1-1-check .ws-check,
+.sc-ex-1-2-check .ws-check,
+.sc-ex-1-3-check .ws-check,
+.sc-ex-1-4-check .ws-check,
+.sc-ex-1-5-check .ws-check,
+.sc-ex-1-6-check .ws-check { max-width: 1440px; width: 100%; margin: 0 auto; }
+.sc-references .ws-refs { max-width: 1380px; width: 100%; margin-left: auto; margin-right: auto; }

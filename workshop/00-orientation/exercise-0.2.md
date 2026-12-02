@@ -22,33 +22,35 @@ Practice the five context mechanisms so you're ready for the rest of the worksho
 
 #### 📋 Quick Practice (5 minutes)
 
-Try each mechanism once to feel the difference:
+Try each mechanism in the standardized **Copilot harness** to feel the difference:
 
-**1. `#file` — Known files**
+**1. `#<file>` or `@<file>` — Known files & folders**
+Type `#` (or `@`, matching Copilot CLI) followed by a file name, drag-and-drop from Explorer, or click **Add Context (`+`) > Files & Folders**:
 ```
-What database tables exist? #file:backend/database/schema.sql
-```
-
-**2. `@workspace` — Project overview**
-```
-@workspace What is the overall architecture of this application?
+What database tables exist? #schema.sql
 ```
 
-**3. `#codebase` — Semantic search**
+**2. `#selection` — Highlighted code in the active editor**
+Select a function or route in your editor, then ask:
 ```
-#codebase Where is authentication configured?
-```
-
-**4. `#fetch` — External docs**
-```
-#fetch https://react.dev/learn/thinking-in-react
-What's the best way to structure React components based on this?
+Explain what #selection does and list any edge cases it misses.
 ```
 
-**5. Images — Visual context**
-- Take a screenshot of an error message or UI mockup
-- Drag-and-drop onto the Chat view
-- Ask: "What's causing this?" or "Implement this design"
+**3. Plain English — Workspace search (no `@workspace` or `#codebase` needed)**
+In the Copilot harness, describe what you want to find and the agent selects its built-in search and file-reading tools automatically:
+```
+Where is authentication configured in this repository?
+```
+
+**4. Direct URLs & GitHub Issues/PRs (no `#fetch` needed)**
+Paste a web URL or GitHub Issue/PR URL straight into your prompt (or use **Add Context (`+`) > Issue / Pull Request / Sessions**):
+```
+Check https://react.dev/learn/thinking-in-react and suggest how to structure FanHub's character components.
+```
+
+**5. Images, Screenshots & Integrated Browser**
+- Drag-and-drop a screenshot or UI mockup into Chat, or use **Add Context (`+`) > Screenshot Window** (with **Mark Up** to annotate)
+- Or from VS Code's integrated browser, use **Add Element / Screenshot / Console Logs to Chat**
 
 ---
 
@@ -56,12 +58,12 @@ What's the best way to structure React components based on this?
 
 | When you... | Use... |
 |-------------|--------|
-| Know the exact file | `#file:path/to/file` |
-| Need project overview | `@workspace` |
-| Looking for something specific | `#codebase` |
-| Need current external docs | `#fetch <URL>` |
-| Have a UI mockup/error screenshot | Drag image to chat |
-| Working on the current file | Nothing! (implicit) |
+| Know the exact file or folder | `#<file>` / `@<file>`, drag-and-drop, or `+` > Files & Folders |
+| Want to focus on highlighted code | `#selection` |
+| Need a repo-wide overview or search | Ask in plain English (built-in search tools run automatically) |
+| Need external docs or a GitHub item | Paste the URL directly (or `+` > Issue / Pull Request / Sessions) |
+| Have a UI mockup or error screenshot | Drag image, `+` > Screenshot Window, or Integrated Browser |
+| Have a stack trace or terminal error | Paste it directly into Chat (large blocks attach cleanly) |
 
 ---
 
