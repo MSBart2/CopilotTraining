@@ -38,7 +38,7 @@ Use the [live site](https://msbart2.github.io/CopilotTraining/) for the easiest 
 | [workshop](workshop/) | Hands-on training modules and persona-driven exercises |
 | [tech-talks](tech-talks/) | Reader-first technical deep dives |
 | [exec-talks](exec-talks/) | Leadership-focused thought leadership content |
-| [slides](slides/) | Slidev slide decks for workshop, tech talks, and executive talks |
+| [slides](slides/) | Native presentation engine, index, companions, and frozen archive snapshots |
 | [docs](docs/) | Supporting authoring documentation and internal guides |
 
 ## For Contributors

@@ -43,37 +43,17 @@ jobs:
         run: node --test slides/scripts/native-decks.test.mjs slides/scripts/detect-slide-changes.test.mjs
 
       - name: Install dependencies
-        if: steps.changes.outputs.changed_slides != '' || steps.changes.outputs.changed_native != '' || steps.changes.outputs.full_rebuild == 'true' || steps.changes.outputs.full_native == 'true'
+        if: steps.changes.outputs.changed_native != '' || steps.changes.outputs.full_native == 'true'
         working-directory: ./slides
         run: npm ci
 
       - name: Install Playwright browsers
-        if: steps.changes.outputs.changed_slides != '' || steps.changes.outputs.changed_native != '' || steps.changes.outputs.full_rebuild == 'true' || steps.changes.outputs.full_native == 'true'
+        if: steps.changes.outputs.changed_native != '' || steps.changes.outputs.full_native == 'true'
         working-directory: ./slides
         run: npx playwright install chromium --with-deps
 
-      - name: Build changed Slidev decks
-        if: steps.changes.outputs.full_rebuild != 'true' && steps.changes.outputs.changed_slides != ''
-        working-directory: ./slides
-        env:
-          CHANGED_SLIDES: ${{ steps.changes.outputs.changed_slides }}
-        run: |
-          while IFS= read -r SLIDE_FILE; do
-            [ -n "$SLIDE_FILE" ] || continue
-            CATEGORY=$(dirname "$SLIDE_FILE")
-            BASENAME=$(basename "$SLIDE_FILE" .md)
-            npx slidev build "$SLIDE_FILE" \
-              --base "/CopilotTraining/${CATEGORY}/${BASENAME}/" \
-              --out "$(pwd)/dist/${CATEGORY}/${BASENAME}"
-          done <<< "$CHANGED_SLIDES"
-
-      - name: Build all decks (shared Slidev files changed)
-        if: steps.changes.outputs.full_rebuild == 'true'
-        working-directory: ./slides
-        run: bash scripts/build-all.sh
-
       - name: Validate and build native decks
-        if: steps.changes.outputs.full_rebuild != 'true' && (steps.changes.outputs.changed_native != '' || steps.changes.outputs.full_native == 'true')
+        if: steps.changes.outputs.changed_native != '' || steps.changes.outputs.full_native == 'true'
         working-directory: ./slides
         env:
           FULL_NATIVE: ${{ steps.changes.outputs.full_native }}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-18T21:38:23.489Z",
+  "generatedAt": "2026-12-02T23:56:38.161Z",
   "source": "tech-talks/*/README.md",
   "counts": {
     "totalTalks": 32,
@@ -162,37 +162,37 @@
           "path": "tech-talks/agent-teams/README.md",
           "exists": true,
           "bytes": 44746,
-          "modified": "2026-10-22T21:29:46.569Z"
+          "modified": "2026-12-02T15:02:58.042Z"
         },
         "recipe": {
           "path": "tech-talks/agent-teams/deck.recipe.yml",
           "exists": true,
-          "bytes": 7522,
-          "modified": "2026-08-10T14:25:09.613Z"
+          "bytes": 7534,
+          "modified": "2026-12-02T15:02:58.042Z"
         },
         "deck": {
-          "path": "slides/tech-talks/agent-teams.md",
+          "path": "slides/archived-snapshots/tech-talks/agent-teams/index.html",
           "exists": true,
-          "bytes": 27401,
-          "modified": "2026-09-16T14:24:25.985Z"
+          "bytes": 1557,
+          "modified": "2026-12-02T22:30:18.181Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/agent-teams/agenda.md",
           "exists": true,
-          "bytes": 384,
-          "modified": "2026-09-15T20:34:35.979Z"
+          "bytes": 403,
+          "modified": "2026-12-02T15:02:56.844Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/agent-teams/agenda.html",
           "exists": true,
-          "bytes": 5878,
-          "modified": "2026-10-22T03:27:02.127Z"
+          "bytes": 6064,
+          "modified": "2026-12-02T15:02:56.843Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/agent-teams/deck.pdf",
           "exists": true,
           "bytes": 1889389,
-          "modified": "2026-09-15T20:35:10.943Z"
+          "modified": "2026-12-02T15:02:56.870Z"
         }
       },
       "errors": []
@@ -229,37 +229,37 @@
           "path": "tech-talks/agentic-journey/README.md",
           "exists": true,
           "bytes": 36018,
-          "modified": "2026-10-22T21:29:46.572Z"
+          "modified": "2026-12-02T15:02:58.043Z"
         },
         "recipe": {
           "path": "tech-talks/agentic-journey/deck.recipe.yml",
           "exists": true,
-          "bytes": 8967,
-          "modified": "2026-08-10T14:25:09.620Z"
+          "bytes": 8979,
+          "modified": "2026-12-02T15:02:58.044Z"
         },
         "deck": {
-          "path": "slides/tech-talks/agentic-journey.md",
+          "path": "slides/archived-snapshots/tech-talks/agentic-journey/index.html",
           "exists": true,
-          "bytes": 25602,
-          "modified": "2026-09-16T01:01:24.018Z"
+          "bytes": 1565,
+          "modified": "2026-12-02T22:30:26.387Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/agentic-journey/agenda.md",
           "exists": true,
-          "bytes": 386,
-          "modified": "2026-08-13T15:56:22.100Z"
+          "bytes": 405,
+          "modified": "2026-12-02T15:02:56.873Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/agentic-journey/agenda.html",
           "exists": true,
-          "bytes": 5880,
-          "modified": "2026-10-22T03:27:02.132Z"
+          "bytes": 6066,
+          "modified": "2026-12-02T15:02:56.872Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/agentic-journey/deck.pdf",
           "exists": true,
           "bytes": 1785166,
-          "modified": "2026-08-13T16:49:19.360Z"
+          "modified": "2026-12-02T15:02:56.890Z"
         }
       },
       "errors": []
@@ -296,43 +296,43 @@
           "path": "tech-talks/agentic-sdlc/README.md",
           "exists": true,
           "bytes": 4458,
-          "modified": "2026-11-05T19:00:24.872Z"
+          "modified": "2026-12-02T15:02:58.046Z"
         },
         "recipe": {
           "path": "tech-talks/agentic-sdlc/deck.recipe.yml",
           "exists": true,
           "bytes": 12294,
-          "modified": "2026-11-05T19:00:24.875Z"
+          "modified": "2026-12-02T15:02:58.047Z"
         },
         "deck": {
-          "path": "slides/tech-talks/agentic-sdlc/slides.js",
+          "path": "tech-talks/agentic-sdlc/agentic-sdlc.slides.js",
           "exists": true,
           "bytes": 87979,
-          "modified": "2026-11-05T19:00:24.852Z"
+          "modified": "2026-12-02T15:02:57.871Z"
         },
         "notesHtml": {
-          "path": "slides/tech-talks/agentic-sdlc/notes.html",
+          "path": "tech-talks/agentic-sdlc/agentic-sdlc.slides.js",
           "exists": true,
-          "bytes": 1285,
-          "modified": "2026-11-05T19:00:24.842Z"
+          "bytes": 87979,
+          "modified": "2026-12-02T15:02:57.871Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/agentic-sdlc/agenda.md",
           "exists": true,
-          "bytes": 375,
-          "modified": "2026-10-26T17:57:08.809Z"
+          "bytes": 394,
+          "modified": "2026-12-02T15:02:56.892Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/agentic-sdlc/agenda.html",
           "exists": true,
-          "bytes": 5869,
-          "modified": "2026-10-26T17:57:08.813Z"
+          "bytes": 6055,
+          "modified": "2026-12-02T15:02:56.891Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/agentic-sdlc/deck.pdf",
           "exists": true,
           "bytes": 1947607,
-          "modified": "2026-10-26T17:57:24.269Z"
+          "modified": "2026-12-02T15:02:56.905Z"
         }
       },
       "errors": []
@@ -369,43 +369,43 @@
           "path": "tech-talks/agentic-workflows/README.md",
           "exists": true,
           "bytes": 8897,
-          "modified": "2026-11-05T17:03:20.728Z"
+          "modified": "2026-12-02T15:02:58.049Z"
         },
         "recipe": {
           "path": "tech-talks/agentic-workflows/deck.recipe.yml",
           "exists": true,
           "bytes": 21614,
-          "modified": "2026-11-05T17:03:20.730Z"
+          "modified": "2026-12-02T15:02:58.050Z"
         },
         "deck": {
-          "path": "slides/tech-talks/agentic-workflows/slides.js",
+          "path": "tech-talks/agentic-workflows/agentic-workflows.slides.js",
           "exists": true,
           "bytes": 101978,
-          "modified": "2026-11-05T17:03:20.725Z"
+          "modified": "2026-12-02T15:02:57.878Z"
         },
         "notesHtml": {
-          "path": "slides/tech-talks/agentic-workflows/notes.html",
+          "path": "tech-talks/agentic-workflows/agentic-workflows.slides.js",
           "exists": true,
-          "bytes": 1309,
-          "modified": "2026-11-05T01:49:49.841Z"
+          "bytes": 101978,
+          "modified": "2026-12-02T15:02:57.878Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/agentic-workflows/agenda.md",
           "exists": true,
           "bytes": 409,
-          "modified": "2026-11-05T17:03:20.716Z"
+          "modified": "2026-12-02T15:02:56.907Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/agentic-workflows/agenda.html",
           "exists": true,
           "bytes": 6066,
-          "modified": "2026-11-05T17:03:20.714Z"
+          "modified": "2026-12-02T15:02:56.906Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/agentic-workflows/deck.pdf",
           "exists": true,
           "bytes": 3240048,
-          "modified": "2026-10-22T19:02:04.713Z"
+          "modified": "2026-12-02T15:02:56.930Z"
         }
       },
       "errors": []
@@ -442,37 +442,37 @@
           "path": "tech-talks/context-engineering/README.md",
           "exists": true,
           "bytes": 23588,
-          "modified": "2026-10-22T21:29:46.558Z"
+          "modified": "2026-12-02T15:02:58.063Z"
         },
         "recipe": {
           "path": "tech-talks/context-engineering/deck.recipe.yml",
           "exists": true,
           "bytes": 4217,
-          "modified": "2026-09-16T01:01:24.023Z"
+          "modified": "2026-12-02T15:02:58.064Z"
         },
         "deck": {
-          "path": "slides/tech-talks/context-engineering.md",
+          "path": "slides/archived-snapshots/tech-talks/context-engineering/index.html",
           "exists": true,
-          "bytes": 23642,
-          "modified": "2026-09-17T13:31:43.818Z"
+          "bytes": 1613,
+          "modified": "2026-12-02T22:30:34.969Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/context-engineering/agenda.md",
           "exists": true,
-          "bytes": 418,
-          "modified": "2026-09-16T13:41:35.239Z"
+          "bytes": 437,
+          "modified": "2026-12-02T15:02:56.932Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/context-engineering/agenda.html",
           "exists": true,
-          "bytes": 5912,
-          "modified": "2026-10-22T03:27:02.145Z"
+          "bytes": 6098,
+          "modified": "2026-12-02T15:02:56.932Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/context-engineering/deck.pdf",
           "exists": true,
           "bytes": 1785458,
-          "modified": "2026-09-16T14:11:09.610Z"
+          "modified": "2026-12-02T15:02:56.953Z"
         }
       },
       "errors": []
@@ -508,37 +508,37 @@
           "path": "tech-talks/copilot-acp/README.md",
           "exists": true,
           "bytes": 20245,
-          "modified": "2026-10-26T20:05:16.665Z"
+          "modified": "2026-12-02T15:02:58.071Z"
         },
         "recipe": {
           "path": "tech-talks/copilot-acp/deck.recipe.yml",
           "exists": true,
-          "bytes": 5577,
-          "modified": "2026-08-10T14:25:09.644Z"
+          "bytes": 5589,
+          "modified": "2026-12-02T15:02:58.071Z"
         },
         "deck": {
-          "path": "slides/tech-talks/copilot-acp.md",
+          "path": "slides/archived-snapshots/tech-talks/copilot-acp/index.html",
           "exists": true,
-          "bytes": 18894,
-          "modified": "2026-10-26T20:05:16.773Z"
+          "bytes": 1541,
+          "modified": "2026-12-02T22:30:43.037Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/copilot-acp/agenda.md",
           "exists": true,
-          "bytes": 360,
-          "modified": "2026-09-16T13:41:57.771Z"
+          "bytes": 379,
+          "modified": "2026-12-02T15:02:56.954Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/copilot-acp/agenda.html",
           "exists": true,
-          "bytes": 5850,
-          "modified": "2026-10-22T03:27:02.147Z"
+          "bytes": 6036,
+          "modified": "2026-12-02T15:02:56.954Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/copilot-acp/deck.pdf",
           "exists": true,
           "bytes": 1415320,
-          "modified": "2026-09-16T14:11:24.267Z"
+          "modified": "2026-12-02T15:02:56.968Z"
         }
       },
       "errors": []
@@ -574,37 +574,37 @@
           "path": "tech-talks/copilot-app/README.md",
           "exists": true,
           "bytes": 33017,
-          "modified": "2026-10-22T21:29:46.537Z"
+          "modified": "2026-12-02T15:02:58.073Z"
         },
         "recipe": {
           "path": "tech-talks/copilot-app/deck.recipe.yml",
           "exists": true,
           "bytes": 16203,
-          "modified": "2026-08-11T14:29:44.315Z"
+          "modified": "2026-12-02T15:02:58.073Z"
         },
         "deck": {
-          "path": "slides/tech-talks/copilot-app.md",
+          "path": "slides/archived-snapshots/tech-talks/copilot-app/index.html",
           "exists": true,
-          "bytes": 29158,
-          "modified": "2026-09-16T14:24:26.069Z"
+          "bytes": 1611,
+          "modified": "2026-12-02T22:30:51.783Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/copilot-app/agenda.md",
           "exists": true,
-          "bytes": 381,
-          "modified": "2026-09-15T20:36:58.075Z"
+          "bytes": 400,
+          "modified": "2026-12-02T15:02:56.971Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/copilot-app/agenda.html",
           "exists": true,
-          "bytes": 5875,
-          "modified": "2026-10-22T03:27:02.150Z"
+          "bytes": 6061,
+          "modified": "2026-12-02T15:02:56.970Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/copilot-app/deck.pdf",
           "exists": true,
           "bytes": 1984471,
-          "modified": "2026-09-15T20:37:35.491Z"
+          "modified": "2026-12-02T15:02:56.990Z"
         }
       },
       "errors": []
@@ -640,53 +640,53 @@
           "path": "tech-talks/copilot-azure-mcp/README.md",
           "exists": true,
           "bytes": 7996,
-          "modified": "2026-11-05T19:00:24.881Z"
+          "modified": "2026-12-02T15:02:58.074Z"
         },
         "recipe": {
           "path": "tech-talks/copilot-azure-mcp/deck.recipe.yml",
           "exists": true,
           "bytes": 12374,
-          "modified": "2026-11-05T19:00:24.885Z"
+          "modified": "2026-12-02T15:02:58.075Z"
         },
         "deck": {
-          "path": "slides/tech-talks/copilot-azure-mcp/slides.js",
+          "path": "tech-talks/copilot-azure-mcp/copilot-azure-mcp.slides.js",
           "exists": true,
           "bytes": 36813,
-          "modified": "2026-11-05T19:00:24.869Z"
+          "modified": "2026-12-02T15:02:57.918Z"
         },
         "notesHtml": {
-          "path": "slides/tech-talks/copilot-azure-mcp/notes.html",
+          "path": "tech-talks/copilot-azure-mcp/copilot-azure-mcp.slides.js",
           "exists": true,
-          "bytes": 1290,
-          "modified": "2026-11-05T19:00:24.861Z"
+          "bytes": 36813,
+          "modified": "2026-12-02T15:02:57.918Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/copilot-azure-mcp/agenda.md",
           "exists": true,
-          "bytes": 435,
-          "modified": "2026-10-23T20:26:50.146Z"
+          "bytes": 454,
+          "modified": "2026-12-02T15:02:56.993Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/copilot-azure-mcp/agenda.html",
           "exists": true,
-          "bytes": 5929,
-          "modified": "2026-10-23T20:26:50.152Z"
+          "bytes": 6115,
+          "modified": "2026-12-02T15:02:56.992Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/copilot-azure-mcp/deck.pdf",
           "exists": true,
           "bytes": 2054403,
-          "modified": "2026-10-23T20:29:33.366Z"
+          "modified": "2026-12-02T15:02:57.013Z"
         }
       },
       "errors": []
     },
     {
       "slug": "copilot-chat-internals",
-      "title": "Copilot Chat Internals: Read the Evidence Every Agent Run Leaves",
+      "title": "Copilot Chat Internals: Check a Multi-Agent Run Before You Trust It",
       "status": "active",
       "portfolioState": "deployed",
-      "updated": "2026-11-06",
+      "updated": "2026-12-01",
       "section": "Agents at Your Keyboard",
       "audience": [
         "developer",
@@ -696,7 +696,7 @@
       "level": "applied",
       "duration": 55,
       "format": "clinic",
-      "decision": "How do I inspect the context Copilot used and diagnose unexpected behavior?",
+      "decision": "Before I trust a multi-agent workflow, how do I check its work?",
       "prerequisites": [
         "copilot-primitives"
       ],
@@ -711,44 +711,44 @@
         "readme": {
           "path": "tech-talks/copilot-chat-internals/README.md",
           "exists": true,
-          "bytes": 7822,
-          "modified": "2026-11-09T16:42:47.304Z"
+          "bytes": 8051,
+          "modified": "2026-12-02T15:02:58.078Z"
         },
         "recipe": {
           "path": "tech-talks/copilot-chat-internals/deck.recipe.yml",
           "exists": true,
-          "bytes": 14835,
-          "modified": "2026-11-09T16:42:47.305Z"
+          "bytes": 11864,
+          "modified": "2026-12-02T15:02:58.079Z"
         },
         "deck": {
-          "path": "slides/tech-talks/copilot-chat-internals/slides.js",
+          "path": "tech-talks/copilot-chat-internals/copilot-chat-internals.slides.js",
           "exists": true,
-          "bytes": 81321,
-          "modified": "2026-11-09T16:42:47.295Z"
+          "bytes": 57473,
+          "modified": "2026-12-02T15:02:57.927Z"
         },
         "notesHtml": {
-          "path": "slides/tech-talks/copilot-chat-internals/notes.html",
+          "path": "tech-talks/copilot-chat-internals/copilot-chat-internals.slides.js",
           "exists": true,
-          "bytes": 1530,
-          "modified": "2026-11-09T16:42:47.287Z"
+          "bytes": 57473,
+          "modified": "2026-12-02T15:02:57.927Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/copilot-chat-internals/agenda.md",
           "exists": true,
-          "bytes": 404,
-          "modified": "2026-08-13T15:56:22.202Z"
+          "bytes": 423,
+          "modified": "2026-12-02T15:02:57.017Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/copilot-chat-internals/agenda.html",
           "exists": true,
-          "bytes": 5898,
-          "modified": "2026-10-22T03:27:02.155Z"
+          "bytes": 6084,
+          "modified": "2026-12-02T15:02:57.016Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/copilot-chat-internals/deck.pdf",
           "exists": true,
           "bytes": 1741140,
-          "modified": "2026-08-13T16:54:40.908Z"
+          "modified": "2026-12-02T15:02:57.035Z"
         }
       },
       "errors": []
@@ -783,43 +783,43 @@
           "path": "tech-talks/copilot-cli/README.md",
           "exists": true,
           "bytes": 9709,
-          "modified": "2026-11-06T20:35:51.165Z"
+          "modified": "2026-12-02T15:02:58.090Z"
         },
         "recipe": {
           "path": "tech-talks/copilot-cli/deck.recipe.yml",
           "exists": true,
-          "bytes": 6504,
-          "modified": "2026-08-28T14:02:56.854Z"
+          "bytes": 23284,
+          "modified": "2026-12-02T15:02:58.092Z"
         },
         "deck": {
-          "path": "slides/tech-talks/copilot-cli/slides.js",
+          "path": "tech-talks/copilot-cli/copilot-cli.slides.js",
           "exists": true,
           "bytes": 113170,
-          "modified": "2026-11-05T17:03:18.603Z"
+          "modified": "2026-12-02T15:02:57.937Z"
         },
         "notesHtml": {
-          "path": "slides/tech-talks/copilot-cli/notes.html",
+          "path": "tech-talks/copilot-cli/copilot-cli.slides.js",
           "exists": true,
-          "bytes": 1324,
-          "modified": "2026-11-05T17:03:18.599Z"
+          "bytes": 113170,
+          "modified": "2026-12-02T15:02:57.937Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/copilot-cli/agenda.md",
           "exists": true,
-          "bytes": 416,
-          "modified": "2026-09-16T13:42:39.716Z"
+          "bytes": 435,
+          "modified": "2026-12-02T15:02:57.037Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/copilot-cli/agenda.html",
           "exists": true,
-          "bytes": 5910,
-          "modified": "2026-10-22T03:27:02.158Z"
+          "bytes": 6096,
+          "modified": "2026-12-02T15:02:57.036Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/copilot-cli/deck.pdf",
           "exists": true,
           "bytes": 3210685,
-          "modified": "2026-09-16T14:12:02.303Z"
+          "modified": "2026-12-02T15:02:57.069Z"
         }
       },
       "errors": []
@@ -855,37 +855,37 @@
           "path": "tech-talks/copilot-code-quality/README.md",
           "exists": true,
           "bytes": 26188,
-          "modified": "2026-09-16T01:01:24.020Z"
+          "modified": "2026-12-02T15:02:58.096Z"
         },
         "recipe": {
           "path": "tech-talks/copilot-code-quality/deck.recipe.yml",
           "exists": true,
           "bytes": 7030,
-          "modified": "2026-08-10T22:01:34.170Z"
+          "modified": "2026-12-02T15:02:58.097Z"
         },
         "deck": {
-          "path": "slides/tech-talks/copilot-code-quality.md",
+          "path": "slides/archived-snapshots/tech-talks/copilot-code-quality/index.html",
           "exists": true,
-          "bytes": 22219,
-          "modified": "2026-10-22T21:49:14.374Z"
+          "bytes": 1590,
+          "modified": "2026-12-02T22:31:00.632Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/copilot-code-quality/agenda.md",
           "exists": true,
-          "bytes": 1213,
-          "modified": "2026-10-08T15:35:34.732Z"
+          "bytes": 1236,
+          "modified": "2026-12-02T15:02:57.071Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/copilot-code-quality/agenda.html",
           "exists": true,
-          "bytes": 5932,
-          "modified": "2026-10-22T03:27:02.160Z"
+          "bytes": 6118,
+          "modified": "2026-12-02T15:02:57.070Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/copilot-code-quality/deck.pdf",
           "exists": true,
           "bytes": 1714641,
-          "modified": "2026-10-08T15:34:05.139Z"
+          "modified": "2026-12-02T15:02:57.084Z"
         }
       },
       "errors": []
@@ -921,37 +921,37 @@
           "path": "tech-talks/copilot-code-review/README.md",
           "exists": true,
           "bytes": 68293,
-          "modified": "2026-09-16T01:01:24.020Z"
+          "modified": "2026-12-02T15:02:58.098Z"
         },
         "recipe": {
           "path": "tech-talks/copilot-code-review/deck.recipe.yml",
           "exists": true,
           "bytes": 5281,
-          "modified": "2026-08-10T22:34:59.619Z"
+          "modified": "2026-12-02T15:02:58.099Z"
         },
         "deck": {
-          "path": "slides/tech-talks/copilot-code-review.md",
+          "path": "slides/archived-snapshots/tech-talks/copilot-code-review/index.html",
           "exists": true,
-          "bytes": 26267,
-          "modified": "2026-10-22T21:49:14.372Z"
+          "bytes": 1613,
+          "modified": "2026-12-02T22:31:09.626Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/copilot-code-review/agenda.md",
           "exists": true,
-          "bytes": 438,
-          "modified": "2026-10-08T15:08:06.268Z"
+          "bytes": 457,
+          "modified": "2026-12-02T15:02:57.086Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/copilot-code-review/agenda.html",
           "exists": true,
-          "bytes": 5932,
-          "modified": "2026-10-22T03:27:02.163Z"
+          "bytes": 6118,
+          "modified": "2026-12-02T15:02:57.085Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/copilot-code-review/deck.pdf",
           "exists": true,
           "bytes": 1974310,
-          "modified": "2026-10-08T15:08:28.606Z"
+          "modified": "2026-12-02T15:02:57.107Z"
         }
       },
       "errors": []
@@ -987,38 +987,38 @@
         "readme": {
           "path": "tech-talks/copilot-governance/README.md",
           "exists": true,
-          "bytes": 25873,
-          "modified": "2026-10-26T15:56:44.006Z"
+          "bytes": 25874,
+          "modified": "2026-12-02T15:02:58.105Z"
         },
         "recipe": {
           "path": "tech-talks/copilot-governance/deck.recipe.yml",
           "exists": true,
           "bytes": 5600,
-          "modified": "2026-09-18T15:44:57.319Z"
+          "modified": "2026-12-02T15:02:58.105Z"
         },
         "deck": {
-          "path": "slides/tech-talks/copilot-governance.md",
+          "path": "slides/archived-snapshots/tech-talks/copilot-governance/index.html",
           "exists": true,
-          "bytes": 33313,
-          "modified": "2026-10-26T15:56:03.885Z"
+          "bytes": 1632,
+          "modified": "2026-12-02T22:31:18.590Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/copilot-governance/agenda.md",
           "exists": true,
           "bytes": 421,
-          "modified": "2026-10-21T15:56:10.810Z"
+          "modified": "2026-12-02T15:02:57.109Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/copilot-governance/agenda.html",
           "exists": true,
-          "bytes": 5758,
-          "modified": "2026-10-22T03:27:02.167Z"
+          "bytes": 5938,
+          "modified": "2026-12-02T15:02:57.109Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/copilot-governance/deck.pdf",
           "exists": true,
           "bytes": 2459972,
-          "modified": "2026-10-21T15:55:50.831Z"
+          "modified": "2026-12-02T15:02:57.134Z"
         }
       },
       "errors": []
@@ -1053,38 +1053,38 @@
         "readme": {
           "path": "tech-talks/copilot-hooks/README.md",
           "exists": true,
-          "bytes": 59629,
-          "modified": "2026-10-26T15:56:03.852Z"
+          "bytes": 59630,
+          "modified": "2026-12-02T15:02:58.109Z"
         },
         "recipe": {
           "path": "tech-talks/copilot-hooks/deck.recipe.yml",
           "exists": true,
-          "bytes": 3487,
-          "modified": "2026-08-10T14:25:42.576Z"
+          "bytes": 3499,
+          "modified": "2026-12-02T15:02:58.110Z"
         },
         "deck": {
-          "path": "slides/tech-talks/copilot-hooks.md",
+          "path": "slides/archived-snapshots/tech-talks/copilot-hooks/index.html",
           "exists": true,
-          "bytes": 26103,
-          "modified": "2026-10-26T15:56:03.894Z"
+          "bytes": 1559,
+          "modified": "2026-12-02T22:31:27.704Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/copilot-hooks/agenda.md",
           "exists": true,
-          "bytes": 423,
-          "modified": "2026-09-16T13:43:14.562Z"
+          "bytes": 442,
+          "modified": "2026-12-02T15:02:57.138Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/copilot-hooks/agenda.html",
           "exists": true,
-          "bytes": 5917,
-          "modified": "2026-10-22T03:27:02.170Z"
+          "bytes": 6103,
+          "modified": "2026-12-02T15:02:57.137Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/copilot-hooks/deck.pdf",
           "exists": true,
           "bytes": 2024628,
-          "modified": "2026-09-16T14:12:18.384Z"
+          "modified": "2026-12-02T15:02:57.159Z"
         }
       },
       "errors": []
@@ -1119,37 +1119,37 @@
           "path": "tech-talks/copilot-memory/README.md",
           "exists": true,
           "bytes": 36248,
-          "modified": "2026-09-16T01:01:24.018Z"
+          "modified": "2026-12-02T15:02:58.110Z"
         },
         "recipe": {
           "path": "tech-talks/copilot-memory/deck.recipe.yml",
           "exists": true,
-          "bytes": 3537,
-          "modified": "2026-08-10T14:25:42.583Z"
+          "bytes": 3549,
+          "modified": "2026-12-02T15:02:58.111Z"
         },
         "deck": {
-          "path": "slides/tech-talks/copilot-memory.md",
+          "path": "slides/archived-snapshots/tech-talks/copilot-memory/index.html",
           "exists": true,
-          "bytes": 21366,
-          "modified": "2026-09-16T01:01:24.018Z"
+          "bytes": 1540,
+          "modified": "2026-12-02T22:31:36.797Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/copilot-memory/agenda.md",
           "exists": true,
-          "bytes": 441,
-          "modified": "2026-08-13T15:56:22.274Z"
+          "bytes": 460,
+          "modified": "2026-12-02T15:02:57.161Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/copilot-memory/agenda.html",
           "exists": true,
-          "bytes": 5935,
-          "modified": "2026-10-22T03:27:02.171Z"
+          "bytes": 6121,
+          "modified": "2026-12-02T15:02:57.160Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/copilot-memory/deck.pdf",
           "exists": true,
           "bytes": 1699561,
-          "modified": "2026-08-13T17:00:27.913Z"
+          "modified": "2026-12-02T15:02:57.177Z"
         }
       },
       "errors": []
@@ -1185,44 +1185,44 @@
         "readme": {
           "path": "tech-talks/copilot-on-github/README.md",
           "exists": true,
-          "bytes": 32720,
-          "modified": "2026-10-26T15:25:34.438Z"
+          "bytes": 8662,
+          "modified": "2026-12-02T15:02:58.112Z"
         },
         "recipe": {
           "path": "tech-talks/copilot-on-github/deck.recipe.yml",
           "exists": true,
-          "bytes": 8720,
-          "modified": "2026-10-23T16:18:17.387Z"
+          "bytes": 11087,
+          "modified": "2026-12-02T15:02:58.113Z"
         },
         "deck": {
-          "path": "slides/tech-talks/copilot-on-github/slides.js",
+          "path": "tech-talks/copilot-on-github/copilot-on-github.slides.js",
           "exists": true,
           "bytes": 76889,
-          "modified": "2026-11-05T17:03:18.623Z"
+          "modified": "2026-12-02T15:02:57.953Z"
         },
         "notesHtml": {
-          "path": "slides/tech-talks/copilot-on-github/notes.html",
+          "path": "tech-talks/copilot-on-github/copilot-on-github.slides.js",
           "exists": true,
-          "bytes": 1295,
-          "modified": "2026-11-05T17:03:18.620Z"
+          "bytes": 76889,
+          "modified": "2026-12-02T15:02:57.953Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/copilot-on-github/agenda.md",
           "exists": true,
-          "bytes": 371,
-          "modified": "2026-10-23T19:43:19.839Z"
+          "bytes": 389,
+          "modified": "2026-12-02T15:02:57.180Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/copilot-on-github/agenda.html",
           "exists": true,
-          "bytes": 5726,
-          "modified": "2026-10-23T19:43:19.842Z"
+          "bytes": 5906,
+          "modified": "2026-12-02T15:02:57.179Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/copilot-on-github/deck.pdf",
           "exists": true,
           "bytes": 3639674,
-          "modified": "2026-10-23T19:43:55.736Z"
+          "modified": "2026-12-02T15:02:57.208Z"
         }
       },
       "errors": []
@@ -1257,37 +1257,37 @@
           "path": "tech-talks/copilot-plugins/README.md",
           "exists": true,
           "bytes": 5063,
-          "modified": "2026-11-06T20:35:51.166Z"
+          "modified": "2026-12-02T15:02:58.113Z"
         },
         "recipe": {
           "path": "tech-talks/copilot-plugins/deck.recipe.yml",
           "exists": true,
           "bytes": 5115,
-          "modified": "2026-10-22T19:19:07.072Z"
+          "modified": "2026-12-02T15:02:58.115Z"
         },
         "deck": {
-          "path": "slides/tech-talks/copilot-plugins.md",
+          "path": "slides/archived-snapshots/tech-talks/copilot-plugins/index.html",
           "exists": true,
-          "bytes": 25029,
-          "modified": "2026-11-06T20:35:51.153Z"
+          "bytes": 1585,
+          "modified": "2026-12-02T22:31:45.788Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/copilot-plugins/agenda.md",
           "exists": true,
-          "bytes": 402,
-          "modified": "2026-09-16T13:43:38.061Z"
+          "bytes": 421,
+          "modified": "2026-12-02T15:02:57.210Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/copilot-plugins/agenda.html",
           "exists": true,
-          "bytes": 5904,
-          "modified": "2026-10-22T03:27:02.176Z"
+          "bytes": 6090,
+          "modified": "2026-12-02T15:02:57.209Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/copilot-plugins/deck.pdf",
           "exists": true,
           "bytes": 1985439,
-          "modified": "2026-09-16T14:12:34.823Z"
+          "modified": "2026-12-02T15:02:57.225Z"
         }
       },
       "errors": []
@@ -1323,44 +1323,44 @@
         "readme": {
           "path": "tech-talks/copilot-primitives/README.md",
           "exists": true,
-          "bytes": 40853,
-          "modified": "2026-10-23T20:00:10.662Z"
+          "bytes": 8719,
+          "modified": "2026-12-02T15:02:58.132Z"
         },
         "recipe": {
           "path": "tech-talks/copilot-primitives/deck.recipe.yml",
           "exists": true,
-          "bytes": 3871,
-          "modified": "2026-09-17T13:31:43.838Z"
+          "bytes": 20332,
+          "modified": "2026-12-02T15:02:58.133Z"
         },
         "deck": {
-          "path": "slides/tech-talks/copilot-primitives/slides.js",
+          "path": "tech-talks/copilot-primitives/copilot-primitives.slides.js",
           "exists": true,
           "bytes": 94945,
-          "modified": "2026-11-05T17:03:18.635Z"
+          "modified": "2026-12-02T15:02:57.964Z"
         },
         "notesHtml": {
-          "path": "slides/tech-talks/copilot-primitives/notes.html",
+          "path": "tech-talks/copilot-primitives/copilot-primitives.slides.js",
           "exists": true,
-          "bytes": 1325,
-          "modified": "2026-11-05T17:03:18.630Z"
+          "bytes": 94945,
+          "modified": "2026-12-02T15:02:57.964Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/copilot-primitives/agenda.md",
           "exists": true,
-          "bytes": 405,
-          "modified": "2026-10-23T20:26:50.232Z"
+          "bytes": 424,
+          "modified": "2026-12-02T15:02:57.228Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/copilot-primitives/agenda.html",
           "exists": true,
-          "bytes": 5899,
-          "modified": "2026-10-23T20:26:50.235Z"
+          "bytes": 6085,
+          "modified": "2026-12-02T15:02:57.228Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/copilot-primitives/deck.pdf",
           "exists": true,
           "bytes": 2744231,
-          "modified": "2026-10-23T20:29:53.588Z"
+          "modified": "2026-12-02T15:02:57.249Z"
         }
       },
       "errors": []
@@ -1397,37 +1397,37 @@
           "path": "tech-talks/copilot-sdk/README.md",
           "exists": true,
           "bytes": 51461,
-          "modified": "2026-10-26T15:56:03.877Z"
+          "modified": "2026-12-02T15:02:58.135Z"
         },
         "recipe": {
           "path": "tech-talks/copilot-sdk/deck.recipe.yml",
           "exists": true,
-          "bytes": 8162,
-          "modified": "2026-08-10T14:25:42.606Z"
+          "bytes": 8174,
+          "modified": "2026-12-02T15:02:58.135Z"
         },
         "deck": {
-          "path": "slides/tech-talks/copilot-sdk.md",
+          "path": "slides/archived-snapshots/tech-talks/copilot-sdk/index.html",
           "exists": true,
-          "bytes": 23677,
-          "modified": "2026-10-26T15:56:03.900Z"
+          "bytes": 1541,
+          "modified": "2026-12-02T22:31:54.893Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/copilot-sdk/agenda.md",
           "exists": true,
-          "bytes": 401,
-          "modified": "2026-09-16T13:44:00.790Z"
+          "bytes": 420,
+          "modified": "2026-12-02T15:02:57.251Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/copilot-sdk/agenda.html",
           "exists": true,
-          "bytes": 5899,
-          "modified": "2026-10-22T03:27:02.180Z"
+          "bytes": 6085,
+          "modified": "2026-12-02T15:02:57.250Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/copilot-sdk/deck.pdf",
           "exists": true,
           "bytes": 1871316,
-          "modified": "2026-09-16T14:12:50.224Z"
+          "modified": "2026-12-02T15:02:57.268Z"
         }
       },
       "errors": []
@@ -1462,37 +1462,37 @@
           "path": "tech-talks/copilot-web/README.md",
           "exists": true,
           "bytes": 45800,
-          "modified": "2026-10-22T21:49:14.351Z"
+          "modified": "2026-12-02T15:02:58.137Z"
         },
         "recipe": {
           "path": "tech-talks/copilot-web/deck.recipe.yml",
           "exists": true,
           "bytes": 8288,
-          "modified": "2026-10-22T19:20:11.459Z"
+          "modified": "2026-12-02T15:02:58.138Z"
         },
         "deck": {
-          "path": "slides/tech-talks/copilot-web.md",
+          "path": "slides/archived-snapshots/tech-talks/copilot-web/index.html",
           "exists": true,
-          "bytes": 25498,
-          "modified": "2026-10-22T21:49:14.368Z"
+          "bytes": 1573,
+          "modified": "2026-12-02T22:32:04.027Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/copilot-web/agenda.md",
           "exists": true,
-          "bytes": 403,
-          "modified": "2026-09-16T13:44:22.070Z"
+          "bytes": 422,
+          "modified": "2026-12-02T15:02:57.271Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/copilot-web/agenda.html",
           "exists": true,
-          "bytes": 5897,
-          "modified": "2026-10-22T03:27:02.184Z"
+          "bytes": 6083,
+          "modified": "2026-12-02T15:02:57.271Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/copilot-web/deck.pdf",
           "exists": true,
           "bytes": 1937138,
-          "modified": "2026-09-16T14:13:07.085Z"
+          "modified": "2026-12-02T15:02:57.292Z"
         }
       },
       "errors": []
@@ -1528,43 +1528,43 @@
           "path": "tech-talks/copilot-with-foundry/README.md",
           "exists": true,
           "bytes": 7308,
-          "modified": "2026-11-09T16:42:47.307Z"
+          "modified": "2026-12-02T15:02:58.139Z"
         },
         "recipe": {
           "path": "tech-talks/copilot-with-foundry/deck.recipe.yml",
           "exists": true,
           "bytes": 12187,
-          "modified": "2026-11-09T16:42:47.309Z"
+          "modified": "2026-12-02T15:02:58.140Z"
         },
         "deck": {
-          "path": "slides/tech-talks/copilot-with-foundry/slides.js",
+          "path": "tech-talks/copilot-with-foundry/copilot-with-foundry.slides.js",
           "exists": true,
           "bytes": 57230,
-          "modified": "2026-11-09T16:53:20.162Z"
+          "modified": "2026-12-02T15:02:57.976Z"
         },
         "notesHtml": {
-          "path": "slides/tech-talks/copilot-with-foundry/notes.html",
+          "path": "tech-talks/copilot-with-foundry/copilot-with-foundry.slides.js",
           "exists": true,
-          "bytes": 1335,
-          "modified": "2026-11-09T16:42:47.298Z"
+          "bytes": 57230,
+          "modified": "2026-12-02T15:02:57.976Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/copilot-with-foundry/agenda.md",
           "exists": true,
-          "bytes": 464,
-          "modified": "2026-10-23T20:26:50.308Z"
+          "bytes": 483,
+          "modified": "2026-12-02T15:02:57.294Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/copilot-with-foundry/agenda.html",
           "exists": true,
-          "bytes": 5958,
-          "modified": "2026-10-23T20:26:50.311Z"
+          "bytes": 6144,
+          "modified": "2026-12-02T15:02:57.293Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/copilot-with-foundry/deck.pdf",
           "exists": true,
           "bytes": 1995464,
-          "modified": "2026-10-23T20:30:09.431Z"
+          "modified": "2026-12-02T15:02:57.312Z"
         }
       },
       "errors": []
@@ -1601,44 +1601,44 @@
         "readme": {
           "path": "tech-talks/custom-agents/README.md",
           "exists": true,
-          "bytes": 22762,
-          "modified": "2026-10-22T19:20:11.738Z"
+          "bytes": 6567,
+          "modified": "2026-12-02T15:02:58.141Z"
         },
         "recipe": {
           "path": "tech-talks/custom-agents/deck.recipe.yml",
           "exists": true,
-          "bytes": 7965,
-          "modified": "2026-10-22T01:17:12.688Z"
+          "bytes": 15066,
+          "modified": "2026-12-02T15:02:58.142Z"
         },
         "deck": {
-          "path": "slides/tech-talks/custom-agents/slides.js",
+          "path": "tech-talks/custom-agents/custom-agents.slides.js",
           "exists": true,
           "bytes": 59072,
-          "modified": "2026-11-05T17:03:18.646Z"
+          "modified": "2026-12-02T15:02:57.985Z"
         },
         "notesHtml": {
-          "path": "slides/tech-talks/custom-agents/notes.html",
+          "path": "tech-talks/custom-agents/custom-agents.slides.js",
           "exists": true,
-          "bytes": 1312,
-          "modified": "2026-11-05T17:03:18.642Z"
+          "bytes": 59072,
+          "modified": "2026-12-02T15:02:57.985Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/custom-agents/agenda.md",
           "exists": true,
           "bytes": 425,
-          "modified": "2026-10-23T20:27:38.283Z"
+          "modified": "2026-12-02T15:02:57.315Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/custom-agents/agenda.html",
           "exists": true,
-          "bytes": 5896,
-          "modified": "2026-10-23T20:27:38.363Z"
+          "bytes": 6082,
+          "modified": "2026-12-02T15:02:57.315Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/custom-agents/deck.pdf",
           "exists": true,
           "bytes": 2311820,
-          "modified": "2026-10-23T20:30:26.296Z"
+          "modified": "2026-12-02T15:02:57.336Z"
         }
       },
       "errors": []
@@ -1677,43 +1677,43 @@
           "path": "tech-talks/enterprise-patterns/README.md",
           "exists": true,
           "bytes": 17601,
-          "modified": "2026-11-06T20:35:51.167Z"
+          "modified": "2026-12-02T15:02:58.143Z"
         },
         "recipe": {
           "path": "tech-talks/enterprise-patterns/deck.recipe.yml",
           "exists": true,
           "bytes": 25594,
-          "modified": "2026-11-06T20:35:51.168Z"
+          "modified": "2026-12-02T15:02:58.145Z"
         },
         "deck": {
-          "path": "slides/tech-talks/enterprise-patterns/slides.js",
+          "path": "tech-talks/enterprise-patterns/enterprise-patterns.slides.js",
           "exists": true,
           "bytes": 76006,
-          "modified": "2026-11-06T20:35:51.158Z"
+          "modified": "2026-12-02T15:02:57.992Z"
         },
         "notesHtml": {
-          "path": "slides/tech-talks/enterprise-patterns/notes.html",
+          "path": "tech-talks/enterprise-patterns/enterprise-patterns.slides.js",
           "exists": true,
-          "bytes": 1395,
-          "modified": "2026-11-06T20:35:51.155Z"
+          "bytes": 76006,
+          "modified": "2026-12-02T15:02:57.992Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/enterprise-patterns/agenda.md",
           "exists": true,
-          "bytes": 477,
-          "modified": "2026-09-16T13:46:08.052Z"
+          "bytes": 496,
+          "modified": "2026-12-02T15:02:57.337Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/enterprise-patterns/agenda.html",
           "exists": true,
-          "bytes": 5983,
-          "modified": "2026-10-22T03:27:02.192Z"
+          "bytes": 6169,
+          "modified": "2026-12-02T15:02:57.337Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/enterprise-patterns/deck.pdf",
           "exists": true,
           "bytes": 2249791,
-          "modified": "2026-09-16T14:13:42.511Z"
+          "modified": "2026-12-02T15:02:57.359Z"
         }
       },
       "errors": []
@@ -1751,43 +1751,43 @@
           "path": "tech-talks/harness-fundamentals/README.md",
           "exists": true,
           "bytes": 10683,
-          "modified": "2026-11-18T21:38:22.852Z"
+          "modified": "2026-12-02T15:02:58.156Z"
         },
         "recipe": {
           "path": "tech-talks/harness-fundamentals/deck.recipe.yml",
           "exists": true,
           "bytes": 14393,
-          "modified": "2026-11-18T21:38:22.855Z"
+          "modified": "2026-12-02T15:02:58.157Z"
         },
         "deck": {
-          "path": "slides/tech-talks/harness-fundamentals/slides.js",
+          "path": "tech-talks/harness-fundamentals/harness-fundamentals.slides.js",
           "exists": true,
           "bytes": 81895,
-          "modified": "2026-11-18T21:38:22.850Z"
+          "modified": "2026-12-02T15:02:58.004Z"
         },
         "notesHtml": {
-          "path": "slides/tech-talks/harness-fundamentals/notes.html",
+          "path": "tech-talks/harness-fundamentals/harness-fundamentals.slides.js",
           "exists": true,
-          "bytes": 1301,
-          "modified": "2026-11-05T17:03:18.659Z"
+          "bytes": 81895,
+          "modified": "2026-12-02T15:02:58.004Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/harness-fundamentals/agenda.md",
           "exists": true,
-          "bytes": 393,
-          "modified": "2026-10-30T18:04:51.458Z"
+          "bytes": 412,
+          "modified": "2026-12-02T15:02:57.446Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/harness-fundamentals/agenda.html",
           "exists": true,
-          "bytes": 5891,
-          "modified": "2026-10-30T18:04:51.461Z"
+          "bytes": 6077,
+          "modified": "2026-12-02T15:02:57.445Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/harness-fundamentals/deck.pdf",
           "exists": true,
           "bytes": 3108061,
-          "modified": "2026-10-30T18:05:20.721Z"
+          "modified": "2026-12-02T15:02:57.474Z"
         }
       },
       "errors": []
@@ -1825,43 +1825,43 @@
           "path": "tech-talks/local-agentic-sdlc/README.md",
           "exists": true,
           "bytes": 12218,
-          "modified": "2026-11-06T20:35:51.173Z"
+          "modified": "2026-12-02T15:02:58.174Z"
         },
         "recipe": {
           "path": "tech-talks/local-agentic-sdlc/deck.recipe.yml",
           "exists": true,
           "bytes": 15434,
-          "modified": "2026-11-06T20:35:51.175Z"
+          "modified": "2026-12-02T15:02:58.175Z"
         },
         "deck": {
-          "path": "slides/tech-talks/local-agentic-sdlc/slides.js",
+          "path": "tech-talks/local-agentic-sdlc/local-agentic-sdlc.slides.js",
           "exists": true,
           "bytes": 54431,
-          "modified": "2026-11-06T20:35:51.163Z"
+          "modified": "2026-12-02T15:02:58.008Z"
         },
         "notesHtml": {
-          "path": "slides/tech-talks/local-agentic-sdlc/notes.html",
+          "path": "tech-talks/local-agentic-sdlc/local-agentic-sdlc.slides.js",
           "exists": true,
-          "bytes": 1357,
-          "modified": "2026-11-06T20:35:51.161Z"
+          "bytes": 54431,
+          "modified": "2026-12-02T15:02:58.008Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/local-agentic-sdlc/agenda.md",
           "exists": true,
           "bytes": 488,
-          "modified": "2026-10-23T20:27:38.449Z"
+          "modified": "2026-12-02T15:02:57.477Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/local-agentic-sdlc/agenda.html",
           "exists": true,
-          "bytes": 6093,
-          "modified": "2026-10-23T20:27:38.520Z"
+          "bytes": 6285,
+          "modified": "2026-12-02T15:02:57.476Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/local-agentic-sdlc/deck.pdf",
           "exists": true,
           "bytes": 2425241,
-          "modified": "2026-10-23T20:30:43.242Z"
+          "modified": "2026-12-02T15:02:57.498Z"
         }
       },
       "errors": []
@@ -1896,37 +1896,37 @@
           "path": "tech-talks/mcp-apps/README.md",
           "exists": true,
           "bytes": 40711,
-          "modified": "2026-10-26T20:05:16.593Z"
+          "modified": "2026-12-02T15:02:58.197Z"
         },
         "recipe": {
           "path": "tech-talks/mcp-apps/deck.recipe.yml",
           "exists": true,
-          "bytes": 6457,
-          "modified": "2026-10-22T19:20:11.462Z"
+          "bytes": 6469,
+          "modified": "2026-12-02T15:02:58.198Z"
         },
         "deck": {
-          "path": "slides/tech-talks/mcp-apps.md",
+          "path": "slides/archived-snapshots/tech-talks/mcp-apps/index.html",
           "exists": true,
-          "bytes": 27727,
-          "modified": "2026-10-26T20:05:16.728Z"
+          "bytes": 1544,
+          "modified": "2026-12-02T22:32:41.584Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/mcp-apps/agenda.md",
           "exists": true,
-          "bytes": 345,
-          "modified": "2026-09-16T13:46:54.453Z"
+          "bytes": 364,
+          "modified": "2026-12-02T15:02:57.501Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/mcp-apps/agenda.html",
           "exists": true,
-          "bytes": 5839,
-          "modified": "2026-10-22T03:27:02.213Z"
+          "bytes": 6025,
+          "modified": "2026-12-02T15:02:57.501Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/mcp-apps/deck.pdf",
           "exists": true,
           "bytes": 2165713,
-          "modified": "2026-09-16T14:15:11.617Z"
+          "modified": "2026-12-02T15:02:57.526Z"
         }
       },
       "errors": []
@@ -1965,37 +1965,37 @@
           "path": "tech-talks/multi-agent-coordination/README.md",
           "exists": true,
           "bytes": 26172,
-          "modified": "2026-10-22T21:49:14.347Z"
+          "modified": "2026-12-02T15:02:58.200Z"
         },
         "recipe": {
           "path": "tech-talks/multi-agent-coordination/deck.recipe.yml",
           "exists": true,
           "bytes": 4251,
-          "modified": "2026-09-16T14:24:26.070Z"
+          "modified": "2026-12-02T15:02:58.201Z"
         },
         "deck": {
-          "path": "slides/tech-talks/multi-agent-coordination.md",
+          "path": "slides/archived-snapshots/tech-talks/multi-agent-coordination/index.html",
           "exists": true,
-          "bytes": 24816,
-          "modified": "2026-10-22T21:49:14.364Z"
+          "bytes": 1630,
+          "modified": "2026-12-02T22:32:50.500Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/multi-agent-coordination/agenda.md",
           "exists": true,
-          "bytes": 467,
-          "modified": "2026-09-16T16:40:50.871Z"
+          "bytes": 486,
+          "modified": "2026-12-02T15:02:57.530Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/multi-agent-coordination/agenda.html",
           "exists": true,
-          "bytes": 5961,
-          "modified": "2026-10-22T03:27:02.216Z"
+          "bytes": 6147,
+          "modified": "2026-12-02T15:02:57.529Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/multi-agent-coordination/deck.pdf",
           "exists": true,
           "bytes": 1947941,
-          "modified": "2026-09-16T16:42:43.522Z"
+          "modified": "2026-12-02T15:02:57.551Z"
         }
       },
       "errors": []
@@ -2033,37 +2033,37 @@
           "path": "tech-talks/pr-trust-stack/README.md",
           "exists": true,
           "bytes": 20866,
-          "modified": "2026-10-22T21:49:14.353Z"
+          "modified": "2026-12-02T15:02:58.203Z"
         },
         "recipe": {
           "path": "tech-talks/pr-trust-stack/deck.recipe.yml",
           "exists": true,
           "bytes": 5022,
-          "modified": "2026-10-07T18:37:00.442Z"
+          "modified": "2026-12-02T15:02:58.203Z"
         },
         "deck": {
-          "path": "slides/tech-talks/pr-trust-stack.md",
+          "path": "slides/archived-snapshots/tech-talks/pr-trust-stack/index.html",
           "exists": true,
-          "bytes": 26424,
-          "modified": "2026-10-22T21:49:14.369Z"
+          "bytes": 1592,
+          "modified": "2026-12-02T22:32:59.488Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/pr-trust-stack/agenda.md",
           "exists": true,
           "bytes": 1432,
-          "modified": "2026-10-21T15:56:10.812Z"
+          "modified": "2026-12-02T15:02:57.554Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/pr-trust-stack/agenda.html",
           "exists": true,
-          "bytes": 5926,
-          "modified": "2026-10-22T03:27:02.219Z"
+          "bytes": 6112,
+          "modified": "2026-12-02T15:02:57.552Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/pr-trust-stack/deck.pdf",
           "exists": true,
           "bytes": 2160828,
-          "modified": "2026-10-21T15:55:28.848Z"
+          "modified": "2026-12-02T15:02:57.575Z"
         }
       },
       "errors": []
@@ -2099,37 +2099,37 @@
           "path": "tech-talks/repo-to-feature/README.md",
           "exists": true,
           "bytes": 33168,
-          "modified": "2026-10-22T21:49:14.340Z"
+          "modified": "2026-12-02T15:02:58.209Z"
         },
         "recipe": {
           "path": "tech-talks/repo-to-feature/deck.recipe.yml",
           "exists": true,
           "bytes": 6410,
-          "modified": "2026-10-22T21:29:19.392Z"
+          "modified": "2026-12-02T15:02:58.209Z"
         },
         "deck": {
-          "path": "slides/tech-talks/repo-to-feature.md",
+          "path": "slides/archived-snapshots/tech-talks/repo-to-feature/index.html",
           "exists": true,
-          "bytes": 31663,
-          "modified": "2026-10-22T21:49:14.358Z"
+          "bytes": 1569,
+          "modified": "2026-12-02T22:33:08.730Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/repo-to-feature/agenda.md",
           "exists": true,
-          "bytes": 414,
-          "modified": "2026-10-22T21:31:52.663Z"
+          "bytes": 433,
+          "modified": "2026-12-02T15:02:57.577Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/repo-to-feature/agenda.html",
           "exists": true,
-          "bytes": 5908,
-          "modified": "2026-10-22T21:31:52.667Z"
+          "bytes": 6094,
+          "modified": "2026-12-02T15:02:57.577Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/repo-to-feature/deck.pdf",
           "exists": true,
           "bytes": 2429431,
-          "modified": "2026-10-22T21:33:41.879Z"
+          "modified": "2026-12-02T15:02:57.600Z"
         }
       },
       "errors": []
@@ -2164,44 +2164,44 @@
         "readme": {
           "path": "tech-talks/surfaces/README.md",
           "exists": true,
-          "bytes": 5884,
-          "modified": "2026-10-30T20:39:25.037Z"
+          "bytes": 5995,
+          "modified": "2026-12-02T15:02:58.212Z"
         },
         "recipe": {
           "path": "tech-talks/surfaces/deck.recipe.yml",
           "exists": true,
           "bytes": 4596,
-          "modified": "2026-09-15T01:27:27.847Z"
+          "modified": "2026-12-02T15:02:58.214Z"
         },
         "deck": {
-          "path": "slides/tech-talks/surfaces/slides.js",
+          "path": "tech-talks/surfaces/surfaces.slides.js",
           "exists": true,
           "bytes": 42790,
-          "modified": "2026-10-30T20:27:17.522Z"
+          "modified": "2026-12-02T15:02:58.016Z"
         },
         "notesHtml": {
-          "path": "slides/tech-talks/surfaces/notes.html",
+          "path": "tech-talks/surfaces/surfaces.slides.js",
           "exists": true,
-          "bytes": 1297,
-          "modified": "2026-10-30T20:27:43.737Z"
+          "bytes": 42790,
+          "modified": "2026-12-02T15:02:58.016Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/surfaces/agenda.md",
           "exists": true,
-          "bytes": 380,
-          "modified": "2026-10-23T20:26:50.561Z"
+          "bytes": 399,
+          "modified": "2026-12-02T15:02:57.602Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/surfaces/agenda.html",
           "exists": true,
-          "bytes": 5874,
-          "modified": "2026-10-23T20:26:50.565Z"
+          "bytes": 6060,
+          "modified": "2026-12-02T15:02:57.602Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/surfaces/deck.pdf",
           "exists": true,
           "bytes": 2104497,
-          "modified": "2026-10-23T20:31:00.797Z"
+          "modified": "2026-12-02T15:02:57.618Z"
         }
       },
       "errors": []
@@ -2239,37 +2239,37 @@
           "path": "tech-talks/unattended-agents/README.md",
           "exists": true,
           "bytes": 62378,
-          "modified": "2026-10-22T21:49:14.344Z"
+          "modified": "2026-12-02T15:02:58.217Z"
         },
         "recipe": {
           "path": "tech-talks/unattended-agents/deck.recipe.yml",
           "exists": true,
           "bytes": 7968,
-          "modified": "2026-10-22T21:29:19.407Z"
+          "modified": "2026-12-02T15:02:58.218Z"
         },
         "deck": {
-          "path": "slides/tech-talks/unattended-agents.md",
+          "path": "slides/archived-snapshots/tech-talks/unattended-agents/index.html",
           "exists": true,
-          "bytes": 26699,
-          "modified": "2026-10-22T21:49:14.362Z"
+          "bytes": 1567,
+          "modified": "2026-12-02T22:33:17.786Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/unattended-agents/agenda.md",
           "exists": true,
-          "bytes": 403,
-          "modified": "2026-10-22T21:33:44.904Z"
+          "bytes": 422,
+          "modified": "2026-12-02T15:02:57.620Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/unattended-agents/agenda.html",
           "exists": true,
-          "bytes": 5897,
-          "modified": "2026-10-22T21:33:44.907Z"
+          "bytes": 6083,
+          "modified": "2026-12-02T15:02:57.619Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/unattended-agents/deck.pdf",
           "exists": true,
           "bytes": 1960791,
-          "modified": "2026-10-22T21:34:01.744Z"
+          "modified": "2026-12-02T15:02:57.635Z"
         }
       },
       "errors": []
@@ -2304,44 +2304,44 @@
         "readme": {
           "path": "tech-talks/vscode-latest/README.md",
           "exists": true,
-          "bytes": 45755,
-          "modified": "2026-10-26T15:25:34.400Z"
+          "bytes": 9143,
+          "modified": "2026-12-02T15:02:58.223Z"
         },
         "recipe": {
           "path": "tech-talks/vscode-latest/deck.recipe.yml",
           "exists": true,
-          "bytes": 15634,
-          "modified": "2026-10-22T19:20:11.616Z"
+          "bytes": 27309,
+          "modified": "2026-12-02T15:02:58.224Z"
         },
         "deck": {
-          "path": "slides/tech-talks/vscode-latest/slides.js",
+          "path": "tech-talks/vscode-latest/vscode-latest.slides.js",
           "exists": true,
           "bytes": 90898,
-          "modified": "2026-11-05T17:03:18.706Z"
+          "modified": "2026-12-02T15:02:58.023Z"
         },
         "notesHtml": {
-          "path": "slides/tech-talks/vscode-latest/notes.html",
+          "path": "tech-talks/vscode-latest/vscode-latest.slides.js",
           "exists": true,
-          "bytes": 1518,
-          "modified": "2026-11-05T17:03:18.703Z"
+          "bytes": 90898,
+          "modified": "2026-12-02T15:02:58.023Z"
         },
         "agendaMarkdown": {
           "path": "slides/companions/tech-talks/vscode-latest/agenda.md",
           "exists": true,
           "bytes": 506,
-          "modified": "2026-10-23T20:27:38.607Z"
+          "modified": "2026-12-02T15:02:57.638Z"
         },
         "agendaHtml": {
           "path": "slides/companions/tech-talks/vscode-latest/agenda.html",
           "exists": true,
-          "bytes": 5981,
-          "modified": "2026-10-23T20:27:38.671Z"
+          "bytes": 6167,
+          "modified": "2026-12-02T15:02:57.637Z"
         },
         "deckPdf": {
           "path": "slides/companions/tech-talks/vscode-latest/deck.pdf",
           "exists": true,
           "bytes": 2076047,
-          "modified": "2026-10-23T20:31:16.789Z"
+          "modified": "2026-12-02T15:02:57.664Z"
         }
       },
       "errors": []

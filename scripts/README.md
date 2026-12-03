@@ -78,17 +78,7 @@ Skip this script when:
 - Images are purely decorative or marketing-focused
 - You need to create custom diagrams instead
 
-### Integration with Tech-Talk Workflow
-
-The tech-talk-generator agent references this script in Phase 3 (Build):
-
-1. Research phase identifies source URLs with technical images
-2. Planning phase notes which images are valuable
-3. Build phase runs this script to download images
-4. README.md includes the generated markdown snippet
-5. Slide-generator uses images in presentation
-
-See `.github/workflows/tech-talk-phase3-build.yml` for automation details.
+See [tech-talks/README.md](../tech-talks/README.md) for the current tech-talk authoring workflow.
 
 ---
 

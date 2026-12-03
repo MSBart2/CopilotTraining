@@ -136,8 +136,11 @@ export function collectPortfolio(root) {
       }
 
       const nativeDeck = getNativeDeck(join(root, "slides"), slug);
-      const deckPath = nativeDeck?.source ?? join(slidesRoot, `${slug}.md`);
-      const deck = nativeDeck
+      const slidevPath = join(slidesRoot, `${slug}.md`);
+      const snapshotPath = join(root, "slides", "archived-snapshots", "tech-talks", slug, "index.html");
+      const hasSnapshot = !nativeDeck && readme.status === "archived" && !existsSync(slidevPath) && existsSync(snapshotPath);
+      const deckPath = nativeDeck?.source ?? (hasSnapshot ? snapshotPath : slidevPath);
+      const deck = nativeDeck || hasSnapshot
         ? readme
         : existsSync(deckPath)
           ? parseFrontmatter(readFileSync(deckPath, "utf8"))
@@ -189,10 +192,10 @@ export function collectPortfolio(root) {
       if (!isCandidate && !files.deck.exists) errors.push("Slide deck is missing");
       const statusMismatchAllowed =
         STATUS_MISMATCH_EXCEPTIONS.has(slug) && readme.status === "archived" && deck.status === "active";
-      if (!nativeDeck && files.deck.exists && deck.status !== readme.status && !statusMismatchAllowed) {
+      if (!nativeDeck && !hasSnapshot && files.deck.exists && deck.status !== readme.status && !statusMismatchAllowed) {
         errors.push(`Status mismatch: README=${readme.status}, deck=${deck.status ?? "missing"}`);
       }
-      if (!nativeDeck && files.deck.exists && deck.section !== readme.section) {
+      if (!nativeDeck && !hasSnapshot && files.deck.exists && deck.section !== readme.section) {
         errors.push(`Section mismatch: README=${readme.section}, deck=${deck.section ?? "missing"}`);
       }
       for (const [name, file] of Object.entries(files)) {
