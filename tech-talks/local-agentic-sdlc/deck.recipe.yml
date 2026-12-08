@@ -47,20 +47,17 @@ deck:
   tagline: "Five agent files. One real bug. A record you can read, and a live run you can watch."
 
   agenda:
-    - title: "The team, top down"
+    - title: "The Team, Top Down"
       takeaway: "Read the orchestrator file, the .team/ folder, and the four workers it calls."
       whyItMatters: "Every action in the run traces back to one line in one file."
-    - title: "How a run works"
-      takeaway: "Follow the FanHub #202 rehearsal from an approved task.md to an accept."
-      whyItMatters: "Passing tests are half the Check; a routed lint failure shows the loop working."
-    - title: "Trust the record"
-      takeaway: "Answer every question from a file, know which limits are enforced, resume from status.md."
-      whyItMatters: "The record outlives the session and the summary."
-    - title: "Run it live"
-      takeaway: "Guess the cost, then watch the same team fix the same bug on stage under a 50-credit budget."
-      whyItMatters: "Unattended, reviewable work for under fifty cents is the reason to build the team."
+    - title: "Run the Loop Live"
+      takeaway: "Guess the cost, kick off FanHub #202 live under a 50-credit cap, and narrate each hand-off and check as .team/ fills in."
+      whyItMatters: "Running live inside Part 2 eliminates duplicate walkthroughs and lets the rehearsal slides serve as zero-dead-air companions."
+    - title: "Trust, Scale, & Go Further"
+      takeaway: "Separate proof layers, know what the CLI enforces, compare models, resume from status.md, scale with worktrees/hooks, and see Squad."
+      whyItMatters: "The trail outlives the session, and the same building blocks scale to full parallel crews."
 
-  arcToc: "The Team, Top Down → How a Run Works → Trust the Record → Run It Live"
+  arcToc: "The Team, Top Down → Run the Loop Live → Trust, Scale, & Go Further"
 
   arcNarrative: >
     FanHub issue 202 opens the talk: choose Season 2 right after the page loads and the old list stays,
@@ -80,9 +77,8 @@ deck:
 
   sectionOrder:
     - "1. The Team, Top Down"
-    - "2. How a Run Works"
-    - "3. Trust the Record"
-    - "4. Run It Live"
+    - "2. Run the Loop Live"
+    - "3. Trust, Scale, & Go Further"
 
   sectionModes:
     "1. The Team, Top Down":
@@ -91,24 +87,18 @@ deck:
         Start from the bug, then read every file before any run. The orchestrator comes before its
         workers; its steps slide maps each action word (branch, wait, route, resume) to its source
         sentence and tool, so nothing in Part 2 appears from nowhere.
-    "2. How a Run Works":
+    "2. Run the Loop Live":
       emphasis: high
       note: >
-        One step per slide from the rehearsal record, each a call, a one-line reply, and the file it
-        wrote. The person approves task.md before any worker runs. Give route-lint the most time; it
-        carries the thesis. End on the ten-row status trail.
-    "3. Trust the Record":
+        Open with the cost pop quiz and reveal, then kick off FanHub #202 live under a 50-credit cap.
+        Use the rehearsal step slides (approve-task through status-trail) as live visual companions
+        while .team/ fills in, then close with live verification and /usage.
+    "3. Trust, Scale, & Go Further":
       emphasis: medium
       note: >
-        Read the record as a person would. Separate test, reviewer, and person evidence. Label every
-        limit as enforced or instruction. Show that a cheaper model narrowed task.md and with it the tests,
-        and how the agent files now ask for edge coverage. Resume from status.md with a fresh rerun.
-    "4. Run It Live":
-      emphasis: high
-      note: >
-        The cost question sets the stakes, the reveal answers it with measured rehearsal numbers, and
-        the live run proves the team again. Ten minutes on stage; the while-it-works notes keep the lesson if
-        the clock wins.
+        Separate test, reviewer, and human evidence. Label every limit as enforced or instruction.
+        Show the cheaper-model experiment, resume from status.md, scale with worktrees and a Stop hook,
+        and close with Squad and a concrete first bug to try this week.
 
   preamble: []
   appendix: []
@@ -134,8 +124,8 @@ deck:
       seconds: 60
     - id: contents
       part: 0
-      claim: "Meet the team, learn the run, trust it, watch it live."
-      scene: "frame: four parts linked to openers 4, 12, 21, 26"
+      claim: "Meet the crew, run the loop live, trust and scale it."
+      scene: "frame: three parts linked to openers 4, 12, 25"
       seconds: 30
     - id: part-1
       part: 1
@@ -179,67 +169,82 @@ deck:
       seconds: 60
     - id: part-2
       part: 2
-      claim: "Follow one real run from approval to accept."
-      scene: "frame: section opener"
+      claim: "Kick off the crew live and follow every hand-off and file as it lands."
+      scene: "frame: section opener with reset commands in the cue"
       seconds: 20
-    - id: kick-off
+    - id: cost-question
       part: 2
-      claim: "One command branches, reads the issue, drafts task.md, and waits."
-      scene: "pattern: terminal transcript"
+      claim: "How much do you think this will cost?"
+      scene: "deck: six jobs, a dollar question, three hands-up ranges"
+      seconds: 30
+    - id: cost-reveal
+      part: 2
+      claim: "About forty cents in rehearsal, under a fifty-cent budget we set."
+      scene: "deck: three price cards and what the rehearsal bought"
       seconds: 40
+    - id: live-kickoff
+      part: 2
+      claim: "Kick off the live run interactively: /agent, /model, a 50-credit limit, then the prompt; the one-line form is the footnote."
+      scene: "pattern: terminal transcript with /agent, /model, and /limits; one-line command as footnote"
+      seconds: 90
     - id: approve-task
       part: 2
-      claim: "The person approves what done means."
+      claim: "You sign off on what done means."
       scene: "deck: task.md draft to approved"
-      seconds: 70
+      seconds: 90
+    - id: agent-contracts
+      part: 2
+      claim: "Four specialist agent files side by side with write lanes, assigned jobs, and stop rules highlighted."
+      scene: "deck: 2x2 real-code grid from the four FanHub .agent.md files"
+      seconds: 75
     - id: step-plan
       part: 2
       claim: "Planner finds three problems behind one symptom."
       scene: "deck: call and reply with plan.md"
-      seconds: 60
+      seconds: 90
     - id: step-implement
       part: 2
       claim: "Implementer removes the cache, guards stale responses, and logs why."
       scene: "deck: call and reply with diff and changes.md"
-      seconds: 60
+      seconds: 90
     - id: step-tests
       part: 2
       claim: "Nine tests, and check-1 passes 9 of 9."
       scene: "deck: call and reply with tests.md and check-1.txt"
-      seconds: 50
+      seconds: 80
     - id: route-lint
       part: 2
       claim: "Lint fails in the test file, and step 5 routes it to test-writer."
       scene: "deck: lint-1, routing rule, route flow to check-2"
-      seconds: 70
+      seconds: 90
     - id: review-accept
       part: 2
       claim: "The reviewer accepts and names what it could not see."
       scene: "deck: review.md with criteria and caveat"
-      seconds: 50
+      seconds: 70
     - id: status-trail
       part: 2
       claim: "status.md tells the whole run in ten rows."
       scene: "deck: status table"
-      seconds: 50
+      seconds: 60
+    - id: live-verify
+      part: 2
+      claim: "Verify the live result ourselves and check /usage."
+      scene: "pattern: annotated check and command"
+      seconds: 100
     - id: part-3
       part: 3
-      claim: "Trust the record, then rerun."
+      claim: "Trust, scale, and see how far the pattern goes."
       scene: "frame: section opener"
       seconds: 20
-    - id: read-the-trail
-      part: 3
-      claim: "Every question has a file that answers it."
-      scene: "pattern: annotated question and answer"
-      seconds: 60
     - id: three-proofs
       part: 3
-      claim: "Tests, reviewer, and person each own a different proof."
+      claim: "Tests, reviewer, and you each own a different proof."
       scene: "pattern: signals"
       seconds: 50
     - id: limits
       part: 3
-      claim: "Know which lines the CLI enforces."
+      claim: "What the CLI enforces vs. what the diff confirms."
       scene: "pattern: signals"
       seconds: 60
     - id: cheaper-run
@@ -252,46 +257,11 @@ deck:
       claim: "A stopped run resumes from status.md after a fresh rerun."
       scene: "deck: last row, new session, rule, resume flow"
       seconds: 70
-    - id: part-4
-      part: 4
-      claim: "Run the same team on the same bug, live."
-      scene: "frame: section opener with reset commands in the cue"
-      seconds: 20
-    - id: cost-question
-      part: 4
-      claim: "How much do you think this will cost?"
-      scene: "deck: six jobs, a dollar question, three hands-up ranges"
-      seconds: 30
-    - id: cost-reveal
-      part: 4
-      claim: "About forty cents in rehearsal, under a fifty-cent budget we set."
-      scene: "deck: three price cards and what the rehearsal bought"
-      seconds: 40
-    - id: live-kickoff
-      part: 4
-      claim: "Kick off the live run interactively: /agent, /model, a 50-credit limit, then the prompt; the one-line form is the footnote."
-      scene: "pattern: terminal transcript with /agent, /model, and /limits; one-line command as footnote"
-      seconds: 60
-    - id: live-while-it-works
-      part: 4
-      claim: "Approve task.md in front of the room, then watch each file appear."
-      scene: "deck: rehearsal clock, worker, file, what to look for"
-      seconds: 370
-    - id: live-verify
-      part: 4
-      claim: "Verify the live result ourselves."
-      scene: "pattern: annotated check and command"
-      seconds: 80
     - id: scale-up
-      part: 0
+      part: 3
       claim: "Scale with a branch per issue, a worktree per stream, a Stop hook, and an integrated review."
       scene: "pattern: signals"
       seconds: 50
-    - id: before-after
-      part: 0
-      claim: "Agent files become a team you can audit."
-      scene: "frame: before and after"
-      seconds: 40
     - id: squad-one-prompt
       part: 0
       claim: "One sentence to Squad casts a team, and one task fans out to five agents building in parallel."

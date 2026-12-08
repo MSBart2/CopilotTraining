@@ -43,24 +43,24 @@
 
   const crewMotif = () => {
     const workers = [['planner', 50, 350], ['implementer', 390, 350], ['test-writer', 50, 500], ['test-reviewer', 390, 500]];
-    return v.scene(760, 760, 'One orchestrator connects four workers. Each worker writes one file in .team/, and a person makes the commit decision.',
+    return v.scene(760, 760, 'One orchestrator connects four workers. Each worker writes one file in .team/, and you make the commit decision.',
       v.circle(380, 360, 295, { cls: 'ring' }) +
-      node(220, 100, 320, 'person', 'issue + approval', 'orange') +
+      node(220, 100, 320, 'you', 'issue + sign-off', 'orange') +
       arrow(380, 186, 380, 230, 'orange') +
       node(205, 230, 350, 'orchestrator', 'call → read file → next', 'purple') +
       workers.map(([name, x, y], i) => line(`M380 316V${y - 28}H${x + 145}V${y}`, 'purple', 450 + i * 120) +
         v.pop(node(x, y, 290, name, ['plan.md', 'changes.md', 'tests.md', 'review.md'][i], i === 3 ? 'green' : 'local'), 650 + i * 150)).join('') +
-      tone(t(380, 675, 'person: diff + check → commit decision', 'body-copy z-text', 'middle'), 'orange'));
+      tone(t(380, 675, 'you: diff + check → ship or tweak', 'body-copy z-text', 'middle'), 'orange'));
   };
   /* Preserve the approved asymmetric question composition. */
   const workflowQuestion = (s) => {
     const rows = [
-      ['01', 'FILES', 'Five agent files', '.agent.md → a callable worker', 'local'],
-      ['02', 'HAND-OFFS', 'Call out, reply back', 'One worker at a time → orchestrator', 'purple'],
-      ['03', 'STATE', 'A shared .team/ folder', 'One writer per file → a traceable record', 'purple'],
-      ['04', 'EVIDENCE', 'Tests plus a review', 'Check output + accept → a person decides', 'green']
+      ['01', 'FILES', 'Five agent files', '.agent.md → a specialist you can call', 'local'],
+      ['02', 'HAND-OFFS', 'Call out, reply back', 'One worker at a time → back to the orchestrator', 'purple'],
+      ['03', 'STATE', 'A shared .team/ folder', 'One writer per file → a trail you can actually read', 'purple'],
+      ['04', 'EVIDENCE', 'Tests plus a review', 'Real check output + accept → your call to merge', 'green']
     ];
-    const diagram = v.scene(730, 565, 'Agent files become a team through hand-offs, a shared .team/ folder with one writer per file, and test evidence plus a review for a person to decide on.',
+    const diagram = v.scene(730, 565, 'Agent files become a team through hand-offs, a shared .team/ folder with one writer per file, and test evidence plus a review for you to decide on.',
       v.rect(1, 1, 728, 563, { cls: 'box head', r: 24 }) +
       rows.map(([n, tag, title, body, z], i) => {
         const y = 22 + i * 134;
@@ -85,18 +85,18 @@
     v.pop(node(510, 370, 420, '3 s · choose Season 2', 'cache hit → still All Seasons', 'orange', 96), 1000) +
     arrow(942, 418, 1008, 418, 'purple', 1300) +
     v.pop(node(1020, 370, 420, 'expected', 'only Season 2 episodes', 'green', 96), 1400) +
-    t(720, 525, 'One cache block, one real bug, live on FanHub main. Five agents fix it, and the record shows how.', 'body-copy', 'middle'), 545);
+    t(720, 525, 'Classic "works if you wait 30 seconds" bug — let’s hand it to a five-agent crew and see how they tackle it.', 'body-copy', 'middle'), 545);
   /* Preserve all four explicit cyan return paths into the coordinator. */
   const crewMap = (s) => {
     const xs = [0, 360, 720, 1080];
     const names = ['planner', 'implementer', 'test-writer', 'test-reviewer'];
     const inputs = ['reads task.md', 'reads plan.md', 'reads changes.md', 'reads everything'];
     const outputs = ['plan.md', 'src/ + changes.md', '*.test.js + tests.md', 'review.md'];
-    let b = node(0, 8, 320, 'person', 'issue + approved task.md', 'orange') +
+    let b = node(0, 8, 320, 'you', 'issue + approved task.md', 'orange') +
       arrow(342, 52, 503, 52, 'orange') +
       node(525, 8, 390, 'orchestrator', 'call → read file → choose next', 'purple') +
       arrow(937, 52, 1098, 52, 'orange', 1500) +
-      node(1120, 8, 320, 'person', 'diff + check → commit', 'orange');
+      node(1120, 8, 320, 'you', 'diff + check → ship it', 'orange');
     b += line('M650 94V150H150V166M650 150H1230V166M510 150V166M870 150V166', 'purple', 300) +
       tone(t(310, 137, 'calls out', 'fine z-text'), 'purple');
     xs.forEach((x, i) => {
@@ -110,8 +110,8 @@
     b += line('M150 490H1420V114H850V94', 'local', 1600) +
       tone(v.pop(v.path('M842 104L850 94L858 104', { cls: 'arrow' }), 2200), 'local') +
       tone(t(1040, 137, 'replies back', 'fine z-text'), 'local') +
-      t(720, 534, 'Workers never call each other. Each writes one file; the orchestrator reads it and chooses the next call.', 'fine', 'middle');
-    return scene(s, 'The person hands an issue and an approved task to the orchestrator. Purple call arrows lead to planner, implementer, test-writer, and test-reviewer; each reads .team/ and writes one file. Every reply returns along the cyan path to the orchestrator, which chooses the next call. A person reviews the diff and decides on the commit.', b, 554);
+      t(720, 534, 'Every hand-off stays simple: one worker runs, drops its file, and hands the baton right back to the orchestrator.', 'fine', 'middle');
+    return scene(s, 'You hand an issue and an approved task to the orchestrator. Purple call arrows lead to planner, implementer, test-writer, and test-reviewer; each reads .team/ and writes one file. Every reply returns along the cyan path to the orchestrator, which chooses the next call. You review the diff and decide on the commit.', b, 554);
   };
   const anatomy = (s) => scene(s, 'The FanHub planner agent file: YAML settings name the agent and give it read, search, and edit. The Markdown body says to read task.md and the frontend source, edit only .team/plan.md, write a cause, a task per acceptance criterion, and risks, and reply with one line.',
     panel(0, 0, 940, 520, '.github/agents/planner.agent.md', 'purple') +
@@ -153,22 +153,22 @@
     ];
     const b = table([[0, 'STEP', 'artifact-title'], [190, 'FROM orchestrator.agent.md', 'code-small'], [940, 'TOOL', 'route-label'], [1110, 'LEAVES', 'code-small']], rows,
       { tones: { 0: 'orange', 4: 'purple', 5: 'green', 6: 'orange', 7: 'purple' } }) +
-      t(720, 534, 'Branch, wait, route, and resume are sentences in this file. Four tools do the work.', 'body-copy', 'middle');
+      t(720, 534, 'No custom framework needed — branching, waiting, routing, and resuming are just plain English plus four tools.', 'body-copy', 'middle');
     return scene(s, `The orchestrator's seven steps and its logging rule: ${rows.map(r => `${r[0]} uses ${r[2]} and leaves ${r[3]}`).join('; ')}.`, b, 554);
   };
   const teamFolder = (s) => {
     const rows = [
-      ['task.md', 'orchestrator → person', 'Issue · Goal · A1–A3 · Check · Status', 'every agent'],
+      ['task.md', 'orchestrator → you', 'Issue · Goal · A1–A3 · Check · Status', 'every agent'],
       ['plan.md', 'planner', 'Cause · a task per A# · Risks', 'implementer, writer, reviewer'],
       ['changes.md', 'implementer', 'each A#: the change and why', 'test-writer, reviewer'],
       ['tests.md', 'test-writer', 'each A# → its test names', 'test-reviewer'],
       ['review.md', 'test-reviewer', 'accept / revise + owner', 'orchestrator'],
-      ['status.md', 'orchestrator', 'one row per reply', 'person · resume'],
-      ['evidence/', 'orchestrator', 'check-N.txt: the Check output', 'reviewer · person']
+      ['status.md', 'orchestrator', 'one row per reply', 'you · resume'],
+      ['evidence/', 'orchestrator', 'check-N.txt: the Check output', 'reviewer · you']
     ];
     const b = table([[0, '.team/ FILE', 'code'], [260, 'WRITER', 'body-copy'], [610, 'HOLDS', 'body-copy'], [1070, 'READ BY', 'body-copy']], rows,
       { first: 66, rh: 58, tones: { 0: 'orange', 4: 'green', 5: 'purple', 6: 'purple' } }) +
-      t(720, 534, 'Any agent reads any file. Each file has one writer. .team/ is gitignored, so it stays put across branches.', 'body-copy', 'middle');
+      t(720, 534, 'Everyone can read everything, each file has one owner, and gitignore keeps .team/ intact across branches.', 'body-copy', 'middle');
     return scene(s, `The .team folder: ${rows.map(r => `${r[0]} is written by ${r[1]}, holds ${r[2]}, and is read by ${r[3]}`).join('; ')}.`, b, 554);
   };
   const fourWorkers = (s) => {
@@ -189,10 +189,10 @@
         t(x + 26, 338, 'REPLIES', 'artifact-label') + v.lines(x + 26, 370, reply, { cls: 'body-copy', max: 25, lh: 29, anchor: 'start' }) +
         tone(t(x + 26, 446, 'NEVER', 'artifact-label z-text'), 'orange') + v.lines(x + 26, 476, never, { cls: 'fine', max: 30, lh: 24, anchor: 'start' }), 150 + i * 220);
     });
-    b += t(720, 555, 'Same three tools for every worker. The file each one may write is the difference.', 'body-copy', 'middle');
+    b += t(720, 555, 'Every specialist gets the same three tools — their job description is what keeps them in their lane.', 'body-copy', 'middle');
     return scene(s, `Four worker files, each with read, search, and edit: ${cards.map(c => `${c[0]} does ${c[1]} writes ${c[2]}, replies with ${c[3]}, and never may ${c[4]}`).join('; ')}.`, b, 572);
   };
-  const approveTask = (s) => scene(s, 'The task.md the orchestrator drafted in the rehearsal: issue 202, a goal, three acceptance criteria about Season 2 right after load, stale responses, and returning to All Seasons, and the npm test check. The person decides whether A1 to A3 mean fixed and whether the check is trusted, then changes Status from draft to approved. No worker runs before that.',
+  const approveTask = (s) => scene(s, 'The task.md the orchestrator drafted in the rehearsal: issue 202, a goal, three acceptance criteria about Season 2 right after load, stale responses, and returning to All Seasons, and the npm test check. You decide whether A1 to A3 mean fixed and whether the check is trusted, then change Status from draft to approved. No worker runs before that.',
     panel(0, 0, 900, 492, '.team/task.md / DRAFTED BY THE ORCHESTRATOR', 'purple') +
     code(28, 84, ['Issue: #202 - Season filter shows the wrong episodes …', 'Goal: … selecting a season immediately after initial load', '      reliably displays that season’s episodes …'], 'code-small', 28) +
     v.enter(code(28, 180, ['## Acceptance', '- A1: … selecting Season 2 within a few seconds displays only', '      Season 2 episodes, without requiring another selection.', '- A2: An older episode request completing after a newer season', '      selection cannot replace the episodes for the current filter.', '- A3: Returning from a season filter to the all-seasons option', '      displays all episodes as before.'], 'code-small', 28), 300) +
@@ -200,10 +200,57 @@
     tone(t(28, 452, 'Status: draft', 'code z-text'), 'orange') +
     arrow(260, 444, 330, 444, 'green', 1400) +
     v.pop(tone(t(350, 452, 'Status: approved', 'code z-text'), 'green'), 1900) +
-    v.enter(note(950, 50, 'The person decides', 'Do A1–A3 describe what fixed means?', 'orange', 26), 800) +
+    v.enter(note(950, 50, 'You set the bar', 'Do A1–A3 capture what fixed really means?', 'orange', 26), 800) +
     v.enter(note(950, 200, '…and the proof', 'Is Check the command you trust?', 'purple', 26), 1100) +
-    v.enter(note(950, 350, 'Then approves', 'Change one line. No worker runs before it does.', 'green', 26), 1500) +
-    t(720, 535, 'A2 goes past the issue: the orchestrator read the code and named the race that would bring the bug back.', 'fine', 'middle'), 550);
+    v.enter(note(950, 350, 'Flip one word', 'Change draft to approved and the crew gets to work.', 'green', 26), 1500) +
+    t(720, 535, 'Nice catch on A2: the orchestrator read the code and spotted a race condition the issue never even mentioned.', 'fine', 'middle'), 550);
+  const agentContracts = (s) => {
+    const legend =
+      tone(v.rect(0, 2, 24, 24, { cls: 'zone', r: 6 }) + t(34, 20, 'WRITE LANE · only files it can edit', 'artifact-label z-text'), 'purple') +
+      tone(v.rect(450, 2, 24, 24, { cls: 'zone', r: 6 }) + t(484, 20, 'ASSIGNED JOB · what it writes', 'artifact-label z-text'), 'local') +
+      tone(v.rect(860, 2, 24, 24, { cls: 'zone', r: 6 }) + t(894, 20, 'STOP / NEVER · exit & hard boundaries', 'artifact-label z-text'), 'orange');
+    const cards = [
+      [0, 44, '.github/agents/planner.agent.md', 'local', [
+        [null, 'Read `.team/task.md` and node/frontend/src/ …'],
+        ['purple', 'Edit only `.team/plan.md`.'],
+        ['local', 'Write plan.md: Cause · Tasks (A#) · Risks · Found'],
+        ['orange', 'Plan no change for Found; the person decides scope.'],
+        ['orange', 'Reply with one line … Never run commands or call.']
+      ]],
+      [734, 44, '.github/agents/implementer.agent.md', 'local', [
+        [null, 'Read `.team/task.md`, `.team/plan.md`, any finding …'],
+        ['purple', 'Edit only node/frontend/src/, never a `*.test.js`.'],
+        ['local', 'Append a round to `.team/changes.md`: each A#,'],
+        ['local', 'the change, and why.'],
+        ['orange', 'Reply with one line … Never edit/run tests or call.']
+      ]],
+      [0, 304, '.github/agents/test-writer.agent.md', 'local', [
+        [null, 'Read `.team/task.md`, plan.md, changes.md, src/ …'],
+        ['purple', 'Edit only `*.test.js` files in node/frontend/src/.'],
+        ['local', 'Write one test per A# (`A#: …`) + `E#` edge/risks.'],
+        ['local', 'Append `.team/tests.md`: each A# and E# test name.'],
+        ['orange', 'Reply with one line … Never edit src, run, or call.']
+      ]],
+      [734, 304, '.github/agents/test-reviewer.agent.md', 'green', [
+        [null, 'Read `.team/` … pasted git diff, and src/ + tests.'],
+        ['purple', 'Edit only `.team/review.md`.'],
+        ['local', 'Confirm each A# & Risk has a test that can fail.'],
+        ['local', 'Append Verdict: accept or revise · Findings + owner.'],
+        ['orange', 'Reply with verdict in one line. Never run or call.']
+      ]]
+    ];
+    let b = legend;
+    cards.forEach(([x, y, label, pz, lines], ci) => {
+      let inner = panel(x, y, 706, 242, label, pz);
+      lines.forEach(([hz, txt], li) => {
+        const ly = y + 78 + li * 34;
+        if (hz) inner += tone(v.rect(x + 18, ly - 19, 670, 26, { cls: 'zone', r: 6 }), hz);
+        inner += t(x + 26, ly, txt, 'code-tree');
+      });
+      b += v.enter(inner, 150 + ci * 200);
+    });
+    return scene(s, 'Real excerpts from the four FanHub specialist agent files in a 2 by 2 grid, highlighting each agent’s write lane in purple, assigned job in cyan, and stop and never conditions in orange: planner edits only plan.md, implementer edits only src and never tests, test-writer edits only *.test.js, and test-reviewer edits only review.md.', b, 554);
+  };
   /* One worker call: the message out, the one-line reply back, and the file it wrote below. */
   const handoff = (s, cfg) => scene(s, cfg.label,
     panel(0, 0, 600, 170, cfg.outLabel, 'purple') +
@@ -216,43 +263,120 @@
     v.enter(code(788, 82, cfg.reply, 'code-small', 30), 1300) +
     v.enter(cfg.bottom, 1600) +
     t(720, 540, cfg.footer, 'body-copy', 'middle'), 560);
-  const stepPlan = (s) => handoff(s, {
-    label: 'Step 2 in the rehearsal: the orchestrator calls planner, which writes .team/plan.md and replies with one line. The cause is the unkeyed cache at Episodes.js line 85. A1 removes the cache, A2 adds a request counter so only the latest request may update state, and A3 handles All Seasons explicitly, which also fixes a null crash. The risk: more requests.',
-    outLabel: 'ORCHESTRATOR → PLANNER', replyLabel: 'PLANNER → ORCHESTRATOR',
-    out: ['task.md is approved. Read it and', 'node/frontend/src/. Write plan.md.'], reply: ['plan.md written, 3 tasks.'],
-    bottom: panel(0, 196, 1440, 310, 'WROTE / .team/plan.md', 'local') +
-      code(28, 276, ['Cause: Episodes.js:85 `setEpisodes(episodeCache)` reuses one unkeyed cache for every filter.', '',
-        'A1 · remove the cache; each filter makes its own request       → A1 test: Season 2 right after load',
-        'A2 · a useRef request counter; only the latest request commits → A2 tests: older responses lose',
-        'A3 · treat All Seasons (null) explicitly; fixes a season.id crash → A3 tests: back to All Seasons'], 'code-tree', 32) +
-      tone(t(28, 474, 'Risks: no cache means more requests; keying the cache alone still lets a late response overwrite a newer selection.', 'code-tree z-text'), 'orange'),
-    footer: 'The issue named one symptom. The plan found three problems, and named the cost of the fix.'
-  });
-  const stepImplement = (s) => handoff(s, {
-    label: 'Step 3 in the rehearsal: implementer removes the cache, adds a request counter so a stale response returns early, and handles the All Seasons null case, then records round 2 in changes.md, including the risk of more requests.',
-    outLabel: 'ORCHESTRATOR → IMPLEMENTER', replyLabel: 'IMPLEMENTER → ORCHESTRATOR',
-    out: ['Apply plan.md. Edit only src/,', 'never a *.test.js file.'], reply: ['Changed node/frontend/src/', 'pages/Episodes.js.'],
-    bottom: panel(0, 196, 880, 310, 'DIFF / Episodes.js · 17 insertions, 22 deletions', 'purple') +
-      code(28, 270, ['- if (episodeCache && cacheTimestamp && …) {', '-   setEpisodes(episodeCache); …', '+ const requestId = ++requestIdRef.current;', '  const response = await episodesApi.getAll(params);', '+ if (requestId !== requestIdRef.current) return;', '- if (selectedSeason === season?.id) {', '+ if (season === null || selectedSeason === season.id) {'], 'code-tree', 32) +
-      panel(910, 196, 530, 310, 'WROTE / .team/changes.md', 'local') +
-      v.lines(938, 276, '- A1: cache and its 30 s early return removed.', { cls: 'body-copy', max: 36, lh: 29, anchor: 'start' }) +
-      v.lines(938, 346, '- A2: only the latest request updates state.', { cls: 'body-copy', max: 36, lh: 29, anchor: 'start' }) +
-      v.lines(938, 416, '- A3: null handled before season.id.', { cls: 'body-copy', max: 36, lh: 29, anchor: 'start' }) +
-      tone(t(938, 482, 'Risk: more requests.', 'fine z-text'), 'orange'),
-    footer: 'The fix removes the cache instead of keying it. changes.md says so, and names the trade.'
-  });
-  const stepTests = (s) => handoff(s, {
-    label: 'Step 4 and the first check in the rehearsal: test-writer adds Episodes.test.js with nine tests, two for A1, four for A2, and three for A3, and maps them in tests.md. The orchestrator runs the npm test check and saves check-1: nine passed out of nine.',
-    outLabel: 'ORCHESTRATOR → TEST-WRITER', replyLabel: 'TEST-WRITER → ORCHESTRATOR',
-    out: ['One test per A#, named A#: …', 'Each must fail if its A# breaks.'], reply: ['Added Episodes.test.js:', '9 A1–A3 tests.'],
-    bottom: panel(0, 196, 860, 310, 'WROTE / .team/tests.md', 'local') +
-      code(28, 278, ['A1 · 2 tests  Season 2 right after load (two response shapes)', 'A2 · 4 tests  an older success or rejection never wins', 'A3 · 3 tests  back to All Seasons, toggle off, All twice'], 'code-tree', 44) +
-      t(28, 470, 'Fixtures use the real season id, 202, so a season-number bug fails too.', 'fine') +
-      panel(890, 196, 550, 310, 'STEP 5 / evidence/check-1.txt', 'green') +
-      tone(code(918, 274, ['PASS src/pages/Episodes.test.js', '√ A1 ×2   √ A2 ×4   √ A3 ×3', 'Tests: 9 passed, 9 total'], 'code-small z-text', 44), 'green') +
-      t(918, 470, 'plus one act() deprecation warning', 'fine'),
-    footer: 'Nine passing tests on the first check. Is that the whole Check?'
-  });
+  const stepPlan = (s) => {
+    const planCards = [
+      ['A1 · REMOVE CACHE', 'Drop the 30 s cache so every filter fetches fresh.', 'Test: Season 2 right after load', 'local'],
+      ['A2 · GUARD RACES', 'Add a useRef request counter; only the latest wins.', 'Test: older response never wins', 'purple'],
+      ['A3 · FIX ALL SEASONS', 'Handle null explicitly — fixes a hidden season.id crash.', 'Test: back to All Seasons', 'green']
+    ];
+    const causeBar = tone(
+      v.rect(0, 196, 1440, 56, { cls: 'box head', r: 14 }) +
+      v.rect(0, 196, 5, 56, { cls: 'card-edge', r: 2 }) +
+      t(24, 231, 'CAUSE', 'artifact-label z-text') +
+      t(128, 231, 'Episodes.js:85  `setEpisodes(episodeCache)` reuses one unkeyed cache for every filter.', 'code-small'), 'purple');
+    const cardRow = planCards.map(([head, change, test, z], i) => {
+      const x = i * 488;
+      return v.pop(
+        tone(v.rect(x, 266, 464, 166, { cls: 'box head', r: 16 }) +
+          v.rect(x, 266, 5, 166, { cls: 'card-edge', r: 2 }) +
+          t(x + 24, 300, head, 'artifact-label z-text'), z) +
+        v.lines(x + 24, 336, change, { cls: 'body-copy', max: 35, lh: 28, anchor: 'start' }) +
+        tone(v.rect(x + 20, 392, 424, 28, { cls: 'zone', r: 6 }) +
+          t(x + 32, 411, `✓ ${test}`, 'code-tree z-text'), 'green'), 1750 + i * 180);
+    }).join('');
+    const riskBar = v.enter(tone(
+      v.rect(0, 446, 1440, 56, { cls: 'zone', r: 14 }) +
+      v.rect(0, 446, 5, 56, { cls: 'card-edge', r: 2 }) +
+      t(24, 481, 'RISKS', 'artifact-label z-text') +
+      t(128, 481, 'No cache means more requests; keying the cache alone still lets a late response overwrite a newer selection.', 'code-tree z-text'), 'orange'), 2300);
+    return handoff(s, {
+      label: 'Step 2 in the rehearsal: the orchestrator calls planner, which writes .team/plan.md and replies with one line. The cause is the unkeyed cache at Episodes.js line 85. A1 removes the cache, A2 adds a request counter so only the latest request may update state, and A3 handles All Seasons explicitly, which also fixes a null crash. The risk: more requests.',
+      outLabel: 'ORCHESTRATOR → PLANNER', replyLabel: 'PLANNER → ORCHESTRATOR',
+      out: ['task.md is approved. Read it and', 'node/frontend/src/. Write plan.md.'], reply: ['plan.md written, 3 tasks.'],
+      bottom: causeBar + cardRow + riskBar,
+      footer: 'One symptom in the issue, three real root causes in the plan — plus an honest callout of the trade-off.'
+    });
+  };
+  const stepImplement = (s) => {
+    const diffLines = [
+      ['orange', '- if (episodeCache && cacheTimestamp && …) {'],
+      ['orange', '-   setEpisodes(episodeCache); …'],
+      ['green', '+ const requestId = ++requestIdRef.current;'],
+      [null, '  const response = await episodesApi.getAll(params);'],
+      ['green', '+ if (requestId !== requestIdRef.current) return;'],
+      ['orange', '- if (selectedSeason === season?.id) {'],
+      ['green', '+ if (season === null || selectedSeason === season.id) {']
+    ];
+    let diffBody = panel(0, 196, 880, 310, 'DIFF / Episodes.js · +17 −22', 'purple');
+    diffLines.forEach(([hz, txt], i) => {
+      const ly = 268 + i * 33;
+      if (hz) diffBody += tone(v.rect(18, ly - 19, 844, 26, { cls: 'zone', r: 6 }), hz);
+      diffBody += t(28, ly, txt, `code-tree${hz ? ' z-text' : ''}`);
+    });
+    const changeRows = [
+      ['A1', 'Cache & 30 s early return removed', 'local'],
+      ['A2', 'Only the latest request updates state', 'purple'],
+      ['A3', 'null handled before reading season.id', 'green']
+    ];
+    let changesBody = panel(910, 196, 530, 310, 'WROTE / .team/changes.md', 'local');
+    changeRows.forEach(([tag, desc, z], i) => {
+      const y = 258 + i * 62;
+      changesBody += v.enter(
+        tone(v.rect(932, y, 486, 50, { cls: 'box head', r: 10 }) +
+          v.rect(932, y, 4, 50, { cls: 'card-edge', r: 2 }) +
+          t(950, y + 32, tag, 'artifact-label z-text'), z) +
+        t(1002, y + 32, desc, 'body-copy'), 1750 + i * 160);
+    });
+    changesBody += v.enter(tone(
+      v.rect(932, 446, 486, 42, { cls: 'zone', r: 10 }) +
+      t(950, 473, 'RISK  No cache means more API requests.', 'code-tree z-text'), 'orange'), 2250);
+    return handoff(s, {
+      label: 'Step 3 in the rehearsal: implementer removes the cache, adds a request counter so a stale response returns early, and handles the All Seasons null case, then records round 2 in changes.md, including the risk of more requests.',
+      outLabel: 'ORCHESTRATOR → IMPLEMENTER', replyLabel: 'IMPLEMENTER → ORCHESTRATOR',
+      out: ['Apply plan.md. Edit only src/,', 'never a *.test.js file.'], reply: ['Changed node/frontend/src/', 'pages/Episodes.js.'],
+      bottom: diffBody + changesBody,
+      footer: 'It dropped the cache instead of keying it — and spelled out that trade-off right in changes.md.'
+    });
+  };
+  const stepTests = (s) => {
+    const testRows = [
+      ['A1 · 2', 'Season 2 right after load (two response shapes)', 'local'],
+      ['A2 · 4', 'Older success or rejection never overwrites state', 'purple'],
+      ['A3 · 3', 'Back to All Seasons, toggle off, All twice', 'green']
+    ];
+    let testsBody = panel(0, 196, 860, 310, 'WROTE / .team/tests.md', 'local');
+    testRows.forEach(([tag, desc, z], i) => {
+      const y = 258 + i * 62;
+      testsBody += v.enter(
+        tone(v.rect(24, y, 812, 50, { cls: 'box head', r: 10 }) +
+          v.rect(24, y, 4, 50, { cls: 'card-edge', r: 2 }) +
+          v.rect(42, y + 10, 96, 30, { cls: 'zone', r: 6 }) +
+          t(90, y + 31, tag, 'code-tree z-text', 'middle'), z) +
+        t(156, y + 32, desc, 'body-copy'), 1750 + i * 160);
+    });
+    testsBody += v.enter(tone(
+      v.rect(24, 446, 812, 42, { cls: 'zone', r: 10 }) +
+      t(42, 473, 'Fixtures use real season id 202 — catches season-number bugs too.', 'code-tree z-text'), 'local'), 2250);
+    const checkBody = panel(890, 196, 550, 310, 'STEP 5 / evidence/check-1.txt', 'green') +
+      v.pop(tone(
+        v.rect(914, 258, 502, 108, { cls: 'zone', r: 14 }) +
+        t(1004, 332, '9 / 9', 'large-number z-text', 'middle') +
+        t(1118, 304, 'PASS · all green', 'artifact-title z-text') +
+        t(1118, 338, 'Episodes.test.js', 'code-small'), 'green'), 1850) +
+      [['✓ A1 ×2', 914], ['✓ A2 ×4', 1086], ['✓ A3 ×3', 1258]].map(([lbl, px], i) =>
+        v.pop(tone(v.rect(px, 384, 158, 44, { cls: 'box head', r: 10 }) +
+          t(px + 79, 412, lbl, 'code-small z-text', 'middle'), 'green'), 2050 + i * 100)).join('') +
+      v.enter(tone(
+        v.rect(914, 446, 502, 42, { cls: 'zone', r: 10 }) +
+        t(934, 473, '⚠  plus 1 act() deprecation warning', 'code-tree z-text'), 'orange'), 2350);
+    return handoff(s, {
+      label: 'Step 4 and the first check in the rehearsal: test-writer adds Episodes.test.js with nine tests, two for A1, four for A2, and three for A3, and maps them in tests.md. The orchestrator runs the npm test check and saves check-1: nine passed out of nine.',
+      outLabel: 'ORCHESTRATOR → TEST-WRITER', replyLabel: 'TEST-WRITER → ORCHESTRATOR',
+      out: ['One test per A#, named A#: …', 'Each must fail if its A# breaks.'], reply: ['Added Episodes.test.js:', '9 A1–A3 tests.'],
+      bottom: testsBody + checkBody,
+      footer: 'Nine green tests on the first pass! Done? Not quite — watch what happens next.'
+    });
+  };
   const routeLint = (s) => scene(s, 'In the rehearsal, ESLint on the changed files failed with four globalThis not-defined errors in Episodes.test.js. Step 5 sends a failure to the owner of the wrong file: a lint error in a test file goes to test-writer. Test-writer switched to window and React act in round 3; check-2 passed nine of nine and lint-2 passed.',
     panel(0, 0, 640, 300, 'STEP 5 / evidence/lint-1.txt', 'orange') +
     code(28, 86, ['Episodes.test.js', "  29:28  error  'globalThis' is not defined", "  30:3   error  'globalThis' is not defined", '  50:14 · 52:7  (the same error)', '✖ 4 problems (4 errors, 0 warnings)'], 'code-small', 38) +
@@ -264,7 +388,7 @@
     v.pop(node(510, 350, 420, 'test-writer · round 3', 'window + act from react', 'local', 96), 1600) +
     arrow(942, 398, 1008, 398, 'purple', 1800) +
     v.pop(node(1020, 350, 420, 'check-2 · lint-2', '9/9 tests · lint clean', 'green', 96), 2000) +
-    t(720, 520, 'Passing tests were half the Check. The failure went to the owner of the file, and the rerun closed it.', 'body-copy', 'middle'), 540);
+    t(720, 520, 'Green tests were only half the check — Step 5 routed the lint errors straight to the file owner, and the rerun nailed it.', 'body-copy', 'middle'), 540);
   const reviewAccept = (s) => scene(s, 'In the rehearsal, test-reviewer accepted in round 3 after reading check-2 and lint-2, and explained why each A# test would fail if the criterion broke. review.md also records that no Git diff was supplied; the orchestrator now pastes git status and git diff into the reviewer call.',
     panel(0, 0, 840, 420, '.team/review.md · round 3', 'green') +
     code(28, 86, ['- Verdict: accept.', '- Check: check-2.txt (9 passed) and lint-2.txt (pass).'], 'code-small', 34) +
@@ -276,7 +400,7 @@
     v.path('M898 212H1410', { cls: 'divider' }) +
     v.enter(tone(t(898, 256, 'FIXED SINCE', 'artifact-label z-text'), 'green') +
       v.lines(898, 296, 'Step 6 now pastes git status and git diff into the reviewer call.', { cls: 'body-copy', max: 40, lh: 31, anchor: 'start' }), 1600) +
-    t(720, 485, 'Accept means every criterion has a test that can fail. The person still reads the diff.', 'body-copy', 'middle'), 510);
+    t(720, 485, 'Accept means every criterion has a real regression test — and you still get final eyes on the diff.', 'body-copy', 'middle'), 510);
   const statusTrail = (s) => {
     const rows = [
       ['1', '1', 'orchestrator', 'task.md', 'drafted A1–A3', 'person approves'],
@@ -292,7 +416,7 @@
     ];
     const b = table([[0, 'ROUND', 'code-tree'], [95, 'STEP', 'code-tree'], [175, 'WHO', 'code-tree'], [385, 'WROTE', 'code-tree'], [730, 'RESULT', 'code-tree'], [1100, 'NEXT', 'code-tree']], rows,
       { first: 48, rh: 40, at: 100, step: 90, tones: { 1: 'orange', 5: 'orange', 8: 'green', 9: 'orange' } }) +
-      t(720, 500, 'One row per reply. Wrote points at the proof; Next says what happens. That is the whole run.', 'body-copy', 'middle');
+      t(720, 500, 'One row per reply: Wrote points to the proof, Next says who’s up. The whole story in ten lines.', 'body-copy', 'middle');
     return scene(s, `.team/status.md from the rehearsal, ten rows: ${rows.map(r => `round ${r[0]} step ${r[1]}, ${r[2]} wrote ${r[3]}, ${r[4]}, next ${r[5]}`).join('; ')}.`, b, 525);
   };
   const resume = (s) => scene(s, 'If the session stops after check-1, status.md still says Next: test-writer for the lint errors. A new session resumes from status.md; the orchestrator rule says read it, ask the person to rerun the last check, then continue. The rerun shows the same four lint errors, so test-writer is called with lint-1.',
@@ -310,7 +434,7 @@
     v.pop(node(740, 380, 330, 'file matches code', 'the record still holds', 'purple', 96), 1900) +
     arrow(1078, 428, 1102, 428, 'purple', 2050) +
     v.pop(node(1110, 380, 330, 'call test-writer', 'with lint-1', 'local', 96), 2200) +
-    t(720, 530, 'The file says what was true. The rerun says what is true now. They agree, so the next call is safe.', 'body-copy', 'middle'), 550);
+    t(720, 530, 'The log remembers where we stopped, a quick rerun confirms the repo still matches, and off we go.', 'body-copy', 'middle'), 550);
   const annotated = (s) => {
     const step = s.rows.length === 4 ? 104 : 132;
     let b = panel(0, 0, 795, 495, s.leftLabel, 'purple') + panel(825, 0, 615, 495, s.rightLabel, 'local');
@@ -350,33 +474,17 @@
     b += panel(0, 260, 1440, 230, 'WHAT $0.40 BOUGHT IN THE REHEARSAL', 'green');
     [['11 min', 'unattended after one approval'], ['3 problems', 'cache, race, null crash'], ['9 tests', '2 checks, lint routed'], ['1 accept', 'and a record to read']].forEach(([head, body], i) =>
       b += v.enter(t(28 + i * 356, 368, head, 'artifact-title') + t(28 + i * 356, 408, body, 'body-copy'), 1500 + i * 150));
-    b += t(720, 540, 'The live run will differ. The budget bounds what it can spend.', 'body-copy', 'middle');
+    b += t(720, 540, 'Every live run varies a bit — and our 50-credit cap keeps it safely bounded.', 'body-copy', 'middle');
     return scene(s, 'One AI credit costs one cent. The rehearsal used 39.88 credits on GPT-6.1 Sol, about forty cents. The live run has a budget of 50 credits, fifty cents. In the rehearsal that bought eleven minutes of unattended work after one approval, three problems found, nine tests, two checks with a routed lint failure, and an accept with a readable record.', b, 560);
-  };
-  const whileItWorks = (s) => {
-    const rows = [
-      ['0:07', 'orchestrator', 'task.md (draft)', 'Issue #202, A1–A3, Check'],
-      ['~1:10', 'person', 'task.md', 'Status: approved'],
-      ['~1:30', 'planner', 'plan.md', 'a Cause that names a line'],
-      ['~2:30', 'implementer', 'Episodes.js · changes.md', 'each A# with its why'],
-      ['~3:30', 'test-writer', 'Episodes.test.js · tests.md', 'tests named A#: …'],
-      ['~6:00', 'orchestrator', 'evidence/check-1.txt', 'pass, or a routed failure'],
-      ['~7:30', 'orchestrator', 'evidence/check-2.txt', 'the rerun after a fix'],
-      ['~9:15', 'test-reviewer', 'review.md', 'accept, or revise + owner'],
-      ['~11:00', 'orchestrator', 'status.md', 'Next: person']
-    ];
-    const b = table([[0, 'REHEARSAL CLOCK', 'code-small'], [230, 'WHO', 'body-copy'], [480, 'FILE APPEARS', 'code-small'], [1000, 'LOOK FOR', 'body-copy']], rows,
-      { first: 56, rh: 47, at: 100, step: 110, tones: { 1: 'orange', 5: 'purple', 7: 'green', 8: 'orange' } }) +
-      t(720, 520, 'Keep .team/ open in the editor. Each file appears as its worker replies.', 'body-copy', 'middle');
-    return scene(s, `While the live run works, files appear in .team/ in this order, with approximate rehearsal times: ${rows.map(r => `${r[0]}, ${r[1]} writes ${r[2]}; look for ${r[3]}`).join('; ')}.`, b, 540);
   };
   window.SCENES = {
     'crew-motif': crewMotif, 'workflow-question': workflowQuestion, 'the-bug': theBug, 'crew-map': crewMap,
     'agent-file-anatomy': anatomy, 'whole-orchestrator': wholeFile, 'orchestrator-steps': orchestratorSteps,
     'team-folder': teamFolder, 'four-workers': fourWorkers, 'approve-task': approveTask,
+    'agent-contracts': agentContracts,
     'step-plan': stepPlan, 'step-implement': stepImplement, 'step-tests': stepTests,
     'route-lint': routeLint, 'review-accept': reviewAccept, 'status-trail': statusTrail,
     'resume-from-status': resume, 'annotated-lines': annotated,
-    'cost-question': costQuestion, 'cost-reveal': costReveal, 'live-while-it-works': whileItWorks
+    'cost-question': costQuestion, 'cost-reveal': costReveal
   };
 })();

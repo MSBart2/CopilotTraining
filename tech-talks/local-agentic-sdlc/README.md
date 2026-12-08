@@ -1,7 +1,7 @@
 ---
 status: active
 portfolioState: deployed
-updated: 2026-11-06
+updated: 2026-12-08
 section: "Agents at Your Keyboard"
 audience: [developer, team-lead]
 level: applied
@@ -77,25 +77,21 @@ A developer picks Season 2 on FanHub's Episodes page and still sees every episod
 
 > **Core insight:** Agent files define the team. An orchestrator, a shared `.team/` folder with one writer per file, and tests plus a reviewer turn them into a run a person can trace, resume, and decide on.
 
-The [approved recipe](deck.recipe.yml) defines 39 slides and 40 minutes of speaking, leaving five minutes for discussion. Parts 1–3 teach from the [rehearsal record](evidence/fanhub-202-rehearsal/README.md); Part 4 runs the same team live.
+The [approved recipe](deck.recipe.yml) defines 35 slides in three parts, fitting a 45-minute slot with discussion. Part 1 meets the agent files; Part 2 runs the crew live on FanHub #202 with the [rehearsal record](evidence/fanhub-202-rehearsal/README.md) as a step-by-step companion; Part 3 covers trust, scaling, and Squad.
 
 **Run the talk:** [Native deck](../../slides/tech-talks/local-agentic-sdlc/index.html) · [Speaker notes and handout](../../slides/tech-talks/local-agentic-sdlc/notes.html)
 
 ## 1. The Team, Top Down
 
-Start from the bug, then read every file before anything runs: the crew map, the shape of an agent file, the whole orchestrator, and its seven steps with the tool and file each one uses. Branch, wait, route, and resume are sentences in that file. The `.team/` folder names one writer per file; the four workers share three tools and differ in the one file each may write.
+Start from the bug, then read every file before anything runs: the crew map, the shape of an agent file, the whole orchestrator, and its seven steps with the tool and file each one uses. Branch, wait, route, and resume are plain English sentences in that file. The `.team/` folder names one writer per file; the four workers share three tools and differ in the one file each may write.
 
-## 2. How a Run Works
+## 2. Run the Loop Live
 
-Follow the real rehearsal. One command switches to branch `issue-202`, reads the issue, drafts `task.md`, and stops until a person approves acceptance criteria A1–A3. Planner finds three problems behind one symptom; implementer removes the cache and guards stale responses; test-writer adds nine tests. Check-1 passes 9 of 9, lint finds four errors in the test file, step 5 routes them to test-writer, and check-2 is clean. The reviewer **accepts** and names what it could not see. `status.md` tells the run in ten rows.
+Open with the cost pop quiz — the rehearsal used 39.88 AI credits on GPT-6.1 Sol, about forty cents at one cent per credit — then kick off the same team live on FanHub #202 with a 50-credit limit set in the session. Approve `task.md`, and narrate each specialist's hand-off (`plan.md`, `changes.md`, `tests.md`, routed lint fix, `review.md`, `status.md`) as `.team/` fills in live, with the rehearsal artifacts right on screen. Close the run by verifying `status.md`, `git status`, a fresh test rerun, the browser check, and `/usage`.
 
-## 3. Trust the Record
+## 3. Trust, Scale, & Go Further
 
-Answer every question about the run from a file. Separate what tests, the reviewer, and a person each prove. Label each limit as enforced by the CLI or as an instruction the diff must confirm. Compare a cheaper run: on Luna through fusion, the same team spent 1.79 credits, drafted only the criteria the issue named, passed every check, and left the All Seasons crash that the Sol rehearsal fixed. The agent files now ask for that coverage. Resume a stopped run from `status.md` after a fresh rerun.
-
-## 4. Run It Live
-
-Ask the room: *how much do you think this will cost?* The rehearsal used 39.88 AI credits on GPT-6.1 Sol, about forty cents at one cent per credit, for eleven unattended minutes of planning, coding, testing, and review. Then run the same team on the same bug with a 50-credit limit set in the session and watch `.team/` fill in. Verify the result by rerunning the check and reading the diff. The close scales the team with a branch per issue, a worktree per stream, a Stop hook, and an integrated review; the merge stays with a person. Then it shows how far the idea goes: in [Squad](https://github.com/bradygaster/squad), one sentence casts a team that builds in parallel, and a work monitor keeps the backlog moving while you are away.
+Separate what checks, the reviewer, and you each prove. Label each limit as enforced by the CLI or as a team agreement confirmed in the diff. Compare a cheaper run: on Luna through fusion, the same team spent 1.79 credits, drafted only the criteria the issue named, passed every check, and left the All Seasons crash that the Sol rehearsal fixed; the agent files now ask for that coverage. Resume a stopped run from `status.md` after a fresh rerun, scale up with branches, worktrees, a Stop hook, and an integrated review, and see how far the pattern goes in [Squad](https://github.com/bradygaster/squad).
 
 ## Apply it to your work
 
