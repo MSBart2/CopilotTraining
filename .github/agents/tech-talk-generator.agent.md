@@ -16,7 +16,7 @@ Tech talks are **practitioner-focused technical deep-dives** that:
 1. **Answer specific questions** — Each talk addresses ONE clear technical question
 2. **Provide decision criteria** — When to use, when not to, what are tradeoffs
 3. **Include working artifacts** — Actual files, configs, code that readers can use
-4. **Expert-to-expert tone** — Assumes technical background, focuses on "how" and "why"
+4. **Warm, optimistic peer-to-peer tone** — Assumes we're on the same team heading in the same direction: speaks as "you" and "we", leads with story and curiosity, and makes the work feel fun (reserve third-person for Executive Mode)
 5. **Actionable outcomes** — Concrete steps readers can take today
 
 **The talk is the deck plus its speaker notes.** The notes in `slides/tech-talks/{slug}/slides.js` are the teaching source: talk track, facts to know, demo cues, sources, and time budget per slide. A reader who missed the talk studies the notes page. So this agent produces three inputs, and Native Deck Author turns them into the talk:
@@ -172,7 +172,7 @@ After the user responds:
 1. Incorporate the user's selected outline, toggle choices, or structural edits.
 2. Frame ONE clear question this talk answers, following the Core Question section of `AGENTS.md`: the learner's own question, instantly recognizable, about getting more of what they want or less of what they don't.
 3. Verify the Content Fitness Rubric (all must be 🟢 before writing).
-4. Organize the approved arc into four parts. Give every part a job in advancing the thesis, proving it, exposing a boundary, or enabling transfer. Place the working artifact where it provides evidence for the central claim.
+4. Organize the approved arc into **2–4 parts** — whatever best fits the story and live demo flow. Give every part a clear job in advancing the thesis, proving it, exposing a boundary, or enabling transfer. Place the working artifact where it provides evidence for the central claim.
 
 #### Write `research.md`
 

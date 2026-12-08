@@ -22,6 +22,8 @@ Executive decks follow the Executive talk section in `AGENTS.md`: a technical de
 - Reuse a frame (`native/frames.js`) or pattern (`native/patterns.js`) when the shape fits. Improvements every deck benefits from go into `slides/native/`, followed by re-validating `tech-talks/surfaces`.
 - A deck scene must not reuse a shared frame or pattern name unless the override is deliberate.
 - Notes render as HTML: avoid raw `<` and `&`. Spoken lines start with `"`, transitions with `→`. Never use "should".
+- **Practitioner voice (tech talks & workshops):** write as peers on the same team ("you" and "we", never stiff stand-ins like *"the person"*), keep it warm, optimistic, story-first, and fun, and never put self-referential presenter coaching (*"drives the whole talk"*, *"in Parts 2 and 4"*) on audience-facing slides (see `AGENTS.md` Section 5). Executive talks stay third-person.
+- **2–4 parts:** organize tech talks into 2–4 sections — whatever fits the story and live-demo flow cleanly without repeating the same walkthrough twice.
 - Keep paths relative (`../../native/`) so the folder works from `slides/` and from `dist/`.
 - Write files as UTF-8 without a BOM.
 

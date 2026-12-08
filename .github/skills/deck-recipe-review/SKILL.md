@@ -17,11 +17,11 @@ Read the talk's source material, analyze its structure, and write `deck.recipe.y
 
 **Key Constraints:**
 - **Judgment and Transfer Contract** — Apply the universal contract in `AGENTS.md`. Protect the practitioner decision, observable proof, boundary, and own-work transfer when consolidating the source material. A section that only inventories features has not earned slide time.
-- **Max 4 sections** — Give practitioner tech talks room for 30+ slides. Count spine/template slides separately from teaching slides. The narrative, demonstration, and speaking-time budget determine the total; there is no fixed slide-count ceiling. Every teaching slide earns its place by advancing the argument or proving a claim.
-- **Shared frames ensure consistency** — The native engine renders the standard slides (title, core question, contents, part openers, before/after, today, references, thanks) from shared frames. Focus the review on *narrative logic and audience fit*, and on what each body slide must prove.
+- **2–4 sections (fit the flow)** — Choose 2, 3, or 4 sections — whatever gives the narrative and live demos the cleanest arc without repeating the same story twice. Count spine/template slides separately from teaching slides. Every teaching slide earns its place by advancing the story or proving a claim.
+- **Shared frames ensure consistency** — The native engine renders the standard slides (title, core question, contents, part openers, optional before/after, today, references, thanks) from shared frames. Focus the review on *narrative logic and audience fit*, and on what each body slide must prove.
 - **Per-slide plan** — The recipe ends with a `slides:` list: one entry per body slide with its claim, scene intent, and `seconds`. This is where the talk's time goes, so the user approves it with the rest of the recipe.
 - **Recipe schema** — Read `.github/skills/deck-recipe-review/DECK-RECIPE-TEMPLATE.yml` to understand all valid fields before writing the output file.
-- **Tech-talk voice applies to recipe guidance** — Write every field and comment in direct-positive, possibility-led language because the deck author may carry recipe wording into audience-facing content. Replace contrastive-negation constructions such as "not X, but Y," "rather than," "instead of," "unlike," and "no longer" with a direct statement of the desired behavior.
+- **Warm, story-first practitioner voice** — Write every field in optimistic, engaging, peer-to-peer language ("you" and "we" in practitioner talks; third-person in executive talks). Keep internal `claim:` lines free of self-referential meta-talk (*"drives the whole talk"*, *"in Part 2"*) so the deck author never carries presenter coaching onto slides. State desired behavior directly without contrastive-negation flips ("not X, but Y").
 
 ---
 
@@ -96,13 +96,11 @@ CANDIDATE SECTIONS (from research.md parts, README part headings, or 🎬 marker
 2. ...
 
 CONSTRAINTS:
-- Max 4 sections (no exceptions — consolidate, don't expand)
-- Shared frames render the standard slides; body slides carry the argument
-- Plan for 30+ slides overall, counting spine/template slides separately from teaching slides; each teaching slide proves one claim with a visible scene
+- 2–4 sections (pick whatever fits the story and live demo flow cleanly; consolidate, don't pad)
+- Shared frames render the standard slides; body slides carry the story and proof
 - Fit the speaking-time budget through deliberate pacing; slide count has no fixed ceiling
-- Apply the tech-talk voice to every proposed recipe field and comment
-- State desired behavior directly; avoid contrastive-negation phrasing ("not X, but Y,"
-  "rather than," "instead of," "unlike," "no longer")
+- Apply the warm, optimistic, "you/we" practitioner voice (or third-person executive voice) to every field
+- Avoid self-referential meta-talk ("this talk", "in Part 2") and contrastive-negation flips ("not X, but Y")
 
 USER CONCERN: [Exact concern — what's taking too much space / what's missing]
 

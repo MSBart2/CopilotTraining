@@ -16,12 +16,13 @@ Do not run this skill when `content.refresh.yml` has `recipeReview.required: fal
 
 ## Pre-Flight
 
-Read all four inputs:
+Read all five inputs:
 
-1. The talk's canonical content: `slides/tech-talks/<topic>/slides.js` (slides and speaker notes) for a native talk; `tech-talks/<topic>/README.md` for a Slidev talk
-2. `tech-talks/<topic>/content.refresh.yml` - approved evidence and impact plan (absent for a conversion)
+1. The talk's canonical content: `tech-talks/<topic>/<topic>.slides.js` (slides and speaker notes) for a native talk; `tech-talks/<topic>/README.md` for a Slidev talk
+2. `tech-talks/<topic>/content.refresh.yml` - approved evidence and impact plan (absent for a conversion or ad-hoc refresh)
 3. `tech-talks/<topic>/deck.recipe.yml` - current editorial decisions
 4. `.github/skills/deck-recipe-review/DECK-RECIPE-TEMPLATE.yml` - output schema
+5. `AGENTS.md` (Section 5: Voice and Prose) - warm, optimistic, "you/we" practitioner voice (third-person for `exec-*`) and no self-referential meta-talk
 
 Stop when:
 
@@ -45,9 +46,12 @@ When the user asks to convert a Slidev tech talk, also read `slides/tech-talks/<
 
 Answer this question from the extracted context:
 
-> Does the approved evidence require changing the talk's thesis, section order,
-> weighting, highlights, agenda, or demos? Preserve intentional decisions unless
-> the new material makes a change more accurate, useful, or compelling.
+> Does the approved evidence — or a cleaner 2–4 part narrative and live-demo flow —
+> warrant changing the talk's thesis, section order, weighting, highlights, agenda,
+> or demos? Preserve intentional decisions unless new material or tighter pacing
+> makes the talk more accurate, engaging, or compelling.
+
+Also apply the `AGENTS.md` Section 5 voice check to every recipe field and slide you touch: keep practitioner talks warm, optimistic, fun, and peer-to-peer ("you" and "we"), cut terse/formal phrasing and self-referential meta-talk, and keep executive talks (`exec-*`) third-person.
 
 The context must include:
 

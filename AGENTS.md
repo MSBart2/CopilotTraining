@@ -72,6 +72,8 @@ Each artifact must develop at least one relevant judgment lens. Select the lense
 
 - **Respectful** — preserve dignity, use no gatekeeping, and write for capable peers calibrating a practice. Treat successful existing approaches as valid context rather than something the audience must renounce.
 - **Optimistic curiosity** — lead with what becomes possible. Use opportunity and discovery framing, invite useful experimentation, and show progress without hype or manufactured urgency.
+- **Warm, engaged, and fun (practitioner talks & workshops)** — assume we are on the same team, heading in the same direction. Speak directly to the room as **"you"** and **"we"** rather than stiff third-person stand-ins like *"the person"*. Let the story, curiosity, and payoff shine ("Pop quiz:", "Plot twist:", "Every claim has receipts"). Executive talks stay third-person; practitioner talks and workshops never do.
+- **No self-referential meta-talk on slides** — never write presenter-coaching or talk-about-the-talk copy on audience-facing slides (*"One real bug drives the whole talk"*, *"Every action in Parts 2 and 4 traces to..."*). Invite the room straight into the story, the problem, and the adventure.
 - **Practical** — focus on what works. Prefer concrete decisions, artifacts, examples, and observable checks over abstractions or feature inventories.
 - **Honest** — acknowledge limitations and tradeoffs. Name failure signals, recovery paths, authority boundaries, and escalation routes as useful operating constraints.
 - **Encouraging** — celebrate demonstrated progress and normalize learning, iteration, and recovery. Give the audience a credible next move when an attempt fails.
@@ -86,9 +88,19 @@ Avoid shame, threat framing, unsupported superlatives, frictionless success stor
 
 | Format | Framing | Voice | Lead with |
 |---|---|---|---|
-| **Workshop** | A realistic attempt, inspection, adjustment, and validation | Respectful across experience levels; persona-authentic | What participants build, test, and validate |
-| **Practitioner tech talk** | Opportunity and discovery | Optimistic curiosity; expert-to-expert | What this unlocks, what is now possible, and how it works |
+| **Workshop** | A realistic attempt, inspection, adjustment, and validation | Respectful across experience levels; persona-authentic; "you" and "we" | What participants build, test, and validate |
+| **Practitioner tech talk** | Opportunity, discovery, and shared adventure | Optimistic, warm, engaged, fun; peer-to-peer ("you" and "we") | What this unlocks, what is now possible, and how it works |
 | **Executive talk** | The technical decision maker's platform choice and its delivery outcome | Authoritative, persuasive, evidence-led, and third-person | Why GitHub Copilot is the right AI platform for this organization's SDLC, and how to prove it |
+
+**Practitioner voice examples (terse/clinical → warm, engaged, story-first):**
+
+| Avoid (terse, formal, or self-referential) | Prefer (warm, peer-to-peer, story-first) |
+|---|---|
+| *"One real bug drives the whole talk"* | *"Meet our bug: Season 2 shows Season 1"* |
+| *"Workers never call each other. Each writes one file; the orchestrator reads it and chooses the next call."* | *"Every hand-off stays simple: one worker runs, drops its file, and hands the baton right back to the orchestrator."* |
+| *"The person approves what done means."* | *"You sign off on what 'done' means."* |
+| *"Lint fails, and step 5 routes it to the owner."* | *"Plot twist: lint fails, and Step 5 routes it home."* |
+| *"How much do you think this will cost?"* | *"Pop quiz: how much do you think this will cost?"* |
 
 ---
 

@@ -62,29 +62,30 @@ Write the whole talk as data before drawing any scene. Every slide gets its note
 
 ```text
 title · core-question · contents
-part-1 opener · body…   part-2 opener · body…   part-3 opener · body…   part-4 opener · body…
-before-after · today · references · thanks
+part-1 opener · body…   part-2 opener · body…   [part-3 … part-4 openers · body…]
+[before-after] · today · references · thanks
 ```
 
-Use the recipe's per-slide plan when present. Plan for 30+ slides overall and count spine/template slides separately from teaching slides. Allocate teaching slides by section emphasis and the claims, mechanisms, and proof the audience needs. The narrative and speaking-time budget determine the total; there is no fixed slide-count ceiling. Give a dense idea several focused slides when that makes the story clearer. Each teaching slide earns its place, and the total seconds still leave 3–5 minutes within the README duration for questions.
+Use **2–4 parts** — whatever best fits the content, narrative momentum, and live-demo flow (for example, running a live demo inside Part 2 rather than repeating the story in a 4th part). `before-after` is optional when the live demo or closing already shows the shift. Use the recipe's per-slide plan when present. Plan for enough slides to let each idea breathe; count spine/template slides separately from teaching slides. Each teaching slide earns its place by advancing the story or proving a claim, and the total seconds leave 3–5 minutes within the README duration for questions.
 
 ### Slide data
 
 Define `const S = (id, part, title, more = {}) => ({ id, part, title, section: part ? \`Part ${part}\` : 'Frame', ...more })` as in the reference deck. `part` 1–4 sets the accent; 0 is a frame slide. Use `scene: 'name'` to render a shared frame or pattern, or to reuse one deck scene across several slides. Field names per frame and pattern are in `slides/native/README.md`; copy shapes from the reference deck.
 
 - **Core question:** the README question, following the Core Question section of `AGENTS.md`: the learner's own question in their own words. Keep the learner's wording; the thesis belongs in `subtitle` and `highlight`.
-- **Contents:** four `sections`, each with the `slide` number of its opener (count from 1).
+- **Contents:** 2–4 `sections` matching the talk's parts, each with the `slide` number of its opener (count from 1).
 - **References:** first-party links from README frontmatter `references`.
 
-### Per-slide clarity gate
+### Per-slide clarity and voice gate
 
 Apply before choosing a scene, for every slide:
 
-1. Write down the audience question this slide answers before choosing its scene. The visible headline may be the concise answer, and the first spoken line usually delivers it.
-2. Name the actor wherever agency changes the meaning. Say `Copilot requests the tool`, `the hook decides`, or `the service owner approves`; avoid passive phrases such as `work proceeds`.
-3. Carry enough local context for a viewer entering on this slide to identify the actor, task, and consequence. Do not make the previous slide responsible for essential disambiguation.
-4. For a behavioral claim, show the representative input or action beside its observable output or decision whenever practical. Preserve real field names and values when displaying payloads.
-5. Separate verification status from the behavior being verified. For example, present `3/3 expected decisions verified` apart from the actual `allow`, `ask`, and `deny` results.
+1. Write down the audience question this slide answers before choosing its scene. Translate internal recipe `claim:` lines into warm, engaging, audience-facing headlines — never copy presenter-coaching or self-referential meta-talk (*"drives the whole talk"*, *"in Parts 2 and 4"*) onto a slide.
+2. Name the actor wherever agency changes the meaning. In practitioner talks, address the audience as **"you"** and **"we"** rather than stiff stand-ins like *"the person"* (reserve third-person for Executive talks).
+3. Read headlines, subtitles, and scene captions aloud: cut terse, clinical, rulebook phrasing in favor of conversational, optimistic, story-first peer language (see the before/after table in `AGENTS.md`).
+4. Carry enough local context for a viewer entering on this slide to identify the actor, task, and consequence. Do not make the previous slide responsible for essential disambiguation.
+5. For a behavioral claim, show the representative input or action beside its observable output or decision whenever practical. Preserve real field names and values when displaying payloads.
+6. Separate verification status from the behavior being verified. For example, present `3/3 expected decisions verified` apart from the actual `allow`, `ask`, and `deny` results.
 
 ### Notes contract
 
@@ -162,9 +163,9 @@ node -e "import('./scripts/content-routing-lib.mjs').then(m=>console.log(m.extra
 ## Quality checklist
 
 - [ ] Recipe approved; README `section:` matches `slides/SECTIONS.md`
-- [ ] Running order: title, core question, contents, four openers with body slides, before-after, today, references, thanks
-- [ ] Contents `slide` numbers point at the four openers
-- [ ] Every slide passes the per-slide clarity gate
+- [ ] Running order: title, core question, contents, 2–4 part openers with body slides, optional before-after, today, references, thanks
+- [ ] Contents `slide` numbers point at each part opener
+- [ ] Every slide passes the clarity and voice gate (no self-referential meta-talk, "you/we" in practitioner talks, warm and conversational when read aloud)
 - [ ] Every slide has `notes` with at least one spoken line, plus `seconds`; claims carry `sources`
 - [ ] Total `seconds` is 3–5 minutes under `duration`
 - [ ] Frames and patterns reused wherever the shape fits; deck scenes only where the argument needs them
