@@ -1,0 +1,305 @@
+# deck.recipe.yml — talk generation guidance
+#
+# Guides deck generation from research.md and the README. Teaching content belongs in
+# slides/tech-talks/squad/slides.js; structural editorial intent belongs here.
+
+version: 1
+
+deck:
+  title: "Squad: Step Outside the Coding Loop"
+  subtitle: "What happens when an AI engineering team runs the backlog"
+  tagline: "Encode team roles, routing, memory, and review lockouts in .squad/ so specialists drive issues to merge-ready PRs while you keep merge authority."
+
+  agenda:
+    - title: "See the morning-after payoff first"
+      takeaway: "Inspect merge-ready FanHub PRs, .squad/decisions.md, and an orchestration log produced without keystroke supervision."
+      whyItMatters: "Seeing the finished queue clarifies what stepping outside the loop actually delivers before touching any configuration."
+    - title: "Run a live specialist crew, then unleash Ralph"
+      takeaway: "Install Squad on FanHub, explore the crew, ask for commands and open bugs, assign #67 to Bishop & Vasquez, inspect decisions and history, then activate Ralph."
+      whyItMatters: "Seeing interactive specialist collaboration and memory inspection first makes Ralph's continuous loop concrete and trustworthy."
+    - title: "Trust lights-out delivery with hard rails"
+      takeaway: "Apply Reviewer Lockout, auto-triggered ceremonies, governed memory, human-only merge gates, and scenario scaling."
+      whyItMatters: "Explicit circuit breakers let you delegate backlog execution with confidence and know the exact boundary for cloud @copilot."
+
+  arcToc: "Morning-After Promise → Live on FanHub → Lights-Out Rails → Scale & Cloud"
+
+  arcNarrative: >
+    Open with a morning-after cold open on FanHub so the room feels the promise of
+    agentic delivery immediately: merge-ready PRs, shared architectural decisions, and
+    a caught review rejection waiting for a human merge click. Rewind into .squad/ to
+    show how plain Markdown files turn any repo into a persistent specialist crew across
+    Copilot CLI and VS Code. Put the peak engagement in Part 2 with a live FanHub run —
+    casting the crew, onboarding in parallel, and activating Ralph to work existing
+    reproducible bugs without manual nudges. Follow immediately with Part 3's safety
+    architecture (Reviewer Lockout, auto-ceremonies, governed memory, and the human
+    merge line) right when the audience asks how lights-out stays safe. Close in Part 4
+    by showing how far Squad scales — mixed human+AI routing, SubSquads, portable team
+    exports, and asynchronous cloud @copilot with an honest look at what changes outside
+    the local session.
+
+  sectionOrder:
+    - "The Morning-After Promise & .squad/"
+    - "Live on FanHub: Install, Ask, Assign, Then Ralph"
+    - "Why Lights-Out Stays on the Rails"
+    - "Scenarios, Cloud Handoff & Boundaries"
+
+  sectionModes:
+    "The Morning-After Promise & .squad/":
+      emphasis: medium
+      note: >
+        Lead with the morning-after FanHub PR queue cold open so the destination is vivid.
+        Compress .squad/ file anatomy into two crisp visual slides (folder map + routing/charters)
+        and one quick architecture beat showing VS Code and Copilot CLI sharing the same state.
+    "Live on FanHub: Install, Ask, Assign, Then Ralph":
+      emphasis: high
+      note: >
+        Centerpiece of the talk — built from zero, live on stage in FanHub .NET 10
+        (ASP.NET Core Backend + Blazor Frontend + EF Core/SQLite). Follow the exact flow:
+        1) Install & squad init + squad doctor, 2) Explore who is on the Squad ("who is on our team?"),
+        3) Ask interactive commands ("who is on our team?", "squad commands", "list open bugs"),
+        4) Assign bug #67 ([.NET] [BUG] N+1 Query Problem in GetQuotes, team:dotnet, lang:dotnet, severity:medium),
+        5) Watch Bishop (Data Engineer — EF Core/SQLite) and Vasquez (Backend Developer — ASP.NET Core API)
+        design and review the fix, 6) Inspect the review, .squad/decisions.md, and .squad/agents/*/history.md,
+        7) Introduce Ralph (Work Monitor) last via "Ralph, go" and squad watch --execute.
+    "Why Lights-Out Stays on the Rails":
+      emphasis: high
+      note: >
+        Make Reviewer Lockout the hero safety mechanism: show a Lead rejecting a PR, locking out
+        the original author, and routing to a fresh specialist or escalating to a human. Pair it
+        with auto-triggered ceremonies, memory governance plus squad nap, and the clear authority
+        line where only humans merge.
+    "Scenarios, Cloud Handoff & Boundaries":
+      emphasis: medium
+      note: >
+        Fast, high-energy tour of team-of-humans routing, SubSquads + multi-machine watch leases,
+        and keep-my-squad exports. Dedicate one crisp showdown slide to local Squad versus
+        asynchronous cloud @copilot (highlighting that @copilot uses copilot-instructions.md
+        without cast personas or live ceremonies, then hands its PR back to local Squad reviewers).
+
+  preamble: []
+  appendix: []
+
+  highlightMoments:
+    - "Morning-after FanHub queue: multiple merge-ready PRs, .squad/decisions.md, and a caught rejection waiting for one human review pass."
+    - "Ralph's continuous loop: monitor, triage via routing.md, dispatch specialists in parallel, and immediately scan again until the board clears."
+    - "Reviewer Lockout: rejected authors are locked out per task in .squad/orchestration-log/, forcing a fresh specialist or human escalation."
+    - "Local Squad vs. Cloud @copilot: full personas, charters, and ceremonies run locally; @copilot runs asynchronously via squad-issue-assign.yml and returns draft PRs for Squad review."
+
+  # Total speaking budget: 3435s (57.25 min) — under the 60-minute target.
+  # Spine/standard slides: 11 slides (525s). Body slides: 25 slides (2910s).
+  slides:
+    - id: "title"
+      part: 0
+      claim: "Squad lets you step outside the coding loop with a persistent AI engineering team in your repo."
+      scene: "shared: title frame"
+      seconds: 30
+
+    - id: "core-question"
+      part: 0
+      claim: "What happens when I step outside the coding loop and let an AI engineering team run the backlog?"
+      scene: "shared: core-question frame with three agenda outcomes in notes"
+      seconds: 60
+
+    - id: "contents"
+      part: 0
+      claim: "Four stops from the morning-after payoff to live FanHub delivery, safety rails, and scaling."
+      scene: "shared: contents frame"
+      seconds: 45
+
+    - id: "part-1-opener"
+      part: 1
+      claim: "Start at the destination — what your repo looks like when the crew runs while you focus elsewhere."
+      scene: "shared: part-opener frame"
+      seconds: 30
+
+    - id: "morning-after-cold-open"
+      part: 1
+      claim: "Open FanHub in the morning to find triaged issues, merge-ready PRs, shared decisions, and one caught rejection."
+      scene: "deck: morning-after GitHub PR queue + .squad/decisions.md + Ralph 'Board is clear' badge; motion: PR cards settle first, then decision notes and lockout badge highlight"
+      seconds: 150
+
+    - id: "inside-vs-outside-the-loop"
+      part: 1
+      claim: "Stepping outside the loop shifts your job from approving every keystroke to designing roles, routing, and merge gates."
+      scene: "showdown: Human Inside the Loop (turn-by-turn prompting) vs. Human Outside the Loop (charters, routing, merge authority)"
+      seconds: 120
+
+    - id: "squad-folder-map"
+      part: 1
+      claim: "All team state lives in git-tracked Markdown under .squad/ — roster, routing, decisions, charters, histories, and ceremonies."
+      scene: "deck: .squad/ directory tree connected to specialist badges plus permanent Scribe and Ralph; motion: folder tree expands, then Scribe and Ralph light up as always-on members"
+      seconds: 120
+
+    - id: "routing-and-charters"
+      part: 1
+      claim: "Three-layer routing (named, domain pattern, skill-aware) sends each issue straight to the right specialist."
+      scene: "deck: .squad/routing.md table routing FanHub frontend, backend, test, and review tasks to four specialists; motion: incoming issue pills glide along routing paths to each owner"
+      seconds: 120
+
+    - id: "three-planes-same-state"
+      part: 1
+      claim: "Copilot CLI, VS Code, and five other clients project the exact same .squad/ team state."
+      scene: "deck: Squad 2.0 three-plane diagram (Client, Control/Broker, Execution) fed by one .squad/ source of truth; motion: VS Code and CLI clients connect to the same .squad/ core"
+      seconds: 90
+
+    - id: "part-2-opener"
+      part: 2
+      claim: "Drop Squad into FanHub .NET 10 — install, explore the team, ask commands, assign bug #67, watch Bishop & Vasquez, inspect memory, then unleash Ralph."
+      scene: "shared: part-opener frame"
+      seconds: 30
+
+    - id: "squad-init-and-casting"
+      part: 2
+      claim: "Step 1 (Install): install Squad, run squad init && squad doctor (9/9 green), and cast a themed .NET 10 crew scoped to team:dotnet."
+      scene: "terminal: install + squad init && squad doctor -> 9/9 checks green + /agent Squad bootstrap"
+      seconds: 105
+
+    - id: "explore-squad-team"
+      part: 2
+      claim: "Step 2 (Explore): explain who is on the Squad ('who is on our team?') and watch specialists map their domains into agents/*/history.md."
+      scene: "deck: parallel-fanout showing Ripley (Lead), Bishop (Data Eng · EF Core/SQLite), Vasquez (Backend · ASP.NET Core), Hicks (Blazor/QA) + Scribe & Ralph"
+      seconds: 120
+
+    - id: "ask-squad-commands"
+      part: 2
+      claim: "Step 3 (Ask): query Squad interactively before assigning work — 'who is on our team?', 'squad commands', and 'list open bugs'."
+      scene: "terminal: live interactive queries ('who is on our team?', 'squad commands', 'list open bugs') surfacing #67 and team:dotnet backlog"
+      seconds: 120
+
+    - id: "assign-bug-67"
+      part: 2
+      claim: "Step 4 (Assign): assign bug #67 ([.NET] [BUG] N+1 Query Problem in GetQuotes; team:dotnet, lang:dotnet, severity:medium) to Squad."
+      scene: "deck: bug-assign showing issue #67 card with labels routing to Bishop (Data Engineer) and Vasquez (Backend Developer)"
+      seconds: 120
+
+    - id: "watch-bishop-vasquez"
+      part: 2
+      claim: "Step 5 (Watch work): watch Bishop (EF Core/SQLite) and Vasquez (ASP.NET Core API) design, implement, and cross-review the #67 N+1 fix."
+      scene: "deck: bishop-vasquez 4-step collaborative design, implementation, query-plan review, and green PR flow"
+      seconds: 180
+
+    - id: "inspect-decisions-history"
+      part: 2
+      claim: "Step 6 (Inspect): inspect the review outcome, Scribe's merged .squad/decisions.md, and .squad/agents/*/history.md."
+      scene: "deck: scribe-merge showing Bishop & Vasquez history.md notes and review rule funneling into .squad/decisions.md"
+      seconds: 120
+
+    - id: "ralph-loop-mechanics"
+      part: 2
+      claim: "Step 7 (Ralph): introduce Ralph after the interactive loop — Scan, Triage, Dispatch, Collect, and Re-scan continuously until the board clears."
+      scene: "deck: continuous Ralph cycle (Scan -> Triage -> Dispatch -> Collect -> Re-scan) with stop conditions"
+      seconds: 120
+
+    - id: "ralph-go-and-watch"
+      part: 2
+      claim: "Step 7b (Ralph in action): run 'Ralph, go' on the remaining team:dotnet issues and graduate to squad watch --execute for background polling."
+      scene: "terminal: 'Ralph, go' draining remaining team:dotnet issues + squad watch --interval 10 / --execute / --health"
+      seconds: 180
+
+    - id: "part-3-opener"
+      part: 3
+      claim: "Stepping outside the loop earns trust through structural circuit breakers baked into the team protocol."
+      scene: "shared: part-opener frame"
+      seconds: 30
+
+    - id: "reviewer-lockout-flow"
+      part: 3
+      claim: "When a Lead or Tester rejects work, the original author is locked out for that task — breaking endless self-fix loops."
+      scene: "deck: Author PR -> Lead Rejects -> Author Locked Out -> Coordinator Reassigns Fresh Specialist -> Escalate to Human if exhausted; motion: lockout padlock snaps onto author and path reroutes"
+      seconds: 150
+
+    - id: "lockout-in-action-fanhub"
+      part: 3
+      claim: "Persistent lockout logs in .squad/orchestration-log/ catch half-fixed cross-layer bugs (#21+#43) and show why work changed hands."
+      scene: "terminal: .squad/orchestration-log/ excerpt showing Home.razor PR rejected for missing QuotesController .Include(), lockout applied, fresh specialist resolving both sides, and human unlock command"
+      seconds: 150
+
+    - id: "auto-ceremonies"
+      part: 3
+      claim: "Design reviews fire automatically before multi-agent work, and retros fire automatically after failures or rejections."
+      scene: "deck: two ceremony triggers in .squad/ceremonies.md (Pre-work Design Review + Post-failure Retro) feeding action items into decisions.md; motion: failure signal triggers retro card and writes lesson"
+      seconds: 120
+
+    - id: "memory-governance-and-nap"
+      part: 3
+      claim: "Typed memory classes, local-first defaults, metadata audit logs, and squad nap keep context governed and lean."
+      scene: "scorecard: 6 typed memory classes + local default in .squad/memory/config.json + squad nap thresholds (15 KB history / 20 KB decisions)"
+      seconds: 120
+
+    - id: "authority-line"
+      part: 3
+      claim: "Ralph monitors, specialists build, Lead and Tester gate quality, and only a human merges pull requests."
+      scene: "deck: four-tier authority ladder from Ralph (monitor-only) up to Human (final merge & unlock arbiter); motion: each tier locks in with its permitted verbs and hard stop line"
+      seconds: 120
+
+    - id: "part-4-opener"
+      part: 4
+      claim: "Once the local loop clicks, Squad's scenario catalog shows how far you can scale — and where the boundaries sit."
+      scene: "shared: part-opener frame"
+      seconds: 30
+
+    - id: "team-of-humans-routing"
+      part: 4
+      claim: "Mix real teammates into .squad/team.md so sensitive paths like AuthController.cs (Bugs #5 & #38) pause for named human owners."
+      scene: "deck: routing.md sending Blazor/API bugs to AI specialists while AuthController.cs (MD5 hashing & PasswordHash leak) pauses at a named human owner; motion: pause gate lights up on AuthController path"
+      seconds: 90
+
+    - id: "subsquads-and-multi-machine"
+      part: 4
+      claim: "Scale horizontally with label-scoped SubSquads across Codespaces and multi-machine squad watch git-ref leases."
+      scene: "deck: repo backlog partitioned into team:frontend and team:api SubSquads with git-ref lease claims and OTEL counters; motion: two machines acquire non-overlapping claim leases"
+      seconds: 90
+
+    - id: "keep-my-squad-portability"
+      part: 4
+      claim: "Export your seasoned team's roster, casting universe, earned skills, and decisions with squad export and bring them to your next repo."
+      scene: "relay: Project A -> squad export (squad-export.json) -> Project B (skills & universe intact, project history clean); motion: export bundle transfers across repos"
+      seconds: 90
+
+    - id: "scenario-gallery"
+      part: 4
+      claim: "Six everyday Squad playbooks span solo devs, issue-to-PR autopilot, per-agent model budgets, monorepos, open-source triage, and 7-client portability."
+      scene: "deck: 3x2 color-coded scenario playbook gallery (solo-dev, issue-driven-dev, switching-models, monorepo, open-source, across-clients); motion: six cards pop in row by row with secret-weapon badges"
+      seconds: 90
+
+    - id: "cloud-heartbeat-and-copilot"
+      part: 4
+      claim: "Cloud heartbeat dispatches @copilot asynchronously via squad-issue-assign.yml — trading cast personas and ceremonies for laptop-closed execution."
+      scene: "showdown: Local Squad Specialists (cast persona, charter, ceremonies, live loop) vs. Cloud @copilot (async issue assignment, copilot-instructions.md, PR returned to local Squad review)"
+      seconds: 120
+
+    - id: "when-to-stay-inside-the-loop"
+      part: 4
+      claim: "Choose single-agent sessions for spikes and ambiguity, custom crews for bespoke flows, and Squad for recurring backlogs."
+      scene: "signals: four decision rows matching task shape to single session, local-agentic-sdlc, local Squad, and cloud @copilot"
+      seconds: 90
+
+    - id: "before-after"
+      part: 4
+      claim: "Move from keystroke-by-keystroke supervision to inspectable team files, parallel delivery, and merge-ready PRs."
+      scene: "shared: before-after frame"
+      seconds: 90
+
+    - id: "today"
+      part: 4
+      claim: "Start with squad init today, run Ralph on two labeled bugs this week, and pilot squad watch on one workstream this month."
+      scene: "shared: today frame"
+      seconds: 120
+
+    - id: "apply-to-your-work"
+      part: 4
+      claim: "Pick one repo with a fast test suite, write three routing rules, and inspect your first orchestration log."
+      scene: "deck: four-box transfer card (Candidate Task, Decisive Context, Delegation & Authority, Observable Evidence); motion: four boxes settle in sequence"
+      seconds: 75
+
+    - id: "references"
+      part: 4
+      claim: "Every claim maps to first-party Squad, GitHub Copilot, and FanHub documentation."
+      scene: "shared: references frame"
+      seconds: 30
+
+    - id: "thanks"
+      part: 4
+      claim: "Step outside the loop, keep the merge button, and let your crew run the backlog."
+      scene: "shared: thanks frame"
+      seconds: 30

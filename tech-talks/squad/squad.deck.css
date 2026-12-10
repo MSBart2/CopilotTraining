@@ -1,0 +1,5 @@
+/* Squad deck-specific tweaks (kept minimal; shared layout lives in slides/native/). */
+.s-core-question h2.question {
+  font-size: 38px;
+  line-height: 1.2;
+}
